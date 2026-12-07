@@ -4,6 +4,7 @@ import { loadCatalogs } from '../docs/.vitepress/components/api-hover/transforme
 import { documentationHash } from '../docs/.vitepress/components/api-hover/i18n.mjs'
 import { zh, en } from './api-doc-translations.mjs'
 import { zh as publicZh, en as publicEn, neutral } from './api-doc-translations-public.mjs'
+import { en as stdlibEn } from './api-doc-translations-stdlib.mjs'
 
 const catalogs = loadCatalogs(fileURLToPath(new URL('../docs/assets/api/', import.meta.url)))
 const directory = new URL('../docs/assets/api-i18n/', import.meta.url)
@@ -17,7 +18,7 @@ function translate(text, locale, dictionary) {
   return text
 }
 const outputs = []
-for (const [locale, dictionary] of Object.entries({ zh: { ...publicZh, ...zh }, en: { ...publicEn, ...en } })) {
+for (const [locale, dictionary] of Object.entries({ zh: { ...publicZh, ...zh }, en: { ...publicEn, ...en, ...stdlibEn } })) {
   const symbols = {}
   for (const catalog of Object.values(catalogs)) for (const symbol of catalog.symbols) {
     symbols[symbol.documentationKey ?? symbol.id] = {

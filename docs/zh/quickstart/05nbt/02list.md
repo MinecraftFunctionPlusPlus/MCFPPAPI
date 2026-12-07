@@ -6,7 +6,7 @@ lastUpdated: true
 
 `list<T>` 保存一组相同类型的元素。索引从 `0` 开始。
 
-```mcfpp
+```mcfpp api=mcfpp-lang,mcfpp-stdlib symbols=mcfpp.lang:print,mcfpp.lang:list.add,mcfpp.lang:list.removeAt,mcfpp.lang:list.size,mcfpp.lang:list.indexOf
 func main() {
     var rewards: list<int> = [10, 20]
     rewards.add(30)
@@ -14,6 +14,8 @@ func main() {
 
     print(rewards[0])
     print(rewards.size())
+    print(rewards.indexOf(30))
+    print(rewards.indexOf(99))
 
     for (reward: rewards) {
         print(reward)
@@ -22,6 +24,8 @@ func main() {
 ```
 
 删除第一个元素后，列表为 `[20, 30]`。`rewards[0]` 是 `20`，`size()` 是 `2`。
+
+索引从 `0` 开始。`indexOf` 查找第一个匹配的元素，`lastIndexOf` 查找最后一个。两者在找不到时都返回 `-1`。
 
 ## 常用方法
 

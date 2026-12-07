@@ -6,10 +6,13 @@ import MarkdownIt from 'markdown-it'
 import { loadCatalogs, transformerApiHover, validateDocumentation } from '../docs/.vitepress/components/api-hover/transformer.mjs'
 import { loadSnippetAnalysis } from '../docs/.vitepress/components/api-hover/analysis.mjs'
 import { loadLocalizations, localizedDocumentation, documentationHash } from '../docs/.vitepress/components/api-hover/i18n.mjs'
+import { addStdlibReference, referenceAnchor } from '../docs/.vitepress/components/api-hover/reference.mjs'
 
 const docs = fileURLToPath(new URL('../docs/', import.meta.url))
 const grammar = JSON.parse(await readFile(new URL('../docs/assets/lang/mcfpp.json', import.meta.url), 'utf8'))
-const catalogs = loadCatalogs(fileURLToPath(new URL('../docs/assets/api/', import.meta.url)))
+const stdlibReference = JSON.parse(await readFile(new URL('../docs/assets/stdlib-reference.json', import.meta.url), 'utf8'))
+const catalogs = addStdlibReference(loadCatalogs(fileURLToPath(new URL('../docs/assets/api/', import.meta.url))),
+  stdlibReference)
 const base = catalogs.example.symbols.find(symbol => symbol.name === 'identity')
 const fixture = {
   schemaVersion: 1,
@@ -42,6 +45,11 @@ assert.equal(payloads(render('print("hello")', '')).length, 1, 'ordinary MCFPP f
 assert.equal(payloads(render('print("hello")', 'no-api')).length, 0, 'a fence can opt out')
 assert.equal(payloads(render('// print(1)\nvar text = "print"\n/say print', '')).length, 0)
 assert.match(payloads(render('scoreRef("points", "score")', ''))[0], /func scoreRef\(holder: string, objective: string\): ScoreRef/)
+const scoreRead = catalogs['mcfpp-reference'].symbols.find(s => s.owner === 'ScoreRef' && s.name === 'tryRead')
+const referenceCard = payloads(render('points.tryRead { score -> print(score) }',
+  'api=mcfpp-reference symbols=mcfpp.lang:ScoreRef.tryRead'))[0]
+assert.match(referenceCard, /A score of zero counts as success/)
+assert.ok(referenceCard.includes(`/en/api/reference/mcfpp.lang.html#${referenceAnchor(scoreRead)}`))
 assert.equal(payloads(render('// identity(1)\n/// identity\nvar text = "identity"\nvar other = \'identity\'\n/say identity')).length, 0)
 assert.equal(payloads(render('var text = """identity ${identity(1)} identity"""')).length, 1, 'only embedded code has a hover')
 assert.equal(payloads(render('/say identity ${identity(1)}')).length, 1, 'command interpolation is code')
@@ -90,6 +98,10 @@ const translations = loadLocalizations(fileURLToPath(new URL('../docs/assets/api
 for (const catalog of Object.values(catalogs)) for (const symbol of catalog.symbols) {
   for (const locale of ['zh', 'en']) {
     const entry = translations[locale][symbol.documentationKey ?? symbol.id]
+    if (symbol.referenceText) {
+      assert.ok(symbol.referenceText[locale]?.trim(), `${locale}: ${symbol.signature} needs a description`)
+      continue
+    }
     assert.ok(entry, `${locale}: ${symbol.signature} needs a localization entry`)
     assert.equal(entry.sourceHash, documentationHash(symbol), `${locale}: ${symbol.signature} has a stale translation`)
     assert.equal(typeof entry.markdown, 'string')

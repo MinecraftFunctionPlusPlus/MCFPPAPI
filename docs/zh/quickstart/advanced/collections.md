@@ -15,7 +15,7 @@ lastUpdated: true
 
 ## 计算奖励
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     var scores = [1, 2, 3, 4]
     var bonus = 10
@@ -32,7 +32,7 @@ func main() {
 
 ## 复用已有函数
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func doubled(value: int): int {
     return value * 2
 }
@@ -48,7 +48,7 @@ func main() {
 
 ## 跳过本次回调
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     var values = [1, 2, 3]
     values.foreach {
@@ -67,7 +67,7 @@ func main() {
 
 ## 取出匹配元素并汇总
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     var values = [1, 2, 3, 4]
     var rewards = values.filter { it % 2 == 0 }.sumOf { it * 5 }

@@ -8,7 +8,7 @@ lastUpdated: true
 
 ## 更新一个计分项
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func increase(counter: ScoreRef) {
     counter.tryRead { previous ->
         counter.set(previous + 1)
@@ -29,7 +29,7 @@ func main() {
 
 ## 读取和更新 NBT
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     /data modify storage demo:state counter set value 5
 
@@ -58,7 +58,7 @@ func main() {
 
 ## 复制与改指向
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     /scoreboard objectives add points dummy
 
@@ -75,7 +75,7 @@ func main() {
 
 引用可作为普通参数、返回值、模板字段和列表元素。`const` 固定引用的指向，仍允许通过 `set` 更新目标。`NBTRef<T>` 的读写使用同一个 `T`，普通整数通过 `tryRead` 与 `set` 传入传出。
 
-创建引用时，地址参数和索引求值一次。选择器在访问时选择实体。从 `ctx.executor` 派生的引用在活跃的同步执行作用域中使用。需要保存可独立传递的引用时，使用明确的持有者、storage、实体或方块地址。
+创建引用时，编译器安排代码计算一次地址参数和索引。地址如果包含选择器，读写时才查找实体。用 `ctx.executor` 创建的地址应在当前回调或它直接调用的函数中使用。需要留到之后再读写时，可以用固定的分数持有者、存储 ID、实体 UUID 或方块位置创建地址。
 
 
 旧发行包的反射依赖错误和源码查看方法见[构建问题处理](../01project/05troubleshooting)。

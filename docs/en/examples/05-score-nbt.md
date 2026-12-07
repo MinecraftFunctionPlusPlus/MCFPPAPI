@@ -20,4 +20,8 @@
 
 The in-game entry point is `/function showcase.references:main`.
 
-[Full source](https://github.com/MinecraftFunctionPlusPlus/MCFPP_Example/blob/8f39d3921157404c642f1613fa40811f35213761/05-score-nbt/src/main/mcfpp/main.mcfpp) · [Tests](https://github.com/MinecraftFunctionPlusPlus/MCFPP_Example/blob/8f39d3921157404c642f1613fa40811f35213761/05-score-nbt/src/test/mcfpp/references_test.mcfpp)
+## Save the round state as an enum
+
+The same function puts the integer `5` in `roundInput` and reads it as `running` through an `NBTRef<RoundState>`. Run `/data get storage showcase:references roundOutput` to inspect the stored byte `5b`. The source test `roundStateKeepsItsDeclaredBinding` checks the tag type and verifies that unknown or missing input preserves the previous output. [Enum declarations and bindings](../quickstart/advanced/enums)
+
+[Example source](https://github.com/MinecraftFunctionPlusPlus/MCFPP_Example/tree/master/05-score-nbt/src/main/mcfpp) · [Source tests](https://github.com/MinecraftFunctionPlusPlus/MCFPP_Example/tree/master/05-score-nbt/src/test/mcfpp)

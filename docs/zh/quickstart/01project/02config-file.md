@@ -61,16 +61,17 @@ mcfpp --project ./hello build
 ```
 
 >[!NOTE]
-> `--dump-ir=inspect` 将 IR 写入 `build/inspect/`。参见[构建产物与 IR](./04build-and-ir)。
+> `--dump-ir=inspect` 将会把 IR 写入 `build/inspect/`。参见[构建产物与 IR](./04build-and-ir)。
 
 ## 依赖和 MNI
+
+>[!WARNING]
+> 依赖管理系统目前处于早期测试中。
 
 在 `mcfpp-packages.json` 中声明 MCFPP 库和 JVM 依赖。CLI 更新 `mcfpp.lock` 和 MNI 工程的 `mcfpp-mni.lock`。将配置、依赖声明和锁文件提交到版本库。
 
 MNI 工程可使用 `[mni]` 配置 JVM 仓库、插件和 Gradle 扩展。详细见 [Gradle 与 Kotlin 构建](../10gradle/01gradle-configuration)。
 
-版本条件见 [Minecraft 目标版本](../minecraft-versions)。
-
 ## 原版内容和资源包
 
-将 mcfunction、进度、配方等放在 `dataPath/<namespace>/`，模型和贴图放在 `assetsPath/<namespace>/`。一次构建生成数据包和配套资源包，两者各自使用正确的包格式。详见[原版资源协同](./06vanilla-resources)。
+将 mcfunction、进度、配方等原生数据包内容放在 `dataPath/<namespace>/`，模型和贴图等资源包资产放在 `assetsPath/<namespace>/`。详见[原版资源协同](./06vanilla-resources)。

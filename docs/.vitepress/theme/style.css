@@ -18,6 +18,21 @@
   --vp-nav-logo-height: 26px;
 }
 
+.vp-doc .mcfpp-reference-signature {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: var(--vp-code-block-bg);
+}
+
+.vp-doc .mcfpp-reference-signature code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--vp-font-family-mono);
+  font-size: var(--vp-code-font-size);
+  color: var(--vp-c-text-1);
+}
+
 .VPNavBarTitle .title,
 .vp-doc h1,
 .vp-doc h2,

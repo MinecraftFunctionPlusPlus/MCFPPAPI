@@ -6,7 +6,7 @@ lastUpdated: true
 
 用 `EntityRef<ItemDisplay>` 操作世界中某个已生成的物品展示实体。`transform.y` 调整模型相对实体的高度，`transform.scale.x` 修改一个缩放分量。已知 UUID 时可用 `entityByUUID<ItemDisplay>(id)` 取得引用；调用者负责确认实际实体类型，运行时可用 `checkType<ItemDisplay>()` 检查。
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func timers() {
     loop(10) { frame ->
         /say repeated-every-10-ticks

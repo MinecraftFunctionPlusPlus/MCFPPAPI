@@ -2,7 +2,21 @@
 lastUpdated: true
 ---
 
-# MNI API reference
+# API reference
+
+## MCFPP standard library
+
+Browse the [standard library reference](./reference/) for functions and overloads by namespace. The guides below provide complete examples.
+
+| API | Use |
+| --- | --- |
+| [Text components](./stdlib/text) | Style text, display translations, and add click actions |
+| [Scoreboards, teams, and game time](./stdlib/game) | Create objectives, manage teams, convert times, and draw random numbers |
+| [Lists](../quickstart/08nbt/02list) and [dictionaries](../quickstart/08nbt/03dict) | Add, remove, and find elements |
+| [Math functions](../quickstart/minecraft/math) | Take roots, round, interpolate, and use trigonometry |
+| [Entity templates](../quickstart/minecraft/entity-templates) | Summon an entity and keep its reference |
+
+## Kotlin MNI
 
 MNI APIs, the DSL, and project templates prioritize Kotlin. Java can call the generated JVM methods. Start with a [Kotlin MNI project](/en/quickstart/11mni/01mni-framework).
 

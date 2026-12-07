@@ -5,8 +5,10 @@ import { fileURLToPath } from 'node:url'
 import { loadCatalogs, transformerApiHover } from './components/api-hover/transformer.mjs'
 import { loadSnippetAnalysis } from './components/api-hover/analysis.mjs'
 import { loadLocalizations } from './components/api-hover/i18n.mjs'
+import { addStdlibReference } from './components/api-hover/reference.mjs'
 
 import mcfpp from '../assets/lang/mcfpp.json'
+import stdlibReference from '../assets/stdlib-reference.json'
 
 const mcf: any = {
   "displayName": "Syntax Mcfunction",
@@ -781,6 +783,7 @@ export default defineConfig({
       { text: 'Home', link: '/' },
       { text: 'QuickStart', link: '/en/quickstart/index' },
       { text: 'Examples', link: '/en/examples/' },
+      { text: 'API', link: '/en/api/index' },
       playgroundLink('en')
     ],
 
@@ -807,6 +810,7 @@ export default defineConfig({
           { text: '主页', link: '/zh/' },
           { text: '快速开始', link: '/zh/quickstart/index' },
           { text: '示例', link: '/zh/examples/' },
+          { text: 'API 参考', link: '/zh/api/index' },
           playgroundLink('zh')
         ]
       }
@@ -820,6 +824,7 @@ export default defineConfig({
           { text: 'Home', link: '/en/' },
           { text: 'QuickStart', link: '/en/quickstart/index' },
           { text: 'Examples', link: '/en/examples/' },
+          { text: 'API', link: '/en/api/index' },
           playgroundLink('en')
         ]
       }
@@ -838,7 +843,10 @@ export default defineConfig({
 
   markdown: {
     languages: [mcfpp, mcf],
-    codeTransformers: [transformerApiHover(loadCatalogs(fileURLToPath(new URL('../assets/api/', import.meta.url))), {
+    codeTransformers: [transformerApiHover(addStdlibReference(
+      loadCatalogs(fileURLToPath(new URL('../assets/api/', import.meta.url))),
+      stdlibReference,
+    ), {
       translations: loadLocalizations(fileURLToPath(new URL('../assets/api-i18n/', import.meta.url))),
       analysis: loadSnippetAnalysis(fileURLToPath(new URL('../assets/api-analysis/kotlin.json', import.meta.url))),
     })],

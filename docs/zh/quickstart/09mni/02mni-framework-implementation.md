@@ -55,7 +55,7 @@ func main() {
 | `<bonus: int>` | `readOnlyParams = ["int"]` | `bonus: MCInt` |
 | `: int` | `returnType = "int"` | `result: ValueWrapper<MCInt>` |
 
-包装 ABI 的参数顺序为：只读参数 → 普通参数 → 可选接收者 → 非 void 结果包装。Kotlin 方法返回 Unit，在 JVM 上为 void；MCFPP 的结果通过 `result.set(...)` 提交。默认参数不会自动变成 MCFPP 默认参数。
+在 Kotlin 方法中先写只读参数，再写普通参数。成员函数接着写接收者，也就是 MCFPP 中点号前的对象。函数有返回值时，把 `ValueWrapper` 放在最后。Kotlin 方法返回 `Unit`，用 `result.set(...)` 把值返回给 MCFPP。Kotlin 参数的默认值只用于 Kotlin 调用。
 
 | MCFPP | 宿主类型 |
 | --- | --- |

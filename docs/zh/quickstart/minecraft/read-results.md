@@ -15,7 +15,7 @@ scoreboard objectives add points dummy
 scoreboard players set @s points 10
 ```
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     @s.withEntityCtx { ctx ->
         var found = ctx.executor.score["points"].tryRead { points ->
@@ -32,7 +32,7 @@ func main() {
 
 ## 读取 NBT
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     @s.withEntityCtx { ctx ->
         var found = ctx.executor.dat.air.tryRead { air ->
@@ -49,7 +49,7 @@ func main() {
 
 支持结果的标准库命令返回 `CommandResult`。它包含 `success: bool` 和 `result: int`。
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     var moved = tp(@a, 0 80 0)
     if (moved.success) {

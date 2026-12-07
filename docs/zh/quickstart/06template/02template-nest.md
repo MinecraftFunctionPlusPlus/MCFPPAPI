@@ -35,4 +35,20 @@ func main() {
 
 内层 `Position(10, 20)` 先产生完整的位置值，外层工厂将它与名称一起返回。
 
-如果函数只读取横坐标，参数可以写作 `p: { x: int }`。`Position` 同时有 `x` 和 `z`，因此可以直接传入。
+## 修改内层字段
+
+沿着同一条路径写入新值。例如，把第一段代码中的 `main` 改成下面这样。
+
+```mcfpp
+func main() {
+    var spawn = Checkpoint("Spawn", Position(10, 20))
+    var exit = spawn
+    exit.position.x = 30
+    print(spawn.position.x)
+    print(exit.position.x)
+}
+```
+
+数据模板按值复制，内层字段也随外层对象一起复制。这里依次打印 `10` 和 `30`。
+
+如果函数只读取横坐标，参数可以写成 `p: { x: int }`。`Position` 有整数字段 `x`，可以直接传入。见[结构类型](../advanced/structural-types)。

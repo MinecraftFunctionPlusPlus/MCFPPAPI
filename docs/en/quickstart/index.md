@@ -32,12 +32,16 @@ To follow a working project from source to output and tests, open the [Examples 
 | Use read-only lists, NBT arrays, and integer ranges | [Containers and ranges](./advanced/containers) |
 | Read and write game scores and NBT | [ScoreRef and NBTRef](./02base/06references) |
 | Select entities, change identity and position, and access passengers | [Entities and contexts](./minecraft/entities) |
+| Define summonable entities with their own data | [Entity templates](./minecraft/entity-templates) |
 | Distinguish absent data from zero and read command results | [Reading results](./minecraft/read-results) |
 | Define structured data and factories | [Data templates](./09template/01define-and-instantiate) |
 | Control property access | [Properties and operators](./advanced/members) |
 | Name a fixed set of choices | [Enumerations](./advanced/enums) |
 | Share singleton state and type-related behavior | [Singletons and companion objects](./09template/05object) |
 | Combine fields from multiple parent templates | [Inheritance](./09template/06inheritance) |
+| Accept objects by their fields | [Structural types](./advanced/structural-types) |
+| Write styled, translated, or clickable messages | [Text components](../api/stdlib/text) |
+| Create objectives, manage teams, and draw random numbers | [Scoreboards, teams, and game time](../api/stdlib/game) |
 | Write functions for several types | [Generic functions and type parameters](./07generic/02generic_function) |
 | Select object field types | [Generic data templates](./07generic/03generic_class) |
 | Supply fixed numeric configuration | [Compilation parameters and known values](./07generic/01concrete_var) |

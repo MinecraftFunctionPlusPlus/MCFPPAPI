@@ -15,7 +15,7 @@ scoreboard objectives add points dummy
 scoreboard players set @s points 10
 ```
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     @s.withEntityCtx { ctx ->
         var found = ctx.executor.score["points"].tryRead { points ->
@@ -32,7 +32,7 @@ The callback receives a snapshot. Use the address value's `set` method to write 
 
 ## Read NBT
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     @s.withEntityCtx { ctx ->
         var found = ctx.executor.dat.air.tryRead { air ->
@@ -49,7 +49,7 @@ This example reads the entity's `Air` field. `toInt` converts the NBT number to 
 
 Standard library commands with result support return `CommandResult`. It contains `success: bool` and `result: int`.
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     var moved = tp(@a, 0 80 0)
     if (moved.success) {

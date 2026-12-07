@@ -4,12 +4,13 @@ lastUpdated: true
 
 # 变量
 
-变量保存程序要处理的数据。`var` 声明可重新赋值的变量，类型写在名称后面。
+`var` 声明可重新赋值的变量，类型写在名称后面。
 
 ```mcfpp
 func main() {
-    var lives: int = 3
-    var bonus = 2
+    var lives: int = 3      // 显式声明类型
+    var bonus = 2           // 隐式推断类型
+    var missing             // [!code error] // 无法推断类型，报错
     const maxLives = 10
     external score: int = 0
 
@@ -18,8 +19,6 @@ func main() {
     print(score)
 }
 ```
-
-`lives: int` 明确指定整数类型。`bonus = 2` 从初始值推断为 `int`。先声明再赋值时，写出类型，并在读取之前完成初始化。
 
 ## 常用类型
 
@@ -41,18 +40,6 @@ func main() {
 
 ## const 与 external
 
-`const` 允许一次赋值，适合配置值和固定的地址引用。引用的绑定保持固定，目标数据仍可通过引用的 `set` 方法更新。
+`const` 允许一次赋值，适合配置值和固定的地址引用。`const` 变量一般不会进入游戏内部的运行时储存（比如计分板和nbt）中。
 
-`external` 要求使用运行时存储。上例中的 `score` 即使初始值为 `0`，后续运算也按运行时值处理。
-
-普通变量的已知值可以在编译时计算：
-
-```mcfpp
-func main() {
-    var total = 5
-    total += 7
-    print(total)
-}
-```
-
-编译器能在此处算出 `12`。当变量接收运行时输入时，编译器改为生成相应命令。`const` 描述赋值次数，编译时已知描述编译器是否知道值。
+`external` 要求强制使用运行时存储。上例中的 `score` 即使初始值为 `0`，后续运算也按运行时值处理，不会进行常量折叠优化。

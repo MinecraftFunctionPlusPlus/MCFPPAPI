@@ -71,13 +71,13 @@ func main() {
 
 预期输出为 `11`。公开名称、参数名和命名空间由 MCFPP 声明决定，可以用不同名称绑定同一个 JVM 方法。参数类型与返回类型必须和注解匹配；参数模式由 JVM 包装类型推导。
 
-## 入口与生成阶段
+## 宏在什么时候运行
 
-入口必须是公开的 JVM 静态方法，首参数为 `MacroContext`。`object` 和 companion 成员使用 `@JvmStatic`；顶层函数天然是静态方法，可用 `@file:JvmName("ScoreMacros")` 固定绑定所用的类名。
+编译器在构建数据包时调用 Kotlin 方法。把方法写成公开的 JVM 静态方法，第一个参数用 `MacroContext`。如果方法在 `object` 或伴随对象里，加上 `@JvmStatic`。写顶层函数时，可以用 `@file:JvmName("ScoreMacros")` 指定绑定要用的类名。
 
-`void` 宏返回 `Block`；其他宏返回 `Expr<T>`，所有可达正常出口用 `yield` 给出结果。DSL 回调在构造时执行一次，builder 与句柄属于本次展开及相应作用域。
+`void` 宏返回一段代码 `Block`。有返回值的宏返回表达式 `Expr<T>`，用 `yield` 提供结果。每次生成代码时，编译器会执行一次构造代码的回调。在这次回调中使用它提供的对象和变量。
 
-Kotlin 的 `if`、`for` 控制生成过程；DSL 的 `ifThen`、`whileLoop` 构造运行时控制流。
+用 Kotlin 的 `if`、`for` 决定生成哪些代码。要把判断和循环写进数据包，用 DSL 的 `ifThen`、`whileLoop`。
 
 ## 阅读顺序
 

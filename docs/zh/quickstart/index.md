@@ -32,12 +32,16 @@ next:
 | 使用只读列表、NBT 数组和整数范围 | [容器与范围](./advanced/containers) |
 | 读写游戏中的计分板和 NBT | [ScoreRef 与 NBTRef](./02base/06references) |
 | 选择实体、切换身份和位置、访问乘客 | [实体与上下文](./minecraft/entities) |
+| 定义可生成的实体，给每只实体保存自己的数据 | [实体模板](./minecraft/entity-templates) |
 | 区分缺失数据和零，读取命令结果 | [读取结果](./minecraft/read-results) |
-| 定义结构化数据和工厂 | [数据模板](./06template/01define) |
+| 定义数据模板和工厂 | [数据模板](./06template/01define) |
 | 设置属性读写逻辑 | [属性与运算符](./advanced/members) |
 | 为固定选项命名 | [枚举](./advanced/enums) |
 | 复用单例状态和类型相关功能 | [单例与伴随对象](./06template/06object) |
-| 合并多个父模板的字段 | [字段继承与结构类型](./06template/07inheritance) |
+| 合并多个父模板的字段 | [字段继承](./06template/07inheritance) |
+| 让函数按字段接收不同类型的对象 | [结构类型](./advanced/structural-types) |
+| 写彩色消息、翻译文本和点击动作 | [文本组件](../api/stdlib/text) |
+| 创建计分项、管理队伍和取随机数 | [计分板、队伍与游戏时间](../api/stdlib/game) |
 | 编写能处理多种类型的函数 | [泛型函数与类型参数](./07generic/02generic_function) |
 | 为对象选择字段类型 | [泛型数据模板](./07generic/03generic_class) |
 | 为函数与模板提供固定数值配置 | [编译时参数与已知值](./07generic/01concrete_var) |

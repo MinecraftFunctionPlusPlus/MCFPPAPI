@@ -4,9 +4,9 @@ lastUpdated: true
 
 # 实体与执行上下文
 
-实体值记录如何找到目标。可以使用选择器，也可以按名称或 UUID 创建实体值。
+用选择器、玩家名称或 UUID 来指定要操作的实体。要生成实体并记录它自己的数据，见[实体模板](./entity-templates)。
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     var players = @a
     var alex = entityByName("Alex")
@@ -19,9 +19,9 @@ func main() {
 
 ## 在每个目标的位置执行
 
-`withPosCtx` 为每个目标调用一次回调。它设置执行位置、朝向和维度。回调提供空间信息。需要确定的执行者时使用实体上下文。
+`withPosCtx` 在每个目标的位置调用一次回调。命令使用目标的位置、朝向和维度，`@s` 仍指向原来的执行者。
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     @a.withPosCtx { ctx ->
         /particle minecraft:flame ~ ~1 ~ 0 0 0 0 1
@@ -29,13 +29,13 @@ func main() {
 }
 ```
 
-这个函数在每位玩家的位置生成粒子。`withPosCtx` 保留调用者的执行身份。
+这个函数在每位玩家头顶生成粒子。
 
 ## 以每个目标的身份执行
 
 `withEntityCtx` 切换执行者。位置沿用调用处的位置。
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     @a.withEntityCtx { ctx ->
         /say Hello
@@ -49,7 +49,7 @@ func main() {
 
 `onPassengers` 获取直接乘客。其他关系包括 `onVehicle`、`onOrigin`、`onOwner`、`onController`、`onLeasher`、`onTarget` 和 `onAttacker`。这些关系需要 Minecraft 1.19.4 或更新版本。
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     @s.withPosCtx { origin ->
         origin.onPassengers { passenger ->
@@ -61,7 +61,7 @@ func main() {
 
 在游戏中以一个有乘客的实体运行这个函数。它会把直接乘客传送到 `origin.pos`。位置值包含维度，`tp` 会一并使用。
 
-`ctx.executor` 绑定当前回调的实体身份。`ctx.pos` 记录当前回调的位置和维度。把这些值用于当前同步回调及其调用的同步函数，可以在嵌套操作中保持目标明确。
+`ctx.executor` 指向这次回调的实体。`ctx.pos` 保存这次回调的位置和维度。继续在回调中遍历其他实体时，可以通过外层的 `ctx` 找到原来的目标。
 
 ## 运行需要执行者的函数
 
@@ -75,7 +75,7 @@ execute as @a at @s run function demo:main
 
 ## 声明函数需要的位置上下文
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 import mcfpp.lang:*
 
 context(ctx: PosContext)

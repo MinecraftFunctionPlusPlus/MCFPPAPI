@@ -6,7 +6,7 @@ lastUpdated: true
 
 Use an `EntityRef<ItemDisplay>` to operate on a spawned item display. `transform.y` moves the model relative to the entity. `transform.scale.x` changes one component of its scale. Use `entityByUUID<ItemDisplay>(id)` for a known UUID. The caller supplies the type; use `checkType<ItemDisplay>()` to check the entity at runtime.
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func timers() {
     loop(10) { frame ->
         /say repeated-every-10-ticks

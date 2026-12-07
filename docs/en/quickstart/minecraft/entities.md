@@ -4,9 +4,11 @@ lastUpdated: true
 
 # Entities and execution contexts
 
+See [Entity templates](./entity-templates) to create summonable entities that store their own data.
+
 An entity value records how to find a target. Use a selector, a player name, or a UUID.
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     var players = @a
     var alex = entityByName("Alex")
@@ -21,7 +23,7 @@ func main() {
 
 `withPosCtx` invokes its callback once per target. It sets position, rotation, and dimension. The callback supplies a spatial context. Use an entity context when the operation requires a bound executor.
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     @a.withPosCtx { ctx ->
         /particle minecraft:flame ~ ~1 ~ 0 0 0 0 1
@@ -35,7 +37,7 @@ This function creates a particle at each player. `withPosCtx` preserves the call
 
 `withEntityCtx` changes the executor. It preserves the position at the call site.
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     @a.withEntityCtx { ctx ->
         /say Hello
@@ -49,7 +51,7 @@ Use `targets.forEachAt { ctx -> ... }` to execute as and at each target. In the 
 
 `onPassengers` selects direct passengers. Other relations include `onVehicle`, `onOrigin`, `onOwner`, `onController`, `onLeasher`, `onTarget`, and `onAttacker`. These relations require Minecraft 1.19.4 or later.
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     @s.withPosCtx { origin ->
         origin.onPassengers { passenger ->
@@ -75,7 +77,7 @@ This command calls `main` as each player at that player's position. Read [Native
 
 ## Declare a position requirement
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 import mcfpp.lang:*
 
 context(ctx: PosContext)

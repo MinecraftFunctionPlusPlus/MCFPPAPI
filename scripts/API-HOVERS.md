@@ -38,6 +38,27 @@ pnpm docs:i18n
 
 If the local MCFPM snapshot dependencies are supplied by a sibling checkout, add `--include-build ../Mcfpm` to the Gradle command. A normal website build uses the committed catalog and needs no compiler checkout.
 
+`mcfpp-stdlib.json` adds documentation for standard library members that the core export misses. Each entry records the source file to check when a signature or behavior changes. Edit the Chinese description in the catalog and its English counterpart in `api-doc-translations-stdlib.mjs`, then run `pnpm docs:i18n`. Use `api=mcfpp-lang,mcfpp-stdlib` on the relevant fences. For common names such as `size` or `merge`, use `symbols=` to choose the receiver shown in the card.
+
+## Regenerate the standard library reference
+
+Run these commands in the adjacent repositories:
+
+```powershell
+# MCFPP
+.\gradlew.bat exportStdlibApiDocs exportStdlibProviderDocs
+# MCFPPAPI
+pnpm docs:reference --import
+pnpm test:api-hover
+pnpm docs:build
+```
+
+`exportStdlibApiDocs` compiles the standard library sources for the default target, Minecraft 26.3. Change the target with `-PstdlibDocTarget=...`. The exporter records source declarations and members registered by the compiler. The provider export reads KDoc for the bound Kotlin implementations.
+
+The import generates a snapshot in `docs/assets/stdlib-reference.json` and namespace pages under each locale's `api/reference/`. Add missing source comments to MCFPP or KDoc to the provider. The import writes unresolved descriptions to the compiler's `build/docs/stdlib-doc-gaps.json`. `stdlib-reference-notes.mjs` describes calls that the compiler binds directly. `stdlib-reference-translations.mjs` supplies translations for the source text.
+
+For code fences use `api=mcfpp-reference` to select the generated catalog. Its cards link to the full entry. VitePress reloads the development server when the generated snapshot changes. Site builds use the checked snapshot and verify the generated pages. They require no adjacent compiler checkout.
+
 ## Kotlin and KDoc
 
 The `kotlin-mni` catalog contains public/protected Kotlin declarations from `top.mcfpp.mni.api`, `top.mcfpp.annotations`, and `Command.kt`. Kotlin cards show these host APIs' KDoc. MCFPP cards show `///` on explicit MCFPP declarations, including native MNI and macro bindings.

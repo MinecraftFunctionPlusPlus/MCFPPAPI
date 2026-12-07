@@ -6,7 +6,7 @@ lastUpdated: true
 
 `list<T>` stores elements of one type. Indices start at `0`.
 
-```mcfpp
+```mcfpp api=mcfpp-lang,mcfpp-stdlib symbols=mcfpp.lang:print,mcfpp.lang:list.add,mcfpp.lang:list.removeAt,mcfpp.lang:list.size,mcfpp.lang:list.indexOf
 func main() {
     var rewards: list<int> = [10, 20]
     rewards.add(30)
@@ -14,6 +14,8 @@ func main() {
 
     print(rewards[0])
     print(rewards.size())
+    print(rewards.indexOf(30))
+    print(rewards.indexOf(99))
 
     for (reward: rewards) {
         print(reward)
@@ -22,6 +24,8 @@ func main() {
 ```
 
 After removal, the list is `[20, 30]`. `rewards[0]` is `20` and `size()` is `2`.
+
+Indices start at `0`. `indexOf` finds the first match and `lastIndexOf` finds the last. Both return `-1` if the list has no match.
 
 ## Common methods
 

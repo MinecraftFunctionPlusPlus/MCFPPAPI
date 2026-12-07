@@ -3048,6 +3048,441 @@
       "sourceHash": "1da85476ba237539193523078fce704c54e6116c962ea0bcf400d7f731642f91",
       "markdown": "Teleports the target entities to a context position using its captured dimension. Returns the command’s numeric result and success status.",
       "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.empty(): text": {
+      "sourceHash": "36066cbce1569489d300c4abfe720919941c7a6d8bf2322a8a7339171cb22bf1",
+      "markdown": "Creates empty text.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.of(value: string): text": {
+      "sourceHash": "563d2bad358a07dd28a70f1e43037d2b573f80365eeaf1a2e4fb884894691b0e",
+      "markdown": "Creates display text from the literal value.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.of(value: int): text": {
+      "sourceHash": "563d2bad358a07dd28a70f1e43037d2b573f80365eeaf1a2e4fb884894691b0e",
+      "markdown": "Creates display text from the literal value.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.of(value: bool): text": {
+      "sourceHash": "563d2bad358a07dd28a70f1e43037d2b573f80365eeaf1a2e4fb884894691b0e",
+      "markdown": "Creates display text from the literal value.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.fromJson(json: string): text": {
+      "sourceHash": "6191d75e65fda0969928557c209e2e6481a889177308c0032c8ec8b76cd9ac2f",
+      "markdown": "Creates `text` from a JSON text component such as `{\"text\":\"Hello\"}`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.keybind(key: string): text": {
+      "sourceHash": "c6487acee1643a8b2c5aaa0be7e0a564400274e5c3df3e0dfedc7f2afc6252fb",
+      "markdown": "Displays the key the player assigned to a binding, such as `key.jump`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.translatable(key: string): text": {
+      "sourceHash": "32c4f9ee55579514baa5985312cad5284cf30596b9c49d4a21aef9db941c003a",
+      "markdown": "Displays the translation for the key in the player's client language.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.translatable(key: string, args: list<text>): text": {
+      "sourceHash": "35b0f8ae5cbd29c27ba89a6441d9888c003a0f746b2de842e4940f9ad1ab1d21",
+      "markdown": "Fills the placeholders in the translation with the text in `args`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.translatable(key: string, args: list<text>, fallback: string): text": {
+      "sourceHash": "67d412183c0ae071752861f1d21194f17076de0e175b7db12edbf974186a7068",
+      "markdown": "Fills the translation with `args`. The client uses `fallback` if it lacks the translation key.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.selector(selector: string): text": {
+      "sourceHash": "550f51d408694c0874dddf79f63b3922b446794f663bf42a2198f4a70a5f3468",
+      "markdown": "Displays the names of the entities that match the selector.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.selector(selector: string, separator: text): text": {
+      "sourceHash": "5425fe37424d2d02fb21ae7144ff84b47d7dcee9c25695fdb9a199f491a9527a",
+      "markdown": "Displays the names of matching entities with `separator` between them.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.score(holder: string, objective: string): text": {
+      "sourceHash": "ff2dac3c8c6ab0f375ea330b4935bc3084ce734531bd6f62134e0948cce6635a",
+      "markdown": "Displays the score of `holder` in the specified objective.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.nbtStorage(storage: string, path: string, interpret: bool): text": {
+      "sourceHash": "909129255b166781a20a510c41706eb4b91f90b6a78d34b147d105bbf1504a31",
+      "markdown": "Displays NBT from command storage. When `interpret` is `true`, Minecraft reads the content as a text component.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.join(parts: list<text>, separator: text): text": {
+      "sourceHash": "659638eb1bd4dd4ee6378428c03a83d55d431987ae4a456728d2fefbd500c723",
+      "markdown": "Joins the text in the list with a separator between adjacent entries.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:Text.join(parts: list<text>): text": {
+      "sourceHash": "346533a9c7a21be6999e64f5db9753d05030ddb5c10f4a0fd640cd10f8a69556",
+      "markdown": "Joins the text in the list in order.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.toJson(): string": {
+      "sourceHash": "ab7963bb71c4a2a875c3ad8bc4b5a4cbdbf1ade9856a60d2ef5215236f4f25d9",
+      "markdown": "Returns the text component as a JSON string.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.color(name: string): text": {
+      "sourceHash": "9997cb233e054ee696f28b0f1d25809d0a07a70f0553a9e2fb545cb2a178d1fb",
+      "markdown": "Returns text in a named color or a hex color, such as `\"gold\"` or `\"#FFAA00\"`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.color(rgb: int): text": {
+      "sourceHash": "107e4d54e564e8ce0b48faa348ea025b26e7892fd8d0eb601210a2cd566f7fe0",
+      "markdown": "Returns text in the given RGB color. For example, `16755200` represents `#FFAA00`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.font(id: string): text": {
+      "sourceHash": "3860ff2b9c86576bedc18f219d4dd70eb5318bcd28be29e2625d7520e4f79ceb",
+      "markdown": "Returns text that uses the given font resource.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.insertion(value: string): text": {
+      "sourceHash": "a76262e7fb0ef3a0767aed4d8376cca38c9c230a065c80a6631e9ba3d7ecf0bc",
+      "markdown": "Shift-clicking the text inserts `value` into the chat input.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.bold(): text": {
+      "sourceHash": "df777953bc5b8264f30803806a14fcf7f176ba9b253a80a5c8b5735648a421a1",
+      "markdown": "Returns text with bold enabled.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.bold(enabled: bool): text": {
+      "sourceHash": "68ef18132aaaa939fa70d2dc4670fc93471b26ce06cbf60a20013418a24f1050",
+      "markdown": "Returns text with the bold setting applied. Pass `false` to turn it off.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.italic(): text": {
+      "sourceHash": "d122999c64b565d4f649d37569c3531e7f1c5cab0da829ace7eb1e03ef5effde",
+      "markdown": "Returns text with italic enabled.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.italic(enabled: bool): text": {
+      "sourceHash": "6b205e960daa5ac99d738864baf496bd2e8536108a7530fc7f254f4255ea3192",
+      "markdown": "Returns text with the italic setting applied. Pass `false` to turn it off.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.underlined(): text": {
+      "sourceHash": "eb84f33c3225dc7b38ff8a705a9d423e90e46daf1b8728c942df3b85c0dadbe1",
+      "markdown": "Returns text with underline enabled.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.underlined(enabled: bool): text": {
+      "sourceHash": "70b3dbc6da78082eb6ec7e54e3d716b46b89455b699a3655f983fb22c3bde54a",
+      "markdown": "Returns text with the underline setting applied. Pass `false` to turn it off.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.strikethrough(): text": {
+      "sourceHash": "f322d48eb253c829c29130d93b498d7b8d540170db3343b7ab76689ca5317c89",
+      "markdown": "Returns text with strikethrough enabled.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.strikethrough(enabled: bool): text": {
+      "sourceHash": "ba499992beecae9a23aa0166940769a5af3fe49c27a79c2249c5db59effb8748",
+      "markdown": "Returns text with the strikethrough setting applied. Pass `false` to turn it off.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.obfuscated(): text": {
+      "sourceHash": "41724c39b91d57e07105603c1ce486c67acd4a4e8d383ac5e007d77ccf27ad90",
+      "markdown": "Returns text with obfuscation enabled.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.obfuscated(enabled: bool): text": {
+      "sourceHash": "49473c72c8ae7913b90f45da1e08bf2245245a7debce435a6518dbd6075cbaba",
+      "markdown": "Returns text with the obfuscation setting applied. Pass `false` to turn it off.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.hover(value: text): text": {
+      "sourceHash": "e693739de7b81e82ba97a2dc0d96aaf2e2b67d1764dd60490fccf4c4f066de0b",
+      "markdown": "Returns text that displays `value` when the player hovers over it.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.runCommand(command: string): text": {
+      "sourceHash": "3f1a6f1c653d8358842288be391628ed585b798c6fa73aff4319390b746d4a9a",
+      "markdown": "Returns clickable text that runs the command as the player.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.suggestCommand(command: string): text": {
+      "sourceHash": "d44891cc02e194c4af41d61386a8ebc29afc190c77619546d3f314906ec59f56",
+      "markdown": "Returns clickable text that fills the chat input with the command.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.openUrl(url: string): text": {
+      "sourceHash": "a279d77381a7842fb12093498ca87a75d646f6108004c472832ba80cd2bdedf7",
+      "markdown": "Returns text with a clickable web link.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.copyToClipboard(value: string): text": {
+      "sourceHash": "791841b9a2e5e13ef487ae2c77deb21d652cf387622aa63c2f08ead27b636c30",
+      "markdown": "Clicking the text copies `value` to the clipboard.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.changePage(page: int): text": {
+      "sourceHash": "9ba3b25f9079b850f1839a8c94374fbd7b6664a0d1651aaeffb6f306d6436b6c",
+      "markdown": "Clicking the text in a book changes to the specified page.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.append(value: text): text": {
+      "sourceHash": "5a025fb5be125cc5ddb7f1e026cc4f0133098899fce2d314d1232636d98a4e5c",
+      "markdown": "Returns the result of appending a text component.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:text.append(value: string): text": {
+      "sourceHash": "f0337a4dfd631452e2902076903a656f856e15be56af4f5eeb711667bf564b2c",
+      "markdown": "Returns the result of appending a string.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:nbt.merge(other: nbt): nbt": {
+      "sourceHash": "3984864b8f30126b2cc58380ea225dafeae4a38f51cd9bc382782bc59f903095",
+      "markdown": "Returns a merged copy of two NBT compounds. Keys from `other` take precedence. If both values are compounds, the merge also combines their fields.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:entity.count(): int": {
+      "sourceHash": "a15c1252914ddccc48442a59065a24af43ae31db89b1b8ce977722007266536f",
+      "markdown": "Counts the entities that match when the query runs.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:entity.hasTag(tag: string): bool": {
+      "sourceHash": "49efd5424754ed437d8ebc521d049be446102d6466c679b8705c017cd4c247ae",
+      "markdown": "Returns `true` if at least one matching entity has the tag.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:entity.exists(): bool": {
+      "sourceHash": "abc7b21596b7e7f7cb793ea4f797aae7724d1b69cceb648ad449c4a40ef4d2e5",
+      "markdown": "Returns `true` if an entity matches.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:entity.checkType<T: type>(): bool": {
+      "sourceHash": "7622fcd0aacb5165b84d2a5af443d2ca346f716d63ac19b19e98bc00fc493dca",
+      "markdown": "Checks whether the target belongs to `T`. The target must select at most one entity. Custom templates use tags added when summoned.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.size(): int": {
+      "sourceHash": "1721e757f9a9df69121c91a39087349794284e85dee2f79b8d5964d64b7cde2b",
+      "markdown": "Returns the number of elements in the list.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.isEmpty(): bool": {
+      "sourceHash": "7893a8cb51de2db012d3c9acf1f337966f530b3680ee4d6b43152196256e58b9",
+      "markdown": "Returns `true` when the list has no elements.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.add(value: E)": {
+      "sourceHash": "17fe94b5f4bca82e0debf185dfa8cc1dc9bfe9f2165be593840ac157b70bef66",
+      "markdown": "Adds the element to the end of the list.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.prepend(value: E)": {
+      "sourceHash": "9802fa31ead5fc4efca115df077b04b9247ac63f7481afe204cccb1d179d6fce",
+      "markdown": "Adds the element to the start of the list.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.addAll(values: list<E>)": {
+      "sourceHash": "1a6a41fb0af02910918166cf023774562425742a105d2d12390e3789db39ca1c",
+      "markdown": "Adds the elements to the end of the list in order.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.prependAll(values: list<E>)": {
+      "sourceHash": "f929381b0baba086737543d2817d8116eba68d38f54890dd5ea45230e0c9fe3b",
+      "markdown": "Adds the elements to the start of the list in order.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.insert(index: int, value: E)": {
+      "sourceHash": "ba2775f0fa285d066f642d8b0aa66c04550a5fe578c3e6320efb511c8fa59d15",
+      "markdown": "Inserts an element at the specified zero-based index.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.removeAt(index: int)": {
+      "sourceHash": "047cc774fe96d7f41abc55123433569a855d76296f9d52cc83526ff7dd5e9e04",
+      "markdown": "Removes the element at the specified index.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.remove(value: E)": {
+      "sourceHash": "9aecc30d6681e485b762a16caacc2a2614c4acf982c9fc9a16259b262cf5765c",
+      "markdown": "Removes the first element equal to `value`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.indexOf(value: E): int": {
+      "sourceHash": "ba0f7bf444efd79bd17e00de6784ef8e558f6c3ef5fdc526678a091d2f7e8199",
+      "markdown": "Returns the index of the first match, or `-1` if no element matches.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.lastIndexOf(value: E): int": {
+      "sourceHash": "5d8c69b05dd899feb17b9cbae04603833150671df1bc99f3c28ce0ab8da75fad",
+      "markdown": "Returns the index of the last match, or `-1` if no element matches.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.contains(value: E): bool": {
+      "sourceHash": "6e1baa34e333d9034b4631da84ba9c75e2f7258878210ee3bf5af52e7db24880",
+      "markdown": "Returns `true` if an element equals `value`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:list.clear()": {
+      "sourceHash": "9ade906584e83d41a24c43d29af74cf48f852f50d51f4145ce2b5abec8480e31",
+      "markdown": "Removes every element from the list.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:dict.size(): int": {
+      "sourceHash": "d3053520666ecbe446be4da37f2851a050460b793cccd3a3907fea6c4db9ceeb",
+      "markdown": "Returns the number of entries in the dictionary.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:dict.isEmpty(): bool": {
+      "sourceHash": "37eec241da7be79fd4bcd08232483799a3a23d546a806485be394dd9ef844458",
+      "markdown": "Returns `true` when the dictionary has no entries.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:dict.containsKey(key: string): bool": {
+      "sourceHash": "2e6af0ebd055a98273b144a5abdb01a4af9d999385b92b8d507e902c08ca4aac",
+      "markdown": "Returns `true` if the dictionary has `key`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:dict.remove(key: string)": {
+      "sourceHash": "1868860686d516b4fd52022b72003cd5c42299fe62d69a00e8b27aaf1c1c2333",
+      "markdown": "Removes `key` and its value.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:dict.merge(other: dict<E>)": {
+      "sourceHash": "68ad4f2f73e7900a304c58aa5c0c20c24e961187967c6d58acf5fa923c0496c5",
+      "markdown": "Merges `other` into this dictionary. Values from `other` take precedence.",
+      "tags": []
+    },
+    "stdlib:mcfpp.lang:dict.clear()": {
+      "sourceHash": "31787b36575400381392048b716cb6251de353d4ce73c78e7987a066745e3bde",
+      "markdown": "Removes every entry from the dictionary.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Scoreboard.addObjective(objective: string): CommandResult": {
+      "sourceHash": "99640b4809c17452d440256d3f036ef00849f6f5e0669baa9cc503b1f9ab976b",
+      "markdown": "Creates a `dummy` objective. Commands or code manage its scores.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Scoreboard.addObjective(objective: string, criterion: string): CommandResult": {
+      "sourceHash": "1f28b0535dfc0d060405e6cd6832933d12805b1ca3b22e265977b6311c98a271",
+      "markdown": "Creates an objective with the specified Minecraft criterion.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Scoreboard.removeObjective(objective: string): CommandResult": {
+      "sourceHash": "5f7c64e2aafa4fa55826da6cf6b7624003b9ce6f6267169f65b46e333fcf2709",
+      "markdown": "Removes the objective and its scores.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Scoreboard.setDisplay(slot: string, objective: string): CommandResult": {
+      "sourceHash": "10063704aa3d66b686da47deb7f9f58e585f38f33b2f9927a3bb40f1b39b4771",
+      "markdown": "Shows the objective in the specified slot, such as `sidebar`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Scoreboard.clearDisplay(slot: string): CommandResult": {
+      "sourceHash": "0f6fc3f683b841205b0c1bd7cc9e3cba47ce53d6952b6fe0f1ac4f1e1cf56114",
+      "markdown": "Clears the objective displayed in the given slot.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Scoreboard.reset(target: entity, objective: string): CommandResult": {
+      "sourceHash": "39a6f2140860df9c677744002b3690062e57adc76848d4cd6e95745c95082fac",
+      "markdown": "Removes the targets' scores for the given objective.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Scoreboard.resetAll(target: entity): CommandResult": {
+      "sourceHash": "a5110e1443bf515ac210c8e0fd07c6484f03354103973f1fa13cfa6e1b6a1e88",
+      "markdown": "Removes the targets' scores from all objectives.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Team.register(): CommandResult": {
+      "sourceHash": "3df7bb63f76326fb0303b41ecfe8e8846b2950ea4be9e593e2833bc68e5366f6",
+      "markdown": "Creates a team in the world with this ID and display name.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Team.unregister(): CommandResult": {
+      "sourceHash": "c2203f48d2cc7ba5feb9b694a2231a432e602c32b695a1d315710629a974cba3",
+      "markdown": "Removes this team from the world.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Team.clear(): CommandResult": {
+      "sourceHash": "8c4520f27dd5f53d30d941a8cf2f93185e0c04e14f0b8f267e23bde1c09d2603",
+      "markdown": "Removes all members and keeps the team and its settings.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:entity.joinTeam(team: Team): CommandResult": {
+      "sourceHash": "ce8df9984f19bf238047b4b2eb21b9cf3d6ef6e876132f0fb09c084f23a3fe04",
+      "markdown": "Adds matching entities to the given team.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:entity.leaveTeam(): CommandResult": {
+      "sourceHash": "26897b4f02c17937ca489b8004b42a7c2901efb30c530331f458e3977e392e11",
+      "markdown": "Removes matching entities from their teams.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Random.rand(bounds: range): int": {
+      "sourceHash": "747d5b66172809e08aa40ab8bb42c6036c074f104c1440beae92cd966b8bddad",
+      "markdown": "Returns a random integer from the inclusive range.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Random.roll(bounds: range): int": {
+      "sourceHash": "535565b6010fc351ed13fa2b44be93076d13ae8681fb403f2ae2dc8cc6ae3f5f",
+      "markdown": "Returns a random integer from the inclusive range and announces the result in chat.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Time.tick(amount: int): Time": {
+      "sourceHash": "ae9b6a720955d1350e86c3715eab3231c30f29b956255587344c2ea7f6b8763a",
+      "markdown": "Creates a time value of `amount` game ticks.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Time.second(amount: int): Time": {
+      "sourceHash": "aa7fafaddb4ca48d4b149163581afdc4b9e28be941e84318e9138429588af14c",
+      "markdown": "Converts seconds at `20` game ticks per second.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Time.min(amount: int): Time": {
+      "sourceHash": "cb75448bd948bc29015d77f2ece327540cbcea9278d003bda0ee993d66b336d9",
+      "markdown": "Converts minutes at `1200` game ticks per minute.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Time.hour(amount: int): Time": {
+      "sourceHash": "f7ac978ad85d629d5aa10f759aac9a882150feb626ed88af1a7538b246b1c699",
+      "markdown": "Converts hours at `72000` game ticks per hour.",
+      "tags": []
+    },
+    "stdlib:mcfpp.minecraft:Time.gameDay(amount: int): Time": {
+      "sourceHash": "46005a97d57eaae8c023796b5d3a74d0481e06569b7713455bae6148338c8d47",
+      "markdown": "Converts Minecraft days at `24000` game ticks per day.",
+      "tags": []
+    },
+    "stdlib:mcfpp.math:isqrt(x: int): int": {
+      "sourceHash": "6a088c883f5bbb423b7907d25fe132a501c3190fafee7cbe870483c2c8992855",
+      "markdown": "Returns the largest nonnegative integer whose square is at most `x`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.math:floorMod(x: int, y: int): int": {
+      "sourceHash": "529184d888f95e4d90fde577d1d7642e44f3b7478ec85510cbae2e4b4de3051f",
+      "markdown": "Returns the remainder from floor division. With a positive divisor, the result is between `0` and `y - 1`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.math:lerp(a: float, b: float, t: float): float": {
+      "sourceHash": "46ae4e0bfa6afdc263e449fb60df23083c92b0ceac3bda0773a66a4ac152b948",
+      "markdown": "Computes `a + (b - a) * t`. A factor of `0` gives `a`, and a factor of `1` gives `b`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.math:sinCos(x: float): SinCos": {
+      "sourceHash": "5829a5b2fc6407bc223b45dcb8e5cd12e1d47506af9dc0591d6ad734fe7d6c64",
+      "markdown": "Returns the sine and cosine of `x`, measured in radians.",
+      "tags": []
+    },
+    "stdlib:mcfpp.math:clamp(x: int, lower: int, upper: int): int": {
+      "sourceHash": "fa984d120f5521175d3a5ccf16b068cf3a9055e06a688fdedfc1bdfd45c970c8",
+      "markdown": "Limits `x` to the inclusive range from `lower` to `upper`.",
+      "tags": []
+    },
+    "stdlib:mcfpp.math:clamp(x: float, lower: float, upper: float): float": {
+      "sourceHash": "fa984d120f5521175d3a5ccf16b068cf3a9055e06a688fdedfc1bdfd45c970c8",
+      "markdown": "Limits `x` to the inclusive range from `lower` to `upper`.",
+      "tags": []
     }
   }
 }

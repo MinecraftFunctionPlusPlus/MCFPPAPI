@@ -2,9 +2,9 @@
 lastUpdated: true
 ---
 
-# 测试 MCFPP 源码
+# 编写测试
 
-把下面的文件保存为 `src/test/mcfpp/arithmetic_test.mcfpp`。测试可以直接使用本工程的正式源码。`@Test` 标记顶层、无参数、返回 `void` 的函数。
+把下面的文件保存为 `src/test/mcfpp/arithmetic_test.mcfpp`。测试可以直接使用本工程的正式源码。`@Test` 只能用于顶层、无参数、返回 `void` 的函数。
 
 ```mcfpp
 import mcfpp.test:*
@@ -27,4 +27,4 @@ mcfpp test --tests 'showcase.debugger:recursiveResult' --dsb-jar /path/to/datapa
 
 在 IDEA 中点击测试函数旁的运行按钮，可以从结果树跳转回源码。终端中可以设置 `DSB_JAR` 代替每次传参。CI 可读取 `build/tests/mcfpp/TEST-mcfpp.xml`。`--tests` 支持 `*` 并只选择 MCFPP 测试；不加筛选的 `mcfpp test` 在启用 MNI 的工程还会运行 JVM 测试。
 
-[跟随示例 09 调试失败和递归调用](/zh/examples/09-tests-debugger)
+跟随[示例 09](/zh/examples/09-tests-debugger) 调试失败和递归调用。

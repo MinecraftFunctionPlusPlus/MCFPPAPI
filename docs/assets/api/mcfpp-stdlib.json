@@ -1,0 +1,1972 @@
+{
+  "schemaVersion": 1,
+  "module": "MCFPP standard library",
+  "language": "mcfpp",
+  "symbols": [
+    {
+      "id": "stdlib:mcfpp.lang:Text.empty(): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "empty",
+      "kind": "native",
+      "signature": "func empty(): text",
+      "access": "public",
+      "markdown": "创建空文本。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.of(value: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "of",
+      "kind": "native",
+      "signature": "func of(value: string): text",
+      "access": "public",
+      "markdown": "把值的字面内容变成可显示的文本。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.of(value: int): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "of",
+      "kind": "native",
+      "signature": "func of(value: int): text",
+      "access": "public",
+      "markdown": "把值的字面内容变成可显示的文本。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.of(value: bool): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "of",
+      "kind": "native",
+      "signature": "func of(value: bool): text",
+      "access": "public",
+      "markdown": "把值的字面内容变成可显示的文本。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "bool"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.fromJson(json: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "fromJson",
+      "kind": "native",
+      "signature": "func fromJson(json: string): text",
+      "access": "public",
+      "markdown": "把 JSON 文本组件转为 `text`。例如可传入 `{\"text\":\"Hello\"}`。",
+      "parameters": [
+        {
+          "name": "json",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.keybind(key: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "keybind",
+      "kind": "native",
+      "signature": "func keybind(key: string): text",
+      "access": "public",
+      "markdown": "显示玩家为按键绑定设置的按键，例如 `key.jump`。",
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.translatable(key: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "translatable",
+      "kind": "native",
+      "signature": "func translatable(key: string): text",
+      "access": "public",
+      "markdown": "用玩家的客户端语言显示翻译键对应的文本。",
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.translatable(key: string, args: list<text>): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "translatable",
+      "kind": "native",
+      "signature": "func translatable(key: string, args: list<text>): text",
+      "access": "public",
+      "markdown": "用 `args` 中的文本填入译文里的占位符。",
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "list<text>"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.translatable(key: string, args: list<text>, fallback: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "translatable",
+      "kind": "native",
+      "signature": "func translatable(key: string, args: list<text>, fallback: string): text",
+      "access": "public",
+      "markdown": "用 `args` 填入译文。客户端找不到翻译键时使用 `fallback`。",
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "list<text>"
+        },
+        {
+          "name": "fallback",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.selector(selector: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "selector",
+      "kind": "native",
+      "signature": "func selector(selector: string): text",
+      "access": "public",
+      "markdown": "显示选择器匹配的实体名称。",
+      "parameters": [
+        {
+          "name": "selector",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.selector(selector: string, separator: text): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "selector",
+      "kind": "native",
+      "signature": "func selector(selector: string, separator: text): text",
+      "access": "public",
+      "markdown": "显示选择器匹配的实体名称，并在名称之间插入 `separator`。",
+      "parameters": [
+        {
+          "name": "selector",
+          "type": "string"
+        },
+        {
+          "name": "separator",
+          "type": "text"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.score(holder: string, objective: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "score",
+      "kind": "native",
+      "signature": "func score(holder: string, objective: string): text",
+      "access": "public",
+      "markdown": "显示 `holder` 在指定计分项中的分数。",
+      "parameters": [
+        {
+          "name": "holder",
+          "type": "string"
+        },
+        {
+          "name": "objective",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.nbtStorage(storage: string, path: string, interpret: bool): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "nbtStorage",
+      "kind": "native",
+      "signature": "func nbtStorage(storage: string, path: string, interpret: bool): text",
+      "access": "public",
+      "markdown": "显示命令存储中的 NBT。`interpret` 为 `true` 时，把找到的内容当作文本组件。",
+      "parameters": [
+        {
+          "name": "storage",
+          "type": "string"
+        },
+        {
+          "name": "path",
+          "type": "string"
+        },
+        {
+          "name": "interpret",
+          "type": "bool"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/TextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.join(parts: list<text>, separator: text): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "join",
+      "kind": "function",
+      "signature": "func join(parts: list<text>, separator: text): text",
+      "access": "public",
+      "markdown": "连接列表里的文本，在相邻两项之间插入分隔文本。",
+      "parameters": [
+        {
+          "name": "parts",
+          "type": "list<text>"
+        },
+        {
+          "name": "separator",
+          "type": "text"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/mcfpp/lang/Text.mcfpp"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:Text.join(parts: list<text>): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "name": "join",
+      "kind": "function",
+      "signature": "func join(parts: list<text>): text",
+      "access": "public",
+      "markdown": "依次连接列表里的文本。",
+      "parameters": [
+        {
+          "name": "parts",
+          "type": "list<text>"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/mcfpp/lang/Text.mcfpp"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.toJson(): string",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "toJson",
+      "kind": "native",
+      "signature": "func toJson(): string",
+      "access": "public",
+      "markdown": "返回文本组件的 JSON 字符串。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "string",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.color(name: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "color",
+      "kind": "native",
+      "signature": "func color(name: string): text",
+      "access": "public",
+      "markdown": "返回带指定颜色的文本。可以用 `\"gold\"` 或 `\"#FFAA00\"`。",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.color(rgb: int): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "color",
+      "kind": "native",
+      "signature": "func color(rgb: int): text",
+      "access": "public",
+      "markdown": "返回带指定 RGB 颜色的文本。例如 `16755200` 对应 `#FFAA00`。",
+      "parameters": [
+        {
+          "name": "rgb",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.font(id: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "font",
+      "kind": "native",
+      "signature": "func font(id: string): text",
+      "access": "public",
+      "markdown": "返回使用指定字体资源的文本。",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.insertion(value: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "insertion",
+      "kind": "native",
+      "signature": "func insertion(value: string): text",
+      "access": "public",
+      "markdown": "按住 Shift 点击文本时，把 `value` 插入聊天输入框。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.bold(): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "bold",
+      "kind": "native",
+      "signature": "func bold(): text",
+      "access": "public",
+      "markdown": "返回带加粗的文本。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.bold(enabled: bool): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "bold",
+      "kind": "native",
+      "signature": "func bold(enabled: bool): text",
+      "access": "public",
+      "markdown": "返回设置了加粗的文本。传入 `false` 关闭这个样式。",
+      "parameters": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.italic(): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "italic",
+      "kind": "native",
+      "signature": "func italic(): text",
+      "access": "public",
+      "markdown": "返回带斜体的文本。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.italic(enabled: bool): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "italic",
+      "kind": "native",
+      "signature": "func italic(enabled: bool): text",
+      "access": "public",
+      "markdown": "返回设置了斜体的文本。传入 `false` 关闭这个样式。",
+      "parameters": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.underlined(): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "underlined",
+      "kind": "native",
+      "signature": "func underlined(): text",
+      "access": "public",
+      "markdown": "返回带下划线的文本。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.underlined(enabled: bool): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "underlined",
+      "kind": "native",
+      "signature": "func underlined(enabled: bool): text",
+      "access": "public",
+      "markdown": "返回设置了下划线的文本。传入 `false` 关闭这个样式。",
+      "parameters": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.strikethrough(): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "strikethrough",
+      "kind": "native",
+      "signature": "func strikethrough(): text",
+      "access": "public",
+      "markdown": "返回带删除线的文本。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.strikethrough(enabled: bool): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "strikethrough",
+      "kind": "native",
+      "signature": "func strikethrough(enabled: bool): text",
+      "access": "public",
+      "markdown": "返回设置了删除线的文本。传入 `false` 关闭这个样式。",
+      "parameters": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.obfuscated(): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "obfuscated",
+      "kind": "native",
+      "signature": "func obfuscated(): text",
+      "access": "public",
+      "markdown": "返回带乱码效果的文本。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.obfuscated(enabled: bool): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "obfuscated",
+      "kind": "native",
+      "signature": "func obfuscated(enabled: bool): text",
+      "access": "public",
+      "markdown": "返回设置了乱码效果的文本。传入 `false` 关闭这个样式。",
+      "parameters": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.hover(value: text): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "hover",
+      "kind": "native",
+      "signature": "func hover(value: text): text",
+      "access": "public",
+      "markdown": "返回带悬停说明的文本。鼠标移到文本上时显示 `value`。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "text"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.runCommand(command: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "runCommand",
+      "kind": "native",
+      "signature": "func runCommand(command: string): text",
+      "access": "public",
+      "markdown": "返回可点击的文本。点击时以玩家身份运行命令。",
+      "parameters": [
+        {
+          "name": "command",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.suggestCommand(command: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "suggestCommand",
+      "kind": "native",
+      "signature": "func suggestCommand(command: string): text",
+      "access": "public",
+      "markdown": "返回可点击的文本。点击时把命令填入聊天输入框。",
+      "parameters": [
+        {
+          "name": "command",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.openUrl(url: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "openUrl",
+      "kind": "native",
+      "signature": "func openUrl(url: string): text",
+      "access": "public",
+      "markdown": "返回可点击的链接文本。",
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.copyToClipboard(value: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "copyToClipboard",
+      "kind": "native",
+      "signature": "func copyToClipboard(value: string): text",
+      "access": "public",
+      "markdown": "点击文本时把 `value` 复制到剪贴板。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.changePage(page: int): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "changePage",
+      "kind": "native",
+      "signature": "func changePage(page: int): text",
+      "access": "public",
+      "markdown": "在书中点击文本时跳到指定页。",
+      "parameters": [
+        {
+          "name": "page",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.append(value: text): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "append",
+      "kind": "native",
+      "signature": "func append(value: text): text",
+      "access": "public",
+      "markdown": "返回前后两段文本连接后的结果。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "text"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:text.append(value: string): text",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "text",
+      "name": "append",
+      "kind": "native",
+      "signature": "func append(value: string): text",
+      "access": "public",
+      "markdown": "把字符串接到文本末尾并返回结果。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "text",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/JsonTextData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:nbt.merge(other: nbt): nbt",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "nbt",
+      "name": "merge",
+      "kind": "native",
+      "signature": "func merge(other: nbt): nbt",
+      "access": "public",
+      "markdown": "返回两个 NBT 对象合并后的副本。同名字段使用 `other` 的值。两边都是对象时继续合并内部字段。",
+      "parameters": [
+        {
+          "name": "other",
+          "type": "nbt"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "nbt",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:entity.count(): int",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "entity",
+      "name": "count",
+      "kind": "native",
+      "signature": "func count(): int",
+      "access": "public",
+      "markdown": "统计执行时匹配的实体数量。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "int",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:entity.hasTag(tag: string): bool",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "entity",
+      "name": "hasTag",
+      "kind": "native",
+      "signature": "func hasTag(tag: string): bool",
+      "access": "public",
+      "markdown": "只要匹配的实体中有一个带指定标签，就返回 `true`。",
+      "parameters": [
+        {
+          "name": "tag",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "bool",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:entity.exists(): bool",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "entity",
+      "name": "exists",
+      "kind": "native",
+      "signature": "func exists(): bool",
+      "access": "public",
+      "markdown": "有匹配的实体时返回 `true`。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "bool",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:entity.checkType<T: type>(): bool",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "entity",
+      "name": "checkType",
+      "kind": "native",
+      "signature": "func checkType<T: type>(): bool",
+      "access": "public",
+      "markdown": "检查至多匹配一个实体的目标是否属于 `T`。实体模板使用生成时添加的类型标签。",
+      "parameters": [],
+      "readonlyParameters": [
+        {
+          "name": "T",
+          "type": "type"
+        }
+      ],
+      "returnType": "bool",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.size(): int",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "size",
+      "kind": "native",
+      "signature": "func size(): int",
+      "access": "public",
+      "markdown": "返回列表的元素数量。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "int",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.isEmpty(): bool",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "isEmpty",
+      "kind": "native",
+      "signature": "func isEmpty(): bool",
+      "access": "public",
+      "markdown": "列表没有元素时返回 `true`。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "bool",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.add(value: E)",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "add",
+      "kind": "native",
+      "signature": "func add(value: E)",
+      "access": "public",
+      "markdown": "把元素添加到列表末尾。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "E"
+        }
+      ],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.prepend(value: E)",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "prepend",
+      "kind": "native",
+      "signature": "func prepend(value: E)",
+      "access": "public",
+      "markdown": "把元素添加到列表开头。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "E"
+        }
+      ],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.addAll(values: list<E>)",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "addAll",
+      "kind": "native",
+      "signature": "func addAll(values: list<E>)",
+      "access": "public",
+      "markdown": "按原顺序把多个元素添加到列表末尾。",
+      "parameters": [
+        {
+          "name": "values",
+          "type": "list<E>"
+        }
+      ],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.prependAll(values: list<E>)",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "prependAll",
+      "kind": "native",
+      "signature": "func prependAll(values: list<E>)",
+      "access": "public",
+      "markdown": "按原顺序把多个元素添加到列表开头。",
+      "parameters": [
+        {
+          "name": "values",
+          "type": "list<E>"
+        }
+      ],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.insert(index: int, value: E)",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "insert",
+      "kind": "native",
+      "signature": "func insert(index: int, value: E)",
+      "access": "public",
+      "markdown": "在指定索引插入元素。索引从 `0` 开始。",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "int"
+        },
+        {
+          "name": "value",
+          "type": "E"
+        }
+      ],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.removeAt(index: int)",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "removeAt",
+      "kind": "native",
+      "signature": "func removeAt(index: int)",
+      "access": "public",
+      "markdown": "删除指定索引处的元素。",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.remove(value: E)",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "remove",
+      "kind": "native",
+      "signature": "func remove(value: E)",
+      "access": "public",
+      "markdown": "删除第一个等于 `value` 的元素。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "E"
+        }
+      ],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.indexOf(value: E): int",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "indexOf",
+      "kind": "native",
+      "signature": "func indexOf(value: E): int",
+      "access": "public",
+      "markdown": "返回第一个匹配元素的索引。找不到时返回 `-1`。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "E"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "int",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.lastIndexOf(value: E): int",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "lastIndexOf",
+      "kind": "native",
+      "signature": "func lastIndexOf(value: E): int",
+      "access": "public",
+      "markdown": "返回最后一个匹配元素的索引。找不到时返回 `-1`。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "E"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "int",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.contains(value: E): bool",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "contains",
+      "kind": "native",
+      "signature": "func contains(value: E): bool",
+      "access": "public",
+      "markdown": "列表中有等于 `value` 的元素时返回 `true`。",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "E"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "bool",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:list.clear()",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "list",
+      "name": "clear",
+      "kind": "native",
+      "signature": "func clear()",
+      "access": "public",
+      "markdown": "清空列表。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTListData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:dict.size(): int",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "dict",
+      "name": "size",
+      "kind": "native",
+      "signature": "func size(): int",
+      "access": "public",
+      "markdown": "返回字典的键值对数量。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "int",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTDictionaryData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:dict.isEmpty(): bool",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "dict",
+      "name": "isEmpty",
+      "kind": "native",
+      "signature": "func isEmpty(): bool",
+      "access": "public",
+      "markdown": "字典没有键值对时返回 `true`。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "bool",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTDictionaryData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:dict.containsKey(key: string): bool",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "dict",
+      "name": "containsKey",
+      "kind": "native",
+      "signature": "func containsKey(key: string): bool",
+      "access": "public",
+      "markdown": "字典中有 `key` 时返回 `true`。",
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "bool",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTDictionaryData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:dict.remove(key: string)",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "dict",
+      "name": "remove",
+      "kind": "native",
+      "signature": "func remove(key: string)",
+      "access": "public",
+      "markdown": "删除 `key` 及其值。",
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTDictionaryData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:dict.merge(other: dict<E>)",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "dict",
+      "name": "merge",
+      "kind": "native",
+      "signature": "func merge(other: dict<E>)",
+      "access": "public",
+      "markdown": "把 `other` 合并到当前字典。同名键使用 `other` 中的值。",
+      "parameters": [
+        {
+          "name": "other",
+          "type": "dict<E>"
+        }
+      ],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTDictionaryData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.lang:dict.clear()",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.lang",
+      "owner": "dict",
+      "name": "clear",
+      "kind": "native",
+      "signature": "func clear()",
+      "access": "public",
+      "markdown": "清空字典。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/NBTDictionaryData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Scoreboard.addObjective(objective: string): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Scoreboard",
+      "name": "addObjective",
+      "kind": "native",
+      "signature": "func addObjective(objective: string): CommandResult",
+      "access": "public",
+      "markdown": "创建 `dummy` 计分项，由命令或代码管理分数。",
+      "parameters": [
+        {
+          "name": "objective",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Scoreboard.addObjective(objective: string, criterion: string): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Scoreboard",
+      "name": "addObjective",
+      "kind": "native",
+      "signature": "func addObjective(objective: string, criterion: string): CommandResult",
+      "access": "public",
+      "markdown": "按指定的 Minecraft 计分准则创建计分项。",
+      "parameters": [
+        {
+          "name": "objective",
+          "type": "string"
+        },
+        {
+          "name": "criterion",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Scoreboard.removeObjective(objective: string): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Scoreboard",
+      "name": "removeObjective",
+      "kind": "native",
+      "signature": "func removeObjective(objective: string): CommandResult",
+      "access": "public",
+      "markdown": "删除指定计分项及其中的分数。",
+      "parameters": [
+        {
+          "name": "objective",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Scoreboard.setDisplay(slot: string, objective: string): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Scoreboard",
+      "name": "setDisplay",
+      "kind": "native",
+      "signature": "func setDisplay(slot: string, objective: string): CommandResult",
+      "access": "public",
+      "markdown": "把计分项显示在指定位置，例如 `sidebar`。",
+      "parameters": [
+        {
+          "name": "slot",
+          "type": "string"
+        },
+        {
+          "name": "objective",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Scoreboard.clearDisplay(slot: string): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Scoreboard",
+      "name": "clearDisplay",
+      "kind": "native",
+      "signature": "func clearDisplay(slot: string): CommandResult",
+      "access": "public",
+      "markdown": "清除指定位置显示的计分项。",
+      "parameters": [
+        {
+          "name": "slot",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Scoreboard.reset(target: entity, objective: string): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Scoreboard",
+      "name": "reset",
+      "kind": "native",
+      "signature": "func reset(target: entity, objective: string): CommandResult",
+      "access": "public",
+      "markdown": "删除目标在指定计分项里的分数。",
+      "parameters": [
+        {
+          "name": "target",
+          "type": "entity"
+        },
+        {
+          "name": "objective",
+          "type": "string"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Scoreboard.resetAll(target: entity): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Scoreboard",
+      "name": "resetAll",
+      "kind": "native",
+      "signature": "func resetAll(target: entity): CommandResult",
+      "access": "public",
+      "markdown": "删除目标在所有计分项里的分数。",
+      "parameters": [
+        {
+          "name": "target",
+          "type": "entity"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Team.register(): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Team",
+      "name": "register",
+      "kind": "native",
+      "signature": "func register(): CommandResult",
+      "access": "public",
+      "markdown": "用当前队伍的 ID 和显示名称在世界中创建队伍。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/TeamData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Team.unregister(): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Team",
+      "name": "unregister",
+      "kind": "native",
+      "signature": "func unregister(): CommandResult",
+      "access": "public",
+      "markdown": "从世界中删除这支队伍。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/TeamData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Team.clear(): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Team",
+      "name": "clear",
+      "kind": "native",
+      "signature": "func clear(): CommandResult",
+      "access": "public",
+      "markdown": "移出所有队员，保留队伍和设置。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/TeamData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:entity.joinTeam(team: Team): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "entity",
+      "name": "joinTeam",
+      "kind": "native",
+      "signature": "func joinTeam(team: Team): CommandResult",
+      "access": "public",
+      "markdown": "把匹配的实体加入指定队伍。",
+      "parameters": [
+        {
+          "name": "team",
+          "type": "Team"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/EntityTeamData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:entity.leaveTeam(): CommandResult",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "entity",
+      "name": "leaveTeam",
+      "kind": "native",
+      "signature": "func leaveTeam(): CommandResult",
+      "access": "public",
+      "markdown": "让匹配的实体退出各自的队伍。",
+      "parameters": [],
+      "readonlyParameters": [],
+      "returnType": "CommandResult",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/EntityTeamData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Random.rand(bounds: range): int",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Random",
+      "name": "rand",
+      "kind": "native",
+      "signature": "func rand(bounds: range): int",
+      "access": "public",
+      "markdown": "从包含两端的范围内取一个随机整数。",
+      "parameters": [
+        {
+          "name": "bounds",
+          "type": "range"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "int",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/RandomObjectData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Random.roll(bounds: range): int",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Random",
+      "name": "roll",
+      "kind": "native",
+      "signature": "func roll(bounds: range): int",
+      "access": "public",
+      "markdown": "从包含两端的范围内取一个随机整数，并在聊天栏显示结果。",
+      "parameters": [
+        {
+          "name": "bounds",
+          "type": "range"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "int",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/RandomObjectData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Time.tick(amount: int): Time",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Time",
+      "name": "tick",
+      "kind": "native",
+      "signature": "func tick(amount: int): Time",
+      "access": "public",
+      "markdown": "用 `amount` 个游戏刻创建时间值。",
+      "parameters": [
+        {
+          "name": "amount",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "Time",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/TimeObjectData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Time.second(amount: int): Time",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Time",
+      "name": "second",
+      "kind": "native",
+      "signature": "func second(amount: int): Time",
+      "access": "public",
+      "markdown": "用每秒 `20` 游戏刻换算时间。",
+      "parameters": [
+        {
+          "name": "amount",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "Time",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/TimeObjectData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Time.min(amount: int): Time",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Time",
+      "name": "min",
+      "kind": "native",
+      "signature": "func min(amount: int): Time",
+      "access": "public",
+      "markdown": "用每分钟 `1200` 游戏刻换算时间。",
+      "parameters": [
+        {
+          "name": "amount",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "Time",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/TimeObjectData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Time.hour(amount: int): Time",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Time",
+      "name": "hour",
+      "kind": "native",
+      "signature": "func hour(amount: int): Time",
+      "access": "public",
+      "markdown": "用每小时 `72000` 游戏刻换算时间。",
+      "parameters": [
+        {
+          "name": "amount",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "Time",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/TimeObjectData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.minecraft:Time.gameDay(amount: int): Time",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.minecraft",
+      "owner": "Time",
+      "name": "gameDay",
+      "kind": "native",
+      "signature": "func gameDay(amount: int): Time",
+      "access": "public",
+      "markdown": "用每个游戏日 `24000` 游戏刻换算时间。",
+      "parameters": [
+        {
+          "name": "amount",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "Time",
+      "tags": [],
+      "source": {
+        "file": "src/main/kotlin/top/mcfpp/mni/minecraft/TimeObjectData.kt"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.math:isqrt(x: int): int",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.math",
+      "name": "isqrt",
+      "kind": "function",
+      "signature": "func isqrt(x: int): int",
+      "access": "public",
+      "markdown": "返回平方不超过 `x` 的最大非负整数。",
+      "parameters": [
+        {
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "int",
+      "tags": [],
+      "source": {
+        "file": "src/main/mcfpp/math/functions.mcfpp"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.math:floorMod(x: int, y: int): int",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.math",
+      "name": "floorMod",
+      "kind": "function",
+      "signature": "func floorMod(x: int, y: int): int",
+      "access": "public",
+      "markdown": "按向下取整的除法求余数。除数为正时，结果在 `0` 到 `y - 1` 之间。",
+      "parameters": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "int",
+      "tags": [],
+      "source": {
+        "file": "src/main/mcfpp/math/functions.mcfpp"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.math:lerp(a: float, b: float, t: float): float",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.math",
+      "name": "lerp",
+      "kind": "function",
+      "signature": "func lerp(a: float, b: float, t: float): float",
+      "access": "public",
+      "markdown": "按 `a + (b - a) * t` 计算。`t = 0` 对应 `a`，`t = 1` 对应 `b`。",
+      "parameters": [
+        {
+          "name": "a",
+          "type": "float"
+        },
+        {
+          "name": "b",
+          "type": "float"
+        },
+        {
+          "name": "t",
+          "type": "float"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "float",
+      "tags": [],
+      "source": {
+        "file": "src/main/mcfpp/math/functions.mcfpp"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.math:sinCos(x: float): SinCos",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.math",
+      "name": "sinCos",
+      "kind": "function",
+      "signature": "func sinCos(x: float): SinCos",
+      "access": "public",
+      "markdown": "返回角度 `x` 的正弦和余弦。`x` 用弧度表示。",
+      "parameters": [
+        {
+          "name": "x",
+          "type": "float"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "SinCos",
+      "tags": [],
+      "source": {
+        "file": "src/main/mcfpp/math/functions.mcfpp"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.math:clamp(x: int, lower: int, upper: int): int",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.math",
+      "name": "clamp",
+      "kind": "function",
+      "signature": "func clamp(x: int, lower: int, upper: int): int",
+      "access": "public",
+      "markdown": "把 `x` 限制在 `lower` 到 `upper` 之间，包含两端。",
+      "parameters": [
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "lower",
+          "type": "int"
+        },
+        {
+          "name": "upper",
+          "type": "int"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "int",
+      "tags": [],
+      "source": {
+        "file": "src/main/mcfpp/math/functions.mcfpp"
+      }
+    },
+    {
+      "id": "stdlib:mcfpp.math:clamp(x: float, lower: float, upper: float): float",
+      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "namespace": "mcfpp.math",
+      "name": "clamp",
+      "kind": "function",
+      "signature": "func clamp(x: float, lower: float, upper: float): float",
+      "access": "public",
+      "markdown": "把 `x` 限制在 `lower` 到 `upper` 之间，包含两端。",
+      "parameters": [
+        {
+          "name": "x",
+          "type": "float"
+        },
+        {
+          "name": "lower",
+          "type": "float"
+        },
+        {
+          "name": "upper",
+          "type": "float"
+        }
+      ],
+      "readonlyParameters": [],
+      "returnType": "float",
+      "tags": [],
+      "source": {
+        "file": "src/main/mcfpp/math/functions.mcfpp"
+      }
+    }
+  ]
+}

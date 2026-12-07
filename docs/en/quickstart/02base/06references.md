@@ -8,7 +8,7 @@ lastUpdated: true
 
 ## Update a score
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func increase(counter: ScoreRef) {
     counter.tryRead { previous ->
         counter.set(previous + 1)
@@ -29,7 +29,7 @@ func main() {
 
 ## Read and update NBT
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     /data modify storage demo:state counter set value 5
 
@@ -58,7 +58,7 @@ The callback receives the value that was read. Write changes to the target with 
 
 ## Copy and reassign references
 
-```mcfpp
+```mcfpp api=mcfpp-reference
 func main() {
     /scoreboard objectives add points dummy
 

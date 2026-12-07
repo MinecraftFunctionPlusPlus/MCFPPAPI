@@ -20,4 +20,8 @@
 
 游戏入口为 `/function showcase.references:main`。
 
-[完整源码](https://github.com/MinecraftFunctionPlusPlus/MCFPP_Example/blob/8f39d3921157404c642f1613fa40811f35213761/05-score-nbt/src/main/mcfpp/main.mcfpp) · [测试](https://github.com/MinecraftFunctionPlusPlus/MCFPP_Example/blob/8f39d3921157404c642f1613fa40811f35213761/05-score-nbt/src/test/mcfpp/references_test.mcfpp)
+## 用枚举保存回合状态
+
+同一个入口还会把整数 `5` 写入 `roundInput`，再用 `NBTRef<RoundState>` 读成 `running`。运行 `/data get storage showcase:references roundOutput` 可以看到写回的字节 `5b`。`roundStateKeepsItsDeclaredBinding` 源码测试会检查这个标签的类型，并确认遇到未知值或缺失路径时保留上一次的输出。[枚举声明与绑定规则](../quickstart/advanced/enums)
+
+[示例源码](https://github.com/MinecraftFunctionPlusPlus/MCFPP_Example/tree/master/05-score-nbt/src/main/mcfpp) · [源码测试](https://github.com/MinecraftFunctionPlusPlus/MCFPP_Example/tree/master/05-score-nbt/src/test/mcfpp)

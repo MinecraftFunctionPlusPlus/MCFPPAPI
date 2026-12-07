@@ -2,11 +2,11 @@
 lastUpdated: true
 ---
 
-# 标量数学
+# 数学函数
 
-导入 `mcfpp.math:*` 后可以在数据包里计算平方根、余数和插值。这里把点放在从 0 到 8 的路径的四分之一处。
+导入 `mcfpp.math:*` 后，可以开方、取整和计算三角函数。下面用 `lerp` 找出从 `0` 到 `8` 的四分之一处。
 
-```mcfpp
+```mcfpp api=mcfpp-lang,mcfpp-stdlib
 import mcfpp.math:*
 
 func main() {
@@ -16,6 +16,28 @@ func main() {
 }
 ```
 
-`isqrt(26)` 得到整数 `5`；`floorMod(-1, 4)` 得到 `3`，适合循环索引；`lerp` 按 `a + (b - a) * t` 得到 `2.0`。`t` 可以超出 0 到 1，需要把数值限制在区间内时用 `clamp(value, lower, upper)`。
+`isqrt(26)` 得到 `5`。`floorMod(-1, 4)` 得到 `3`，可以让索引在 `0` 到 `3` 之间循环。`lerp` 按 `a + (b - a) * t` 得到 `2.0`。`t` 小于 `0` 或大于 `1` 时，结果沿直线延伸到两端以外。
 
-三角函数的角度单位是弧度。需要同时得到正弦和余弦时，`sinCos(angle)` 返回具有 `sin`、`cos` 字段的值。`pow(float, float)` 需要 26.3。原生数学函数在数据包运行时计算，结果可以存入 `var`；`const` 初值要求在编译期已知。
+## 限制数值大小并计算方向
+
+```mcfpp api=mcfpp-lang,mcfpp-stdlib symbols=mcfpp.math:clamp,mcfpp.math:sinCos,mcfpp.lang:print
+import mcfpp.math:*
+
+func main() {
+    print(clamp(120, 0, 100))
+    var direction = sinCos(0.0)
+    print(direction.sin)
+    print(direction.cos)
+}
+```
+
+`clamp` 把 `120` 限制为 `100`。`sinCos` 同时返回正弦和余弦。这里分别是 `0.0` 和 `1.0`。三角函数的角度单位是弧度。手头是角度值时，先用 `toRadians` 换算。
+
+| 想计算的结果 | 函数 |
+| --- | --- |
+| 绝对值、较小值或较大值 | `abs(x)`、`min(x, y)`、`max(x, y)` |
+| 向下、向上、向零取整 | `floor(x)`、`ceil(x)`、`trunc(x)` |
+| 平方、平方根或立方根 | `square(x)`、`sqrt(x)`、`cbrt(x)` |
+| 按坐标计算方向角 | `atan2(y, x)`，返回弧度 |
+
+两个参数都是 `float` 的 `pow` 需要 Minecraft 26.3。数学函数的结果可以存入 `var`。

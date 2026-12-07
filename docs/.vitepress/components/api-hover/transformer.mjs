@@ -48,13 +48,16 @@ function identifierScope(scopes, language) {
 
 function renderSymbol(original, locale, translations) {
   const symbol = localizedDocumentation(original, locale, translations)
+  const link = symbol.referenceHref
+    ? `<p><a href="/${locale}/${escape(symbol.referenceHref)}">${locale === 'zh' ? '标准库参考' : 'Standard library reference'}</a></p>`
+    : ''
   const deprecated = symbol.tags.filter(tag => tag.name === 'deprecated')
   const tags = symbol.tags.filter(tag => tag.name !== 'deprecated')
   return `<section class="mcfpp-api-declaration">
     <div class="mcfpp-api-origin">${escape(qualifiedName(symbol))} · ${escape(kindLabel(symbol.kind, locale))}</div>
     <pre class="mcfpp-api-signature"><code>${escape(symbol.signature)}</code></pre>
     ${deprecated.map(tag => `<aside class="mcfpp-api-deprecated"><strong>${escape(tagLabel('deprecated', locale))}</strong>${markdown.render(tag.content ?? '')}</aside>`).join('')}
-    <div class="mcfpp-api-markdown">${markdown.render(symbol.markdown)}</div>
+    <div class="mcfpp-api-markdown">${markdown.render(symbol.referenceText?.[locale] ?? symbol.markdown)}${link}</div>
     ${tags.length ? `<dl class="mcfpp-api-tags">${tags.map(tag => `<dt>${escape(tagLabel(tag.name, locale))}${tag.subject ? ` <code>${escape(tag.subject)}</code>` : ''}</dt><dd>${markdown.render(tag.content ?? '')}</dd>`).join('')}</dl>` : ''}
   </section>`
 }

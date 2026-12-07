@@ -2,7 +2,7 @@
 
 `rewardLabel` combines a gold name, a green score, hover text and a suggested command. `Text.translatable` supplies a translation key, arguments and fallback text. The command block then writes the same MCFPP variable to a Minecraft scoreboard.
 
-```mcfpp
+```mcfpp api=mcfpp-lang,mcfpp-stdlib
 func main() {
     var points = 25
     print(rewardLabel("任务奖励", points))
