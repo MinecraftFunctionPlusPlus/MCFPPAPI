@@ -1,0 +1,84 @@
+/* =========================================================
+   MCFPP DESIGN SYSTEM — TOKENS (0px Matte Deepslate)
+   ========================================================= */
+
+:root,
+html.dark {
+  /* 1. 哑光深板岩表面阶梯（绝对禁止渐变） */
+  --bg-canvas: #0E1015;
+  --bg-panel: #171A22;
+  --bg-panel-hover: #1E222C;
+  --bg-slot: #0B0D11;
+  --bg-slot-hover: #11141B;
+  --bg-code: #090B0F;
+
+  /* 2. 1px 物理斜面倒角与边界 */
+  --bevel-light: rgba(255, 255, 255, 0.105);
+  --bevel-light-strong: rgba(255, 255, 255, 0.18);
+  --bevel-shade: rgba(0, 0, 0, 0.74);
+  --bevel-lip: rgba(0, 0, 0, 0.52);
+  --border-outer: #07080B;
+  --hairline: rgba(255, 255, 255, 0.075);
+  --rail-idle: rgba(255, 255, 255, 0.09);
+
+  /* 3. 文字明度阶梯 */
+  --ink-1: #F2F4F8;
+  --ink-2: #98A1B0;
+  --ink-3: #616A7A;
+
+  /* 4. 三种命令方块原版矿物色（Mode 03 Contextual Chain） */
+  --cb-impulse: #E28750;         /* 脉冲命令方块：入口 / 主 CTA / 源文件 */
+  --cb-impulse-ink: #241004;
+  --cb-impulse-border: #8A461C;
+
+  --cb-chain: #58C2A8;           /* 连锁命令方块：编译管线 / O2 / 运行 / 过渡 */
+  --cb-chain-ink: #07211B;
+  --cb-chain-border: #206958;
+
+  --cb-repeat: #9B7EF5;          /* 循环命令方块：产物输出 / .mcfunction / MNI / 运行时 */
+  --cb-repeat-ink: #180C33;
+  --cb-repeat-border: #4E3499;
+
+  /* 5. 语法高亮配色（与三色矿物色系对齐） */
+  --syn-impulse: #E28750;
+  --syn-chain: #58C2A8;
+  --syn-repeat: #B79CFF;
+  --syn-string: #E9D28F;
+  --syn-comment: #5E6878;
+  --syn-linenr: #444D5C;
+
+  /* 6. VitePress 核心变量覆盖 */
+  --vp-c-bg: var(--bg-canvas);
+  --vp-c-bg-alt: var(--bg-slot);
+  --vp-c-bg-elv: var(--bg-panel);
+  --vp-c-bg-soft: var(--bg-panel);
+  --vp-c-border: var(--hairline);
+  --vp-c-divider: var(--hairline);
+  --vp-c-text-1: var(--ink-1);
+  --vp-c-text-2: var(--ink-2);
+  --vp-c-text-3: var(--ink-3);
+  --vp-c-brand-1: var(--cb-impulse);
+  --vp-c-brand-2: var(--cb-chain);
+  --vp-c-brand-3: var(--cb-repeat);
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans SC Variable', 'Noto Sans SC', 'Inter', sans-serif;
+  --vp-font-family-base: 'Inter', 'Noto Sans SC Variable', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-1);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.085;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#app { position: relative; z-index: 1; }

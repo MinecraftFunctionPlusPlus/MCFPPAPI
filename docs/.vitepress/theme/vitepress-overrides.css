@@ -1,0 +1,241 @@
+:root,
+html.dark {
+  --slot-bevel: inset 1px 1px 0 var(--bevel-shade), inset -1px -1px 0 var(--bevel-light);
+  --code-bevel: inset 1px 1px 0 rgb(0 0 0 / 88%), inset -1px -1px 0 rgb(255 255 255 / 8%);
+  --accent-link: var(--cb-impulse);
+  --scroll-thumb: color-mix(in srgb, var(--ink-2) 48%, transparent);
+  --vp-c-default-soft: var(--bg-slot);
+  --vp-c-brand-soft: var(--bg-slot);
+  --vp-c-tip-1: var(--cb-chain);
+  --vp-c-tip-soft: var(--bg-slot);
+  --vp-c-warning-1: var(--cb-impulse);
+  --vp-c-warning-soft: var(--bg-slot);
+  --vp-c-danger-1: var(--accent-link);
+  --vp-c-danger-soft: var(--bg-slot);
+  --vp-c-caution-1: var(--accent-link);
+  --vp-c-caution-soft: var(--bg-slot);
+  --vp-c-important-1: var(--cb-repeat);
+  --vp-c-important-soft: var(--bg-slot);
+  --vp-button-brand-bg: var(--cb-impulse);
+  --vp-button-brand-text: var(--cb-impulse-ink);
+  --vp-button-brand-hover-bg: var(--cb-impulse);
+  --vp-button-brand-hover-text: var(--cb-impulse-ink);
+  --vp-nav-height: 64px;
+  --vp-nav-bg-color: var(--bg-canvas);
+  --vp-nav-logo-height: 32px;
+  --vp-sidebar-bg-color: var(--bg-canvas);
+  --vp-code-block-bg: var(--bg-code);
+  --vp-code-block-divider-color: rgb(255 255 255 / 9%);
+  --vp-code-line-number-color: #8290A3;
+  --vp-code-copy-code-bg: #171a22;
+  --vp-code-copy-code-hover-bg: #1e222c;
+  --vp-code-copy-code-active-text: #e2e8f0;
+  --vp-code-tab-text-color: #acb6c5;
+  --vp-code-tab-active-text-color: #e2e8f0;
+}
+
+body {
+  font-variant-numeric: tabular-nums;
+}
+
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+
+:where(#app *, .VPLocalSearchBox *, .mcfpp-api-card, .mcfpp-api-card *) {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+
+  &:is(:hover, :focus-within) { scrollbar-color: var(--scroll-thumb) transparent; }
+  &::-webkit-scrollbar { width: 6px; height: 6px; background: transparent; }
+  &::-webkit-scrollbar-thumb { background: transparent; border-radius: 0; }
+  &:is(:hover, :focus-within)::-webkit-scrollbar-thumb { background: var(--scroll-thumb); }
+}
+
+@media (forced-colors: active) {
+  html { scrollbar-width: auto; }
+  html::-webkit-scrollbar { display: block; }
+}
+
+#app *,
+#app *::before,
+#app *::after,
+.VPLocalSearchBox,
+.VPLocalSearchBox *,
+.VPLocalSearchBox *::before,
+.VPLocalSearchBox *::after {
+  border-radius: 0 !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-link);
+  outline-offset: 3px;
+}
+
+.VPNavBar {
+  background: var(--bg-canvas) !important;
+}
+
+.VPNavBar > .divider {
+  padding: 0 !important;
+  display: block;
+}
+
+.VPNavBar > .divider .divider-line {
+  background: var(--hairline) !important;
+}
+
+.VPNavBarTitle a.title {
+  font: 700 15px var(--font-display);
+  border-bottom: 0;
+}
+
+.VPNavBarTitle .logo {
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  object-fit: contain;
+  background: var(--bg-slot);
+  box-shadow: var(--slot-bevel);
+}
+
+.nav-triad {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 10px;
+}
+
+.cb-pip.impulse { background: var(--cb-impulse); }
+.cb-pip.chain { background: var(--cb-chain); }
+.cb-pip.repeat { background: var(--cb-repeat); }
+
+.VPNavBar .search {
+  flex-grow: 0;
+  padding-left: 12px;
+}
+
+.VPNavBar .menu { order: -1; }
+.VPNavBar .social-links { order: 1; }
+.VPNavBar .extra, .VPNavBar .hamburger { order: 3; }
+
+.VPNavBar .DocSearch-Button,
+.VPLocalSearchBox .search-bar,
+.VPLocalSearchBox kbd,
+.VPLocalSearchBox .result {
+  background: var(--bg-slot);
+  box-shadow: var(--slot-bevel);
+}
+
+.VPLocalSearchBox .shell {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-outer);
+}
+
+.VPLocalSearchBox .excerpt-wrapper > [class^="excerpt-"],
+.VPDoc .aside-curtain {
+  display: none;
+  background: none;
+}
+
+.VPLocalSearchBox .search-bar:focus-within {
+  border-color: var(--accent-link);
+}
+
+.VPNavBar .DocSearch-Button-Key {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-outer);
+}
+
+.VPNavBarMenuLink.active,
+.VPNavBarMenuLink:hover,
+.VPNavScreenMenuLink.active,
+.VPDocAsideOutline .outline-link.active,
+.VPDocAsideOutline .outline-link:hover,
+.VPLocalSearchBox .result mark {
+  color: var(--accent-link);
+}
+
+.VPSidebar {
+  border-right: 1px solid var(--hairline);
+}
+
+#VPSidebarNav {
+  padding-top: 12px;
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  background: var(--bg-slot);
+  box-shadow: var(--slot-bevel), inset 2px 0 var(--cb-impulse);
+  padding-inline-start: 10px;
+}
+
+.VPSidebarItem.is-active > .item > .link .text {
+  color: var(--ink-1) !important;
+}
+
+.VPSidebar:has(a[aria-current="page"][href*="/api/"]) .VPSidebarItem.is-active > .item > .link,
+.VPSidebarItem.is-active > .item > .link[href*="/api/"] {
+  box-shadow: var(--slot-bevel), inset 2px 0 var(--cb-repeat);
+}
+
+.vp-doc :is(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+}
+
+.vp-doc :is(p, li) {
+  line-height: 1.7;
+}
+
+.vp-doc a,
+.vp-doc .header-anchor,
+.vp-doc .pager-link .title {
+  color: var(--accent-link);
+}
+
+.vp-doc :not(pre) > code,
+.vp-doc .custom-block {
+  background: var(--bg-slot);
+  box-shadow: var(--slot-bevel);
+}
+
+.vp-doc :not(pre) > code {
+  color: var(--ink-1);
+  padding: 2px 6px;
+}
+
+.vp-doc div[class*="language-"],
+.vp-doc .mcfpp-reference-signature,
+.vp-doc .vp-code-group .tabs {
+  background: var(--bg-code);
+  color: #e2e8f0;
+  box-shadow: var(--code-bevel);
+}
+
+.vp-doc .mcfpp-reference-signature {
+  margin: 16px 0;
+  padding: 14px 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.vp-doc div[class*="language-"] > span.lang {
+  color: #acb6c5;
+}
+
+.vp-doc .custom-block {
+  border: 0;
+  border-inline-start: 2px solid var(--cb-repeat);
+}
+
+.vp-doc .custom-block.tip { border-inline-start-color: var(--cb-chain); }
+.vp-doc .custom-block.warning,
+.vp-doc .custom-block.danger,
+.vp-doc .custom-block.caution { border-inline-start-color: var(--cb-impulse); }
+
+@media (max-width: 767px) {
+  .VPNavBar .search { margin-inline-start: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-pulse.firing { animation: none; }
+  .nv-panel, .nv-slot, .nv-btn-impulse, .nv-btn-chain, .nv-btn-stone { transition: none; }
+}

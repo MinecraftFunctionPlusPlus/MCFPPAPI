@@ -4,6 +4,7 @@ import type {
   CompilerResponse,
   KernelResult,
 } from "./compiler-protocol";
+import { minecraftTarget } from "../target";
 
 interface CompilerExports {
   main(args: string[]): void;
@@ -27,7 +28,7 @@ worker.onmessage = async ({ data: request }) => {
       const response = await fetch(new URL("teavm.json", base), { cache: "no-cache" });
       if (!response.ok) throw new Error("缺少 TeaVM 编译器资源，请运行 pnpm playground:prepare。");
       const metadata = await response.json();
-      if (metadata.engine !== "teavm-wasm-gc" || metadata.kernelApi !== 1 || metadata.minecraft !== "1.21.8")
+      if (metadata.engine !== "teavm-wasm-gc" || metadata.kernelApi !== 1 || metadata.minecraft !== minecraftTarget)
         throw new Error("TeaVM 编译器资源版本不匹配，请重新准备资源。");
       send({ type: "progress", message: "正在加载 TeaVM WasmGC 编译器及内置标准库。" });
       const runtimeUrl = new URL(metadata.runtime, base).href;

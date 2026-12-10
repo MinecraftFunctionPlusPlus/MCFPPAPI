@@ -2,11 +2,11 @@
 const entry = defineModel<string>("entry", { required: true });
 const showFeedback = defineModel<boolean>("showFeedback", { required: true });
 defineProps<{
+  chinese: boolean;
   entries: string[];
   canRun: boolean;
   busy: boolean;
   running: boolean;
-  status: string;
   state: string;
   output: string;
   message: string;
@@ -15,44 +15,46 @@ defineEmits<{ run: []; stop: [] }>();
 </script>
 
 <template>
-  <section class="execution" aria-labelledby="execution-title">
+  <section class="execution nv-panel" aria-labelledby="execution-title">
     <div class="execution-toolbar">
       <h2 id="execution-title">
-        运行结果
+        <i class="cb-pip repeat" aria-hidden="true"></i> {{ chinese ? "DSB 运行结果" : "DSB output" }}
       </h2>
       <div class="execution-actions">
         <select
           id="entry"
           v-model="entry"
-          aria-label="运行入口"
+          class="nv-slot"
+          :aria-label="chinese ? '运行入口' : 'Entry function'"
           :disabled="busy || entries.length === 0"
         >
-          <option v-if="entries.length === 0" value="">编译后选择入口</option>
+          <option v-if="entries.length === 0" value="">{{ chinese ? "编译后选择入口" : "Compile to select an entry" }}</option>
           <option v-for="id in entries" :key="id" :value="id">{{ id }}</option>
         </select>
         <button
           id="run"
-          class="secondary"
+          class="nv-btn-chain"
           :disabled="!canRun"
           @click="$emit('run')"
         >
-          运行
+          {{ chinese ? "运行" : "Run" }}
         </button>
         <button
           v-show="running"
           id="stop"
-          class="secondary"
+          class="nv-btn-stone"
           @click="$emit('stop')"
         >
-          停止
+          {{ chinese ? "停止" : "Stop" }}
         </button>
       </div>
     </div>
     <pre
       id="run-output"
+      class="nv-code-well"
       :data-state="state"
       tabindex="0"
-      aria-label="DSB 运行输出"
+      :aria-label="chinese ? 'DSB 运行输出' : 'DSB execution output'"
       aria-live="polite"
       >{{ output }}</pre
     >
@@ -60,7 +62,7 @@ defineEmits<{ run: []; stop: [] }>();
       <p id="run-message">{{ message }}</p>
       <label
         ><input id="show-feedback" v-model="showFeedback" type="checkbox" />
-        命令反馈</label
+        {{ chinese ? "命令反馈" : "Command feedback" }}</label
       >
     </div>
   </section>

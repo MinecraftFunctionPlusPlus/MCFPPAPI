@@ -8,7 +8,7 @@ const resources = new URL("../docs/public/playground/", import.meta.url);
 async function verifyPlayground() {
   const metadata = JSON.parse(await readFile(new URL("teavm.json", resources), "utf8"));
   if (metadata.engine !== "teavm-wasm-gc" || metadata.teavm !== "0.16.0" || metadata.kernelApi !== 1
-      || metadata.minecraft !== "1.21.8" || metadata.version !== "0.1.0"
+      || metadata.minecraft !== "26.3" || metadata.version !== "0.1.0"
       || metadata.module !== "teavm/mcfpp.wasm" || metadata.runtime !== "teavm/mcfpp.wasm-runtime.js") {
     throw new Error("需要 MCFPP 0.1.0 / TeaVM 0.16.0 WasmGC 编译器资源。");
   }

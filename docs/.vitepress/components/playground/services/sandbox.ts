@@ -4,12 +4,13 @@ import type {
 } from "@datapack-sandbox/vitepress-playground";
 import type { GeneratedFile, RunOutput, RunResult } from "../types";
 import workerUrl from "@mcfpp/dsb-worker?worker&url";
+import { minecraftTarget } from "../target";
 
 interface FunctionTag {
   values: Array<string | { id: string; required?: boolean }>;
 }
 
-/** DSB 0.2.2 不接受 function #tag，因此按数据包顺序展开 load 标签。 */
+/** Expand load tags so initialization output is captured alongside the entry function. */
 function loadFunctions(files: GeneratedFile[]): string[] {
   const byPath = new Map(files.map((file) => [file.path, file.content]));
 
@@ -61,7 +62,7 @@ export class DatapackRunner {
     // 每次创建新 Worker/世界，防止函数、计分板和 storage 跨次运行残留。
     const session = new PlaygroundSessionController({
       workerUrl,
-      notebook: { version: "1.21.8", cells: [] },
+      notebook: { version: minecraftTarget, cells: [] },
       render: { auto: false },
     });
     this.session = session;

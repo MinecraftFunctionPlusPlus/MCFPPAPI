@@ -3,14 +3,14 @@
   "teavm": "0.16.0",
   "version": "0.1.0",
   "kernelApi": 1,
-  "minecraft": "1.21.8",
+  "minecraft": "26.3",
   "module": "teavm/mcfpp.wasm",
   "runtime": "teavm/mcfpp.wasm-runtime.js",
   "artifacts": [
     {
       "path": "teavm/mcfpp.wasm",
-      "size": 41645764,
-      "sha256": "2faf4c138ed101133d87ec0d8768ea1e1053c390d06518e1f2c821ea5d5d4f58"
+      "size": 41644611,
+      "sha256": "9360f1c2f3a74b77560dac86080b53f2938c9dd2686c8058a7fea6bed3cc309b"
     },
     {
       "path": "teavm/mcfpp.wasm-runtime.js",
@@ -24,8 +24,8 @@
     },
     {
       "path": "teavm/mcfpp.wasm.teadbg",
-      "size": 7638702,
-      "sha256": "ac6b21de6038a53d611cf61efdcc3c95f07d2d36db72ab0745666b61f21bad6a"
+      "size": 7638532,
+      "sha256": "1a3eec6906e4fa0cdefe26e96fdf1bb885c9ea021678645243eca89c8e3584aa"
     }
   ]
 }

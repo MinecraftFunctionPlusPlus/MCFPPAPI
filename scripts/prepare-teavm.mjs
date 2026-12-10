@@ -24,7 +24,7 @@ await mkdir(target, { recursive: true });
 for (const name of names) await copyFile(new URL(name, source), new URL(name, target));
 await writeFile(new URL("../teavm.json", target), JSON.stringify({
   engine: "teavm-wasm-gc", teavm: "0.16.0", version: "0.1.0", kernelApi: 1,
-  minecraft: "1.21.8", module: "teavm/mcfpp.wasm", runtime: "teavm/mcfpp.wasm-runtime.js", artifacts,
+  minecraft: "26.3", module: "teavm/mcfpp.wasm", runtime: "teavm/mcfpp.wasm-runtime.js", artifacts,
 }, null, 2) + "\n");
 console.log(`Prepared TeaVM compiler from ${fileURLToPath(source)}`);
 for (const item of artifacts) console.log(`${item.path}: ${item.size} bytes, SHA-256 ${item.sha256}`);

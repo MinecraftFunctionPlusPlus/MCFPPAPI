@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <div v-if="content" id="mcfpp-api-card" ref="card" class="mcfpp-api-card" role="dialog"
+    <div v-if="content" id="mcfpp-api-card" ref="card" class="mcfpp-api-card nv-panel" role="dialog"
       :aria-label="`${name} · API`" tabindex="-1" :style="position">
       <header class="mcfpp-api-header">
         <span>{{ name }} <small v-if="count > 1">{{ count }} {{ lang.startsWith('zh') ? '个候选声明' : 'declarations' }}</small></span>
@@ -156,25 +156,25 @@ onBeforeUnmount(() => {
 <style>
 .vp-doc .mcfpp-api-trigger { cursor: help; text-decoration: underline dotted var(--vp-c-brand-1); text-underline-offset: 4px; }
 .vp-doc .mcfpp-api-trigger:hover { background: transparent; outline: none; }
-.vp-doc .mcfpp-api-trigger:focus-visible:not(:hover) { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; border-radius: 2px; }
-.mcfpp-api-card { position: fixed; z-index: 100; width: min(460px, calc(100vw - 24px)); max-height: min(440px, calc(100dvh - 24px)); overflow: auto; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg); color: var(--vp-c-text-1); box-shadow: var(--vp-shadow-3); font-size: 14px; line-height: 1.65; }
+.vp-doc .mcfpp-api-trigger:focus-visible:not(:hover) { outline: 2px solid var(--accent-link); outline-offset: 2px; }
+.mcfpp-api-card { position: fixed; z-index: 100; width: min(460px, calc(100vw - 24px)); max-height: min(440px, calc(100dvh - 24px)); overflow: auto; border-inline-start: 2px solid var(--cb-repeat); color: var(--ink-1); font-size: 14px; line-height: 1.65; }
 .mcfpp-api-card:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
 .mcfpp-api-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--vp-c-divider); font-weight: 600; }
 .mcfpp-api-header small { margin-left: 8px; color: var(--vp-c-text-2); font-weight: 400; }
-.mcfpp-api-header button { min-width: 28px; min-height: 28px; border-radius: 5px; color: var(--vp-c-text-2); font-size: 22px; line-height: 1; }
+.mcfpp-api-header button { min-width: 28px; min-height: 28px; color: var(--vp-c-text-2); font-size: 22px; line-height: 1; }
 .mcfpp-api-header button:hover { background: var(--vp-c-default-soft); }
 .mcfpp-api-declaration { padding: 16px; }
 .mcfpp-api-declaration + .mcfpp-api-declaration { border-top: 1px solid var(--vp-c-divider); }
 .mcfpp-api-origin { color: var(--vp-c-text-2); font-size: 12px; overflow-wrap: anywhere; }
-.mcfpp-api-card pre { margin: 8px 0 12px; padding: 10px 12px; border-radius: 6px; background: var(--vp-c-bg-soft); overflow-x: auto; font-size: 12px; line-height: 1.6; }
+.mcfpp-api-card pre { margin: 8px 0 12px; padding: 10px 12px; background: var(--bg-code); color: #e2e8f0; box-shadow: var(--code-bevel); overflow-x: auto; font-size: 12px; line-height: 1.6; }
 .mcfpp-api-card code { font-family: var(--vp-font-family-mono); }
-.mcfpp-api-card :not(pre) > code { padding: 1px 4px; border-radius: 3px; background: var(--vp-c-default-soft); font-size: .9em; }
+.mcfpp-api-card :not(pre) > code { padding: 1px 4px; background: var(--bg-slot); box-shadow: var(--slot-bevel); font-size: .9em; }
 .mcfpp-api-card p { margin: 6px 0; }
 .mcfpp-api-card h1, .mcfpp-api-card h2, .mcfpp-api-card h3, .mcfpp-api-card h4 { margin: 12px 0 6px; font-size: 15px; font-weight: 600; }
 .mcfpp-api-card ul, .mcfpp-api-card ol { margin: 6px 0; padding-left: 20px; }
 .mcfpp-api-card ul { list-style: disc; }
 .mcfpp-api-card ol { list-style: decimal; }
-.mcfpp-api-card a { color: var(--vp-c-brand-1); text-decoration: underline; }
+.mcfpp-api-card a { color: var(--accent-link); text-decoration: underline; }
 .mcfpp-api-card blockquote { border-left: 3px solid var(--vp-c-divider); padding-left: 12px; color: var(--vp-c-text-2); }
 .mcfpp-api-card img { max-width: 100%; }
 .mcfpp-api-tags { margin-top: 12px; }

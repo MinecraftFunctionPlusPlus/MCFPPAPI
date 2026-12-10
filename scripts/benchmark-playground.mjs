@@ -15,7 +15,7 @@ async function browserAcceptance(page, cases) {
   const navigation = Date.now();
   await page.reload();
   await page.waitForFunction(() => document.querySelector("#compile")?.disabled === false
-    || document.querySelector("#status")?.textContent.includes("失败"), null, { timeout: 120000 });
+    || document.querySelector("#status")?.dataset.state === "error", null, { timeout: 120000 });
   if (await page.locator("#compile").isDisabled()) throw new Error(await page.locator("#output").textContent());
   const initializationMs = Date.now() - navigation;
   const initializationText = await page.locator("#init-time").textContent();
@@ -33,7 +33,7 @@ async function browserAcceptance(page, cases) {
   const results = [];
   let fileSwitch;
   for (const item of cases) {
-    await page.getByRole("textbox", { name: "main.mcfpp 源代码", exact: true }).fill(item.source);
+    await page.locator("#source").fill(item.source);
     await page.evaluate(() => { window.__teavmMeasurement = null; });
     const started = Date.now();
     await page.locator("#compile").click();
@@ -59,7 +59,7 @@ async function browserAcceptance(page, cases) {
     }
     if (item.name === "error") await page.screenshot({ path: "output/playwright/teavm-error.png", fullPage: true });
   }
-  await page.getByRole("textbox", { name: "main.mcfpp 源代码", exact: true }).evaluate((editor) => {
+  await page.locator("#source").evaluate((editor) => {
     editor.scrollLeft = 0;
     editor.dispatchEvent(new Event("scroll"));
   });
@@ -89,7 +89,7 @@ if (process.argv[2] === "--compare") {
     if (!actual.result.success) {
       assert.equal(actual.selectorDisabled, true);
       assert(actual.result.diagnostics.some((item) => item.severity === "error"));
-      assert.equal(actual.color, "rgb(184, 39, 44)");
+      assert.equal(actual.color, "rgb(226, 135, 80)");
       assert(!actual.run.includes("Hello, MCFPP!"));
       if (actual.name === "custom-mni") assert(actual.output.includes("Custom MNI declarations are unavailable"));
     }

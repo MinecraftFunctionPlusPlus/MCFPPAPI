@@ -6,6 +6,7 @@ import {
   ref,
   shallowRef,
   watch,
+  type Ref,
 } from "vue";
 import { withBase } from "vitepress";
 import {
@@ -39,13 +40,14 @@ function readDraft(): string {
     return DEFAULT_SOURCE;
   }
 }
-const seconds = (started: number): string =>
-  `${((performance.now() - started) / 1000).toFixed(2)} s`;
+const milliseconds = (started: number): string =>
+  `${Math.round(performance.now() - started)} ms`;
 type CompilerState = "loading" | "ready" | "compiling" | "success" | "error";
 type RunState = "idle" | "running" | "success" | "error";
 
 /** 管理页面状态；组件负责展示，服务负责编译和 DSB Worker 的生命周期。 */
-export function usePlayground() {
+export function usePlayground(chinese: Readonly<Ref<boolean>>) {
+  const text = (en: string, zh: string) => chinese.value ? zh : en;
   // Worker 和编译内核由服务持有，组件只保存可展示的数据。
   let compiler: BrowserCompiler | undefined;
   const compiledSource = ref<string | null>(null);
@@ -64,16 +66,15 @@ export function usePlayground() {
 
   const compilation = reactive({
     state: "loading" as CompilerState,
-    status: "正在初始化",
-    message: "首次使用需要加载 TeaVM WasmGC 编译器及内置标准库。",
+    status: text("Initializing WasmGC", "正在初始化 WasmGC"),
+    message: text("Loading the TeaVM WasmGC compiler and bundled standard library.", "正在加载 TeaVM WasmGC 编译器及内置标准库。"),
     elapsed: "",
     initializationTime: "",
     needsReload: false,
   });
   const execution = reactive({
     state: "idle" as RunState,
-    status: "等待编译",
-    placeholder: "编译成功后会在 DSB 中运行 main。",
+    placeholder: text("DSB runs main after a successful build.", "编译成功后会在 DSB 中运行 main。"),
     message: RUN_HINT,
   });
 
@@ -104,7 +105,7 @@ export function usePlayground() {
           return prefix + (output.text || output.rawText || "");
         })
         .join("\n") ||
-      "运行完成，没有聊天或标题输出。可启用“命令反馈”查看全部结果。"
+      text("No chat or title output. Enable command feedback to see all results.", "运行完成，没有聊天或标题输出。可启用“命令反馈”查看全部结果。")
     );
   });
 
@@ -117,8 +118,7 @@ export function usePlayground() {
     compilation.elapsed = "";
     Object.assign(execution, {
       state: "idle",
-      status: "等待编译",
-      placeholder: "编译成功后会在 DSB 中运行 main。",
+      placeholder: text("DSB runs main after a successful build.", "编译成功后会在 DSB 中运行 main。"),
       message: RUN_HINT,
     });
   }
@@ -139,9 +139,8 @@ export function usePlayground() {
     runOutputs.value = [];
     Object.assign(execution, {
       state: "running",
-      status: "DSB 运行中",
       placeholder: "",
-      message: `正在运行 ${selectedEntry}…`,
+      message: text(`Running ${selectedEntry}…`, `正在运行 ${selectedEntry}…`),
     });
     const started = performance.now();
 
@@ -150,15 +149,17 @@ export function usePlayground() {
       if (!current()) return;
       runOutputs.value = result.outputs;
       execution.state = "success";
-      execution.status = "运行成功";
-      execution.message = `DSB · ${selectedEntry} · ${result.commands} 条命令 · ${result.outputs.length} 条输出 · ${seconds(started)}`;
+      execution.message = text(
+        `DSB · ${selectedEntry} · Commands ${result.commands} · Outputs ${result.outputs.length} · ${milliseconds(started)}`,
+        `DSB · ${selectedEntry} · ${result.commands} 条命令 · ${result.outputs.length} 条输出 · ${milliseconds(started)}`,
+      );
     } catch (error) {
       if (!current()) return;
       execution.state = "error";
-      execution.status = runner.stopped ? "已停止" : "运行失败";
-      execution.placeholder =
-        error instanceof Error ? error.message : "未知运行错误";
-      execution.message = "可修改源码重新编译，或选择入口再次运行。";
+      execution.placeholder = runner.stopped
+        ? text("Stopped.", "已停止。")
+        : error instanceof Error ? error.message : text("Unknown execution error.", "未知运行错误。");
+      execution.message = text("Edit the source or choose another entry to try again.", "可修改源码重新编译，或选择入口再次运行。");
     } finally {
       running.value = false;
     }
@@ -172,16 +173,16 @@ export function usePlayground() {
     compiling.value = true;
     clearResults();
     compilation.state = "compiling";
-    compilation.status = "正在编译";
-    compilation.message = "正在浏览器中编译并读取生成文件。";
+    compilation.status = text("Compiling", "正在编译");
+    compilation.message = text("Compiling in the browser and reading generated files.", "正在浏览器中编译并读取生成文件。");
     const started = performance.now();
     const timer = setInterval(() => {
-      if (current()) compilation.elapsed = seconds(started);
+      if (current()) compilation.elapsed = milliseconds(started);
     }, 1000);
 
     try {
       const result = await compiler.compile(snapshot, (message) => {
-        if (current()) compilation.message = message;
+        if (current() && chinese.value) compilation.message = message;
       });
       // 即使用户改动后又改回原文，也不展示已经失效的异步结果。
       if (!current()) return;
@@ -191,20 +192,20 @@ export function usePlayground() {
           (item) => item.code === "MCFPP_COMPILATION_FAILED",
         );
         compilation.state = "error";
-        compilation.status = runtimeFailure ? "运行时编译失败" : "编译失败";
+        compilation.status = runtimeFailure ? text("Compiler runtime failed", "运行时编译失败") : text("Build failed", "编译失败");
         compilation.needsReload = runtimeFailure;
         compilation.message = runtimeFailure
-          ? "编译器发生运行异常，可以重新加载运行时后重试。"
-          : "修正源码后可以重新编译。";
+          ? text("Reload the compiler runtime, then try again.", "编译器发生运行异常，可以重新加载运行时后重试。")
+          : text("Fix the source and try again.", "修正源码后可以重新编译。");
         return;
       }
 
       compiledSource.value = snapshot;
       files.value = result.files;
       compilation.state = "success";
-      compilation.status = "编译成功";
+      compilation.status = text("Build complete", "编译成功");
       compilation.needsReload = false;
-      compilation.message = `已加载 ${result.loadedLibraries} 个库，生成 ${result.files.length} 个文件。`;
+      compilation.message = text(`Loaded ${result.loadedLibraries} libraries and generated ${result.files.length} files.`, `已加载 ${result.loadedLibraries} 个库，生成 ${result.files.length} 个文件。`);
       entry.value = entries.value.includes("playground:main")
         ? "playground:main"
         : (entries.value.find(
@@ -213,8 +214,7 @@ export function usePlayground() {
       // 编译计时与 DSB 执行分开；运行面板自身处理错误和停止操作。
       if (entry.value) void runGenerated();
       else {
-        execution.status = "请选择入口";
-        execution.placeholder = "没有 main 函数，可选择其他入口运行。";
+        execution.placeholder = text("Choose an entry function to run in DSB.", "没有 main 函数，可选择其他入口运行。");
       }
     } catch (error) {
       // 错误到达时再次确认源码版本，避免覆盖用户的新输入。
@@ -225,15 +225,15 @@ export function usePlayground() {
       ];
       const timedOut = error instanceof CompilerTimeoutError;
       compilation.state = "error";
-      compilation.status = timedOut ? "编译超时" : "编译失败";
+      compilation.status = timedOut ? text("Build timed out", "编译超时") : text("Build failed", "编译失败");
       compilation.message = timedOut
-        ? "编译等待超时，请重新加载运行时后重试。"
-        : "编译运行失败；可修正源码重试，或重新加载运行时。";
+        ? text("Reload the compiler runtime, then try again.", "编译等待超时，请重新加载运行时后重试。")
+        : text("Edit the source or reload the compiler runtime.", "编译运行失败；可修正源码重试，或重新加载运行时。");
       compilation.needsReload = true;
       if (timedOut) ready.value = false;
     } finally {
       clearInterval(timer);
-      if (current()) compilation.elapsed = seconds(started);
+      if (current()) compilation.elapsed = milliseconds(started);
       compiling.value = false;
     }
   }
@@ -252,10 +252,10 @@ export function usePlayground() {
       clearResults();
       if (ready.value) {
         compilation.state = "ready";
-        compilation.status = compiling.value ? "源码已修改" : "待编译";
+        compilation.status = compiling.value ? text("Source edited", "源码已修改") : text("Ready to build", "待编译");
         compilation.message = compiling.value
-          ? "编译期间源码已修改，请等待完成后再次编译。"
-          : "点击“编译并运行”查看新结果。";
+          ? text("Wait for the current build to finish, then run again.", "编译期间源码已修改，请等待完成后再次编译。")
+          : text("Run in DSB to build the updated source.", "在 DSB 中运行以编译更新后的源码。");
       }
     },
     { flush: "sync" },
@@ -264,28 +264,27 @@ export function usePlayground() {
   onMounted(async () => {
     const started = performance.now();
     const timer = setInterval(() => {
-      if (!disposed) compilation.initializationTime = `初始化 ${seconds(started)}`;
+      if (!disposed) compilation.initializationTime = text(`Init ${milliseconds(started)}`, `初始化 ${milliseconds(started)}`);
     }, 1000);
     try {
       // 中英文文档页面共用 public 下的编译器资源，并支持站点 base 前缀。
       compiler = await initializeCompiler(
         new URL(withBase("/playground/"), location.origin),
         (message) => {
-          if (!disposed) compilation.message = message;
+          if (!disposed && chinese.value) compilation.message = message;
         },
       );
       if (disposed) return;
       ready.value = true;
       compilation.state = "ready";
-      compilation.status = "编译器就绪";
-      compilation.message =
-        "编译器已就绪。点击“编译并运行”查看生成的函数与诊断。";
+      compilation.status = text("WasmGC ready", "WasmGC 就绪");
+      compilation.message = text("Run in DSB to compile and inspect the generated files.", "在 DSB 中运行以编译并查看生成的文件。");
     } catch (error) {
       if (disposed) return;
       compilation.state = "error";
       compilation.status =
-        error instanceof CompilerTimeoutError ? "初始化超时" : "初始化失败";
-      compilation.message = "编译器初始化失败。";
+        error instanceof CompilerTimeoutError ? text("Initialization timed out", "初始化超时") : text("Initialization failed", "初始化失败");
+      compilation.message = text("The WasmGC compiler could not start.", "WasmGC 编译器初始化失败。");
       compilation.needsReload = true;
       diagnostics.value = [
         {
@@ -297,7 +296,7 @@ export function usePlayground() {
     } finally {
       clearInterval(timer);
       if (!disposed)
-        compilation.initializationTime = `初始化 ${seconds(started)}`;
+        compilation.initializationTime = text(`Init ${milliseconds(started)}`, `初始化 ${milliseconds(started)}`);
     }
   });
 

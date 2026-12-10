@@ -3,6 +3,7 @@ import { computed, ref, watch } from "vue";
 import type { CompilerDiagnostic, GeneratedFile } from "../types";
 
 const props = defineProps<{
+  chinese: boolean;
   files: GeneratedFile[];
   message: string;
   diagnostics: CompilerDiagnostic[];
@@ -42,13 +43,13 @@ watch(outputText, () => {
 
 <template>
   <div class="pane-header">
-    <h2 id="output-title">编译结果</h2>
-    <span id="file-count">{{ files.length }} 个文件</span>
+    <h2 id="output-title"><i class="cb-pip repeat" aria-hidden="true"></i> {{ chinese ? "编译产物" : "Compiler output" }}</h2>
+    <span id="file-count">{{ chinese ? `${files.length} 个文件` : `${files.length} files` }}</span>
   </div>
   <div class="file-picker">
-    <label for="files">生成文件</label>
-    <select id="files" v-model="selected" :disabled="files.length === 0">
-      <option v-if="files.length === 0" value="">编译后选择文件</option>
+    <label for="files">{{ chinese ? "生成文件" : "File" }}</label>
+    <select id="files" v-model="selected" class="nv-slot" :disabled="files.length === 0">
+      <option v-if="files.length === 0" value="">{{ chinese ? "编译后选择文件" : "Compile to select a file" }}</option>
       <option v-for="file in files" :key="file.path" :value="file.path">
         {{ file.path }}
       </option>
@@ -56,13 +57,14 @@ watch(outputText, () => {
   </div>
   <pre
     id="output"
+    class="nv-code-well"
     ref="output"
     tabindex="0"
     :data-state="outputState"
-    :aria-label="currentFile ? '生成的文件内容' : '编译状态与诊断'"
+    :aria-label="currentFile ? (chinese ? '生成的文件内容' : 'Generated file contents') : (chinese ? '编译状态与诊断' : 'Compiler status and diagnostics')"
     :aria-live="currentFile ? 'off' : 'polite'"
   >{{ outputText }}</pre>
   <div class="pane-footer">
-    <span id="selected-file">{{ currentFile?.path ?? "等待编译" }}</span>
+    <span id="selected-file">{{ currentFile?.path ?? (chinese ? "等待编译" : "Waiting for compilation") }}</span>
   </div>
 </template>

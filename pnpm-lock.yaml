@@ -17,8 +17,8 @@ dependencies:
 
 devDependencies:
   '@datapack-sandbox/vitepress-playground':
-    specifier: 0.2.2
-    version: 0.2.2(vue@3.5.44)
+    specifier: https://github.com/Alumopper/DatapackSandbox-Playground/releases/download/vitepress-playground-v0.2.4/datapack-sandbox-vitepress-playground-0.2.4.tgz
+    version: '@github.com/Alumopper/DatapackSandbox-Playground/releases/download/vitepress-playground-v0.2.4/datapack-sandbox-vitepress-playground-0.2.4.tgz(vue@3.5.44)'
   markdown-it:
     specifier: 14.3.3
     version: 14.3.3
@@ -253,25 +253,6 @@ packages:
       crelt: 1.0.7
       style-mod: 4.1.4
       w3c-keyname: 2.2.8
-    dev: true
-
-  /@datapack-sandbox/vitepress-playground@0.2.2(vue@3.5.44):
-    resolution: {integrity: sha512-L3vfQKQQ8pmfBnuPZVOb7gbs1oF3cnaJqCoosp4BS9Aj+qXLK18q0iECxMk08sOEDg9WQ1GdSIuNp99CzfOSIg==}
-    engines: {node: '>=20'}
-    peerDependencies:
-      vue: ^3.5.0
-    dependencies:
-      '@codemirror/autocomplete': 6.20.4
-      '@codemirror/commands': 6.11.1
-      '@codemirror/language': 6.13.1
-      '@codemirror/lint': 6.9.7
-      '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
-      '@lezer/highlight': 1.2.5
-      codemirror: 6.0.2
-      fflate: 0.8.2
-      markdown-it: 14.3.3
-      vue: 3.5.44(typescript@5.7.3)
     dev: true
 
   /@docsearch/css@3.5.2:
@@ -1348,4 +1329,26 @@ packages:
 
   /w3c-keyname@2.2.8:
     resolution: {integrity: sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==}
+    dev: true
+
+  '@github.com/Alumopper/DatapackSandbox-Playground/releases/download/vitepress-playground-v0.2.4/datapack-sandbox-vitepress-playground-0.2.4.tgz(vue@3.5.44)':
+    resolution: {tarball: https://github.com/Alumopper/DatapackSandbox-Playground/releases/download/vitepress-playground-v0.2.4/datapack-sandbox-vitepress-playground-0.2.4.tgz}
+    id: '@github.com/Alumopper/DatapackSandbox-Playground/releases/download/vitepress-playground-v0.2.4/datapack-sandbox-vitepress-playground-0.2.4.tgz'
+    name: '@datapack-sandbox/vitepress-playground'
+    version: 0.2.4
+    engines: {node: '>=20'}
+    peerDependencies:
+      vue: ^3.5.0
+    dependencies:
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/commands': 6.11.1
+      '@codemirror/language': 6.13.1
+      '@codemirror/lint': 6.9.7
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.43.15
+      '@lezer/highlight': 1.2.5
+      codemirror: 6.0.2
+      fflate: 0.8.2
+      markdown-it: 14.3.3
+      vue: 3.5.44(typescript@5.7.3)
     dev: true

@@ -1,0 +1,161 @@
+/* 1. 凸起石板容器（Raised Panel） */
+.nv-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-outer);
+  border-radius: 0px;
+  box-shadow:
+    inset 1px 1px 0 0 var(--bevel-light),
+    inset -1px -2px 0 0 var(--bevel-lip),
+    0 18px 44px -16px rgba(0, 0, 0, 0.50);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+/* 2. 凹陷物品栏槽位（Recessed Slot） */
+.nv-slot {
+  background-color: var(--bg-slot);
+  border-radius: 0px;
+  box-shadow:
+    inset 1px 1px 0 0 var(--bevel-shade),
+    inset -1px -1px 0 0 var(--bevel-light);
+  transition: background-color 0.12s ease, box-shadow 0.12s ease, color 0.12s ease;
+}
+
+.nv-slot-btn {
+  cursor: pointer;
+}
+.nv-slot-btn:hover {
+  background-color: var(--bg-slot-hover);
+}
+
+/* 3. 物理实体按键：脉冲橙（主入口 CTA） */
+.nv-btn-impulse {
+  background-color: var(--cb-impulse);
+  color: var(--cb-impulse-ink);
+  border: 1px solid var(--cb-impulse-border);
+  border-radius: 0px;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -3px 0 0 rgba(0, 0, 0, 0.25),
+    0 2px 0 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+.nv-btn-impulse:hover { filter: brightness(1.06); }
+.nv-btn-impulse:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.28);
+}
+
+/* 4. 物理实体按键：连锁青（执行 / 编译 / 运行） */
+.nv-btn-chain {
+  background-color: var(--cb-chain);
+  color: var(--cb-chain-ink);
+  border: 1px solid var(--cb-chain-border);
+  border-radius: 0px;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 0 -3px 0 0 rgba(0, 0, 0, 0.24);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+.nv-btn-chain:hover { filter: brightness(1.06); }
+.nv-btn-chain:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.20),
+    inset -1px -1px 0 0 rgba(0, 0, 0, 0.28);
+}
+
+/* 5. 物理实体按键：石板次级按钮 */
+.nv-btn-stone {
+  background-color: var(--bg-panel);
+  color: var(--ink-1);
+  border: 1px solid var(--border-outer);
+  border-radius: 0px;
+  font-weight: 500;
+  box-shadow:
+    inset 1px 1px 0 0 var(--bevel-light),
+    inset -1px -2px 0 0 var(--bevel-lip);
+  transition: transform 0.08s ease, background-color 0.12s ease;
+}
+.nv-btn-stone:hover { background-color: var(--bg-panel-hover); }
+.nv-btn-stone:active { transform: translateY(1px); }
+
+/* 6. 凹陷键帽（Keycap） */
+.nv-kbd {
+  font-family: var(--vp-font-family-mono);
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 5px;
+  background-color: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-radius: 0px;
+}
+
+.nv-kbd-muted {
+  font-family: var(--vp-font-family-mono);
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 5px;
+  background-color: var(--bg-slot);
+  color: var(--ink-3);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-shade),
+    inset -1px -1px 0 var(--bevel-light);
+  border-radius: 0px;
+}
+
+/* 7. 凹陷代码井（Recessed Code Well） */
+.nv-code-well {
+  background-color: var(--bg-code);
+  color: #E2E8F0;
+  border-radius: 0px;
+  box-shadow:
+    inset 1px 1px 0 0 rgba(0, 0, 0, 0.88),
+    inset -1px -1px 0 0 rgba(255, 255, 255, 0.08);
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 1.72;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 8. 体素方形指示块（7×7px） */
+.cb-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 0px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* 9. 单像素信号脉冲导轨（1px Signal Pulse Rail） */
+.signal-rail {
+  position: relative;
+  height: 1px;
+  background-color: var(--rail-idle);
+  overflow: hidden;
+}
+
+.signal-pulse {
+  position: absolute;
+  top: 0;
+  left: -36px;
+  width: 36px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes pulseSweep {
+  0%   { left: -36px; opacity: 1; background-color: var(--cb-impulse); }
+  45%  { background-color: var(--cb-chain); opacity: 1; }
+  95%  { left: 100%; opacity: 1; background-color: var(--cb-repeat); }
+  100% { left: 100%; opacity: 0; background-color: var(--cb-repeat); }
+}
+
+.signal-pulse.firing {
+  animation: pulseSweep 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
