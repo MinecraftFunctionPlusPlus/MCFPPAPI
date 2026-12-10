@@ -58,7 +58,7 @@ function runAgain() {
           v-if="compilation.needsReload"
           id="reload"
           type="button"
-          class="nv-btn-stone"
+          class="nv-btn"
           @click="reload"
         >{{ chinese ? "重新加载" : "Reload" }}</button>
       </WorkbenchToolbar>

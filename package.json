@@ -26,6 +26,7 @@
   "devDependencies": {
     "@datapack-sandbox/vitepress-playground": "https://github.com/Alumopper/DatapackSandbox-Playground/releases/download/vitepress-playground-v0.2.4/datapack-sandbox-vitepress-playground-0.2.4.tgz",
     "markdown-it": "14.3.3",
+    "shiki": "1.0.0-beta.3",
     "typescript": "5.7.3",
     "vitepress": "1.0.0-rc.41",
     "vue-tsc": "2.2.12"

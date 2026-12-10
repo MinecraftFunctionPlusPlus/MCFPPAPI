@@ -49,10 +49,10 @@ onBeforeUnmount(() => clearTimeout(noticeTimer));
             ? "面向 Minecraft 数据包的现代静态类型编译器。把抽象留在编译期，把零冗余的原版命令留给游戏。"
             : "A modern statically typed compiler for Minecraft datapacks. Keep abstractions at compile time and send optimized vanilla commands to the game." }}</p>
           <div class="hero-actions">
-            <a class="nv-btn-impulse" href="#install">Get Started
+            <a class="nv-btn nv-btn-impulse" href="#install">Get Started
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
-            <a class="nv-btn-stone" href="#focus">Explore Architecture</a>
+            <a class="nv-btn" href="#focus">Explore Architecture</a>
           </div>
         </div>
         <HomeSmithing id="smithing-stage" :chinese="chinese" :playground-link="playground" />
@@ -67,7 +67,7 @@ onBeforeUnmount(() => clearTimeout(noticeTimer));
           <p v-else><a :href="quickstart">Create a project with the CLI</a>, or try WasmGC compilation in the browser <a :href="playground">Playground</a>.</p>
           <div class="install-command nv-panel">
             <div class="nv-slot"><span aria-hidden="true">$</span> <code>{{ command }}</code></div>
-            <button type="button" class="nv-btn-stone" @click="copy">Copy</button>
+            <button type="button" class="nv-btn" @click="copy">Copy</button>
           </div>
         </div>
       </section>
@@ -114,8 +114,25 @@ onBeforeUnmount(() => clearTimeout(noticeTimer));
   font-size: 18px;
   line-height: 28px;
 }
-.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 8px; }
-.hero-actions a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; font-size: 14px; line-height: 20px; }
+.hero-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding-top: 8px;
+}
+.hero-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 24px;
+  font-size: 14px;
+  line-height: 20px;
+}
 .hero-actions svg { width: 16px; height: 16px; }
 .prototype-hero .home-smithing { margin-top: 56px; }
 .prototype-install { padding-block: 96px; border-top: 1px solid var(--hairline); text-align: center; }
@@ -168,5 +185,8 @@ onBeforeUnmount(() => clearTimeout(noticeTimer));
   .prototype-intro h1 { font-size: 36px; line-height: 1.08; }
   .prototype-intro p { font-size: 16px; line-height: 26px; }
   .prototype-install { padding-block: 64px; }
+}
+@media (max-width: 459px) {
+  .hero-actions { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

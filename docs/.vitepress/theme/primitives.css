@@ -3,10 +3,7 @@
   background-color: var(--bg-panel);
   border: 1px solid var(--border-outer);
   border-radius: 0px;
-  box-shadow:
-    inset 1px 1px 0 0 var(--bevel-light),
-    inset -1px -2px 0 0 var(--bevel-lip),
-    0 18px 44px -16px rgba(0, 0, 0, 0.50);
+  box-shadow: var(--raised-bevel), var(--panel-depth);
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -27,61 +24,30 @@
   background-color: var(--bg-slot-hover);
 }
 
-/* 3. 物理实体按键：脉冲橙（主入口 CTA） */
-.nv-btn-impulse {
-  background-color: var(--cb-impulse);
-  color: var(--cb-impulse-ink);
-  border: 1px solid var(--cb-impulse-border);
-  border-radius: 0px;
-  font-weight: 600;
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
-    inset 0 -3px 0 0 rgba(0, 0, 0, 0.25),
-    0 2px 0 0 rgba(0, 0, 0, 0.35);
-  transition: transform 0.08s ease, filter 0.12s ease;
-}
-.nv-btn-impulse:hover { filter: brightness(1.06); }
-.nv-btn-impulse:active {
-  transform: translateY(1px);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.28);
-}
-
-/* 4. 物理实体按键：连锁青（执行 / 编译 / 运行） */
-.nv-btn-chain {
-  background-color: var(--cb-chain);
-  color: var(--cb-chain-ink);
-  border: 1px solid var(--cb-chain-border);
-  border-radius: 0px;
-  font-weight: 600;
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
-    inset 0 -3px 0 0 rgba(0, 0, 0, 0.24);
-  transition: transform 0.08s ease, filter 0.12s ease;
-}
-.nv-btn-chain:hover { filter: brightness(1.06); }
-.nv-btn-chain:active {
-  transform: translateY(1px);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.20),
-    inset -1px -1px 0 0 rgba(0, 0, 0, 0.28);
-}
-
-/* 5. 物理实体按键：石板次级按钮 */
-.nv-btn-stone {
+/* 实体石板按键 */
+.nv-btn,
+.VPNavBar .VPFlyout > .button {
   background-color: var(--bg-panel);
-  color: var(--ink-1);
+  color: var(--button-ink, var(--ink-1));
   border: 1px solid var(--border-outer);
-  border-radius: 0px;
-  font-weight: 500;
-  box-shadow:
-    inset 1px 1px 0 0 var(--bevel-light),
-    inset -1px -2px 0 0 var(--bevel-lip);
-  transition: transform 0.08s ease, background-color 0.12s ease;
+  border-radius: 0;
+  font-weight: 600;
+  box-shadow: var(--raised-bevel);
+  transition: background-color 0.12s ease;
 }
-.nv-btn-stone:hover { background-color: var(--bg-panel-hover); }
-.nv-btn-stone:active { transform: translateY(1px); }
+.nv-btn-impulse { --button-ink: var(--cb-impulse); }
+.nv-btn-chain { --button-ink: var(--cb-chain); }
+
+@media (hover: hover) {
+  .nv-btn:hover:not(:disabled),
+  .VPNavBar .VPFlyout > .button:hover { background-color: var(--bg-panel-hover); }
+}
+
+.nv-btn:active:not(:disabled),
+.VPNavBar .VPFlyout > .button:active {
+  background-color: var(--bg-slot);
+  box-shadow: none;
+}
 
 /* 6. 凹陷键帽（Keycap） */
 .nv-kbd {

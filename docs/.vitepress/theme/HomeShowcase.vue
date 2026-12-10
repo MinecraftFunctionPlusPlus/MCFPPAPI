@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import CodeWell from "../components/playground/components/CodeWell.vue";
+import HighlightedCode from "../components/playground/components/HighlightedCode.vue";
 import { PREVIEW_STRUCTURE } from "../components/playground/preview-example";
 import { minecraftTarget } from "../components/playground/target";
 
@@ -96,10 +97,10 @@ const current = computed(() => examples[selected.value]);
           <span><i class="cb-pip" :class="current.color" aria-hidden="true"></i>{{ current.file }}</span>
           <span>{{ current.tag }}</span>
         </div>
-        <CodeWell :code="current.source" :label="current.file" />
+        <CodeWell :code="current.source" :label="current.file" language="mcfpp" />
         <div class="feature-emit nv-slot">
           <span>EMITTED</span>
-          <code>{{ current.output }}</code>
+          <HighlightedCode :code="current.output" language="mcfunction" />
         </div>
       </div>
     </div>
@@ -124,6 +125,7 @@ const current = computed(() => examples[selected.value]);
   margin-top: 8px;
   font: 700 36px/40px var(--font-display);
   letter-spacing: -.03em;
+  text-wrap: balance;
 }
 .focus-list { display: grid; gap: 20px; margin-top: 32px; }
 .focus-row {
@@ -142,12 +144,15 @@ const current = computed(() => examples[selected.value]);
   flex: 0 0 40px;
   height: 40px;
   margin-top: 2px;
+  border: 1px solid transparent;
   color: var(--ink-3);
   font: 600 12px/16px var(--vp-font-family-mono);
 }
 .focus-row[aria-pressed="true"] .focus-number {
   color: var(--feature-color);
-  box-shadow: 0 0 0 1px var(--feature-color), var(--slot-bevel);
+  background-color: color-mix(in srgb, var(--feature-color) 16%, var(--bg-panel));
+  border-color: var(--feature-color);
+  box-shadow: none;
 }
 .focus-title { display: flex; align-items: center; gap: 8px; font: 600 18px/28px var(--font-display); letter-spacing: -.03em; }
 .focus-summary { display: block; margin-top: 6px; font-size: 14px; line-height: 1.625; color: var(--ink-2); }
@@ -166,7 +171,7 @@ const current = computed(() => examples[selected.value]);
   box-shadow: inset 2px 0 var(--feature-color), var(--slot-bevel);
   font: 12px/16px var(--vp-font-family-mono);
 }
-.feature-emit span { color: var(--ink-3); }
+.feature-emit > span { color: var(--ink-3); }
 .feature-emit code { min-width: 0; overflow-wrap: anywhere; }
 @keyframes feature-swap {
   from { opacity: .35; transform: translateY(2px); }

@@ -24,7 +24,7 @@ defineEmits<{ run: []; stop: [] }>();
         <select
           id="entry"
           v-model="entry"
-          class="nv-slot"
+          class="nv-btn"
           :aria-label="chinese ? '运行入口' : 'Entry function'"
           :disabled="busy || entries.length === 0"
         >
@@ -33,7 +33,7 @@ defineEmits<{ run: []; stop: [] }>();
         </select>
         <button
           id="run"
-          class="nv-btn-chain"
+          class="nv-btn nv-btn-chain"
           :disabled="!canRun"
           @click="$emit('run')"
         >
@@ -42,7 +42,7 @@ defineEmits<{ run: []; stop: [] }>();
         <button
           v-show="running"
           id="stop"
-          class="nv-btn-stone"
+          class="nv-btn"
           @click="$emit('stop')"
         >
           {{ chinese ? "停止" : "Stop" }}

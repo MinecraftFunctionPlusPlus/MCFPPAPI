@@ -2,6 +2,7 @@
   width: min(1280px, 100%);
   margin: auto;
   padding: clamp(20px, 4vw, 40px) clamp(12px, 3vw, 32px);
+  font-family: var(--vp-font-family-base);
   font-size: 14px;
 }
 .mcfpp-playground h1 {
@@ -83,8 +84,6 @@
   min-width: 0;
   flex: 1;
   font: 12px var(--vp-font-family-mono);
-  color: var(--ink-1);
-  border: 1px solid var(--border-outer);
 }
 .mcfpp-playground input[type="checkbox"] {
   appearance: auto;

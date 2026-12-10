@@ -56,11 +56,11 @@ export class DatapackRunner {
 
   async run(files: GeneratedFile[], entry: string): Promise<RunResult> {
     this.stopped = false;
-    const { PlaygroundSessionController } = await import("./sandbox-runtime");
+    const { createSandboxSession } = await import("./sandbox-runtime");
     if (this.stopped) throw new Error("已停止运行。");
 
     // 每次创建新 Worker/世界，防止函数、计分板和 storage 跨次运行残留。
-    const session = new PlaygroundSessionController({
+    const session = createSandboxSession({
       workerUrl,
       notebook: { version: minecraftTarget, cells: [] },
       render: { auto: false },

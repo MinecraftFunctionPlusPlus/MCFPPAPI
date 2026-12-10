@@ -22,6 +22,9 @@ devDependencies:
   markdown-it:
     specifier: 14.3.3
     version: 14.3.3
+  shiki:
+    specifier: 1.0.0-beta.3
+    version: 1.0.0-beta.3
   typescript:
     specifier: 5.7.3
     version: 5.7.3

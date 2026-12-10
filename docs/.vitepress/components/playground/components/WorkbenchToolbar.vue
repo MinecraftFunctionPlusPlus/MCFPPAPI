@@ -7,8 +7,9 @@ const props = defineProps<{
   pulse?: number;
   runnable?: boolean;
   playgroundLink?: string;
+  optimization?: 0 | 2;
 }>();
-const emit = defineEmits<{ run: [] }>();
+const emit = defineEmits<{ run: []; toggleOptimization: [] }>();
 
 function shortcuts(event: KeyboardEvent) {
   if (event.defaultPrevented || event.isComposing || event.repeat) return;
@@ -34,21 +35,30 @@ onBeforeUnmount(() => window.removeEventListener("keydown", shortcuts));
     <div class="workbench-flow">
       <span class="workbench-slot nv-slot"><i class="cb-pip impulse"></i>main.mcfpp</span>
       <span class="flow-symbol" aria-hidden="true">+</span>
-      <span class="workbench-slot nv-slot"><i class="cb-pip chain"></i>O2 Pipeline</span>
+      <button
+        v-if="optimization !== undefined"
+        type="button"
+        class="workbench-slot nv-btn"
+        :class="{ 'nv-btn-chain': optimization === 2 }"
+        :aria-pressed="optimization === 2"
+        aria-controls="smithing-output"
+        @click="emit('toggleOptimization')"
+      ><i class="cb-pip" :class="{ chain: optimization === 2 }" aria-hidden="true"></i>O2 Pipeline</button>
+      <span v-else class="workbench-slot nv-slot"><i class="cb-pip chain"></i>O2 Pipeline</span>
       <span class="workbench-slot nv-slot">MC {{ minecraftTarget }}</span>
       <svg class="flow-symbol flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       <span class="workbench-slot nv-slot"><i class="cb-pip repeat"></i>main.mcfunction</span>
     </div>
     <div class="workbench-actions">
       <slot />
-      <a v-if="playgroundLink" class="nv-btn-chain workbench-run" :href="playgroundLink">
+      <a v-if="playgroundLink" class="nv-btn nv-btn-chain workbench-run" :href="playgroundLink">
         {{ chinese ? "打开 Playground" : "Open Playground" }}
       </a>
       <button
         v-else
         id="compile"
         type="button"
-        class="nv-btn-chain workbench-run"
+        class="nv-btn nv-btn-chain workbench-run"
         :disabled="!runnable"
         aria-keyshortcuts="Control+Enter Meta+Enter"
         @click="$emit('run')"
@@ -82,8 +92,8 @@ onBeforeUnmount(() => window.removeEventListener("keydown", shortcuts));
 .workbench-slot {
   font: 12px var(--vp-font-family-mono);
   font-variant-numeric: tabular-nums;
-  color: var(--ink-1);
 }
+.workbench-slot[aria-pressed="false"] .cb-pip { background: var(--ink-3); }
 .workbench-run { font-size: 13px; }
 .workbench-run:disabled { opacity: 0.58; cursor: default; }
 .flow-symbol { color: var(--ink-2); font-family: var(--vp-font-family-mono); }

@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from "vue";
-import { highlightSource } from "../editor/highlight";
+import { nextTick, ref, watch } from "vue";
+import HighlightedCode from "./HighlightedCode.vue";
 
 defineProps<{ chinese: boolean }>();
 const source = defineModel<string>({ required: true });
 const textarea = ref<HTMLTextAreaElement>();
 const mirror = ref<HTMLPreElement>();
-const highlighted = computed(() => highlightSource(source.value));
 let leaveOnTab = false;
 
 function syncScroll(): void {
@@ -49,11 +48,7 @@ watch(source, async () => {
         ref="mirror"
         class="source-highlight"
         aria-hidden="true"
-      ><span
-        v-for="(token, index) in highlighted"
-        :key="index"
-        :class="token.kind ? `token-${token.kind}` : undefined"
-      >{{ token.text }}</span></pre>
+      ><HighlightedCode :code="source + '\n'" language="mcfpp" /></pre>
       <textarea
         id="source"
         ref="textarea"
@@ -101,11 +96,6 @@ watch(source, async () => {
 .source-editor textarea::selection { background: rgb(88 194 168 / 33%); }
 .source-editor textarea:focus-visible { outline-offset: -2px; }
 .source-editor .source-highlight { pointer-events: none; scrollbar-color: transparent transparent; }
-.token-keyword, .token-annotation { color: var(--syn-impulse); }
-.token-type, .token-function { color: var(--syn-chain); }
-.token-number, .token-literal { color: var(--syn-repeat); }
-.token-string { color: var(--syn-string); }
-.token-comment { color: #8290a3; }
 @media (forced-colors: active) {
   .source-editor .source-highlight { visibility: hidden; }
   .source-editor textarea { color: CanvasText; -webkit-text-fill-color: CanvasText; }

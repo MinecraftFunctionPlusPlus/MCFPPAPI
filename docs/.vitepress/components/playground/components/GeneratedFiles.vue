@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import type { CompilerDiagnostic, GeneratedFile } from "../types";
+import HighlightedCode from "./HighlightedCode.vue";
 
 const props = defineProps<{
   chinese: boolean;
@@ -48,7 +49,7 @@ watch(outputText, () => {
   </div>
   <div class="file-picker">
     <label for="files">{{ chinese ? "生成文件" : "File" }}</label>
-    <select id="files" v-model="selected" class="nv-slot" :disabled="files.length === 0">
+    <select id="files" v-model="selected" class="nv-btn" :disabled="files.length === 0">
       <option v-if="files.length === 0" value="">{{ chinese ? "编译后选择文件" : "Compile to select a file" }}</option>
       <option v-for="file in files" :key="file.path" :value="file.path">
         {{ file.path }}
@@ -63,7 +64,7 @@ watch(outputText, () => {
     :data-state="outputState"
     :aria-label="currentFile ? (chinese ? '生成的文件内容' : 'Generated file contents') : (chinese ? '编译状态与诊断' : 'Compiler status and diagnostics')"
     :aria-live="currentFile ? 'off' : 'polite'"
-  >{{ outputText }}</pre>
+  ><HighlightedCode v-if="currentFile?.path.endsWith('.mcfunction')" :code="outputText" language="mcfunction" /><template v-else>{{ outputText }}</template></pre>
   <div class="pane-footer">
     <span id="selected-file">{{ currentFile?.path ?? (chinese ? "等待编译" : "Waiting for compilation") }}</span>
   </div>

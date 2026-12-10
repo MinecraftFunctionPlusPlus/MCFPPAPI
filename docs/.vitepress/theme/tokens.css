@@ -17,6 +17,8 @@ html.dark {
   --bevel-light-strong: rgba(255, 255, 255, 0.18);
   --bevel-shade: rgba(0, 0, 0, 0.74);
   --bevel-lip: rgba(0, 0, 0, 0.52);
+  --raised-bevel: inset 1px 1px 0 var(--bevel-light), inset -1px -2px 0 var(--bevel-lip);
+  --panel-depth: 0 18px 44px -16px rgb(0 0 0 / 50%);
   --border-outer: #07080B;
   --hairline: rgba(255, 255, 255, 0.075);
   --rail-idle: rgba(255, 255, 255, 0.09);
@@ -29,11 +31,8 @@ html.dark {
   /* 4. 三种命令方块原版矿物色（Mode 03 Contextual Chain） */
   --cb-impulse: #E28750;         /* 脉冲命令方块：入口 / 主 CTA / 源文件 */
   --cb-impulse-ink: #241004;
-  --cb-impulse-border: #8A461C;
 
   --cb-chain: #58C2A8;           /* 连锁命令方块：编译管线 / O2 / 运行 / 过渡 */
-  --cb-chain-ink: #07211B;
-  --cb-chain-border: #206958;
 
   --cb-repeat: #9B7EF5;          /* 循环命令方块：产物输出 / .mcfunction / MNI / 运行时 */
   --cb-repeat-ink: #180C33;
@@ -41,10 +40,6 @@ html.dark {
 
   /* 5. 语法高亮配色（与三色矿物色系对齐） */
   --syn-impulse: #E28750;
-  --syn-chain: #58C2A8;
-  --syn-repeat: #B79CFF;
-  --syn-string: #E9D28F;
-  --syn-comment: #5E6878;
   --syn-linenr: #444D5C;
 
   /* 6. VitePress 核心变量覆盖 */
@@ -60,9 +55,10 @@ html.dark {
   --vp-c-brand-1: var(--cb-impulse);
   --vp-c-brand-2: var(--cb-chain);
   --vp-c-brand-3: var(--cb-repeat);
-  --font-display: 'Plus Jakarta Sans', 'Noto Sans SC Variable', 'Noto Sans SC', 'Inter', sans-serif;
-  --vp-font-family-base: 'Inter', 'Noto Sans SC Variable', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-cjk: 'Noto Sans SC Variable', 'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB';
+  --font-display: 'Plus Jakarta Sans', 'Inter', var(--font-cjk), sans-serif;
+  --vp-font-family-base: 'Inter', var(--font-cjk), -apple-system, BlinkMacSystemFont, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, SFMono-Regular, Menlo, var(--font-cjk), monospace;
 }
 
 body {

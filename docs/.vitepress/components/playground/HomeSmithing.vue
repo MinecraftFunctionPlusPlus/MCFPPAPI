@@ -1,28 +1,39 @@
 <script setup lang="ts">
+import { computed, ref } from "vue";
 import CodeWell from "./components/CodeWell.vue";
 import WorkbenchToolbar from "./components/WorkbenchToolbar.vue";
-import { PREVIEW_CHAT, PREVIEW_OUTPUT, PREVIEW_SOURCE } from "./preview-example";
+import { PREVIEW_CHAT, PREVIEW_OUTPUTS, PREVIEW_SOURCE } from "./preview-example";
 
 defineProps<{ chinese: boolean; playgroundLink: string }>();
-const commandCount = PREVIEW_OUTPUT.split("\n").filter((line) => !line.startsWith("#")).length;
+const optimization = ref<keyof typeof PREVIEW_OUTPUTS>(2);
+const pulse = ref(0);
+const output = computed(() => PREVIEW_OUTPUTS[optimization.value]);
+const commandCount = computed(() => output.value.split("\n").filter((line) => line && !line.startsWith("#")).length);
+
+function toggleOptimization() {
+  optimization.value = optimization.value === 2 ? 0 : 2;
+  pulse.value++;
+}
 </script>
 
 <template>
   <section class="home-smithing nv-panel" :aria-label="chinese ? '只读编译示例' : 'Read-only compilation example'">
-    <WorkbenchToolbar :chinese="chinese" :playground-link="playgroundLink" />
+    <WorkbenchToolbar
+      :chinese="chinese"
+      :playground-link="playgroundLink"
+      :optimization="optimization"
+      :pulse="pulse"
+      @toggle-optimization="toggleOptimization"
+    />
     <div class="smithing-wells">
       <div class="smithing-source nv-code-well">
-        <CodeWell :code="PREVIEW_SOURCE" label="main.mcfpp" plain />
-        <div class="smithing-meta">
-          <i class="cb-pip impulse" aria-hidden="true"></i>
-          {{ chinese ? "只读示例" : "READ-ONLY EXAMPLE" }}
-        </div>
+        <CodeWell :code="PREVIEW_SOURCE" label="main.mcfpp" language="mcfpp" />
       </div>
-      <div class="smithing-output">
-        <CodeWell :code="PREVIEW_OUTPUT" label="main.mcfunction" commands />
-        <div class="smithing-result nv-slot">
+      <div id="smithing-output" class="smithing-output">
+        <CodeWell :code="output" label="main.mcfunction" language="mcfunction" />
+        <div class="smithing-result nv-slot" aria-live="polite">
           <span>[Chat] {{ PREVIEW_CHAT }}</span>
-          <span class="smithing-count">{{ commandCount }} cmds · 0 scoreboard</span>
+          <span class="smithing-count">{{ commandCount }} {{ commandCount === 1 ? "cmd" : "cmds" }} · 0 scoreboard</span>
         </div>
       </div>
     </div>
@@ -46,21 +57,17 @@ const commandCount = PREVIEW_OUTPUT.split("\n").filter((line) => !line.startsWit
 .smithing-output { gap: 12px; }
 .smithing-wells .numbered-code { flex: 1; }
 .smithing-source .numbered-code { box-shadow: none; }
-.smithing-meta, .smithing-result {
+.smithing-result {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   font: 12px/1.55 var(--vp-font-family-mono);
   font-variant-numeric: tabular-nums;
-}
-.smithing-meta {
-  gap: 6px;
+  justify-content: space-between;
+  gap: 6px 12px;
+  min-height: 36px;
   padding: 8px 16px;
-  border-top: 1px solid rgb(255 255 255 / 6%);
-  color: #8290a3;
-  font-size: 11px;
 }
-.smithing-result { justify-content: space-between; gap: 6px 12px; min-height: 36px; padding: 8px 16px; }
 .smithing-count { color: var(--cb-repeat); font-size: 11px; }
 @media (min-width: 1024px) {
   .smithing-source .numbered-code { min-height: 331px; }
