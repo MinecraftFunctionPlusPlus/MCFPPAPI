@@ -30,10 +30,17 @@ function toggleOptimization() {
         <CodeWell :code="PREVIEW_SOURCE" label="main.mcfpp" language="mcfpp" />
       </div>
       <div id="smithing-output" class="smithing-output">
-        <CodeWell :code="output" label="main.mcfunction" language="mcfunction" />
+        <CodeWell
+          v-for="(code, level) in PREVIEW_OUTPUTS"
+          :key="level"
+          :code="code"
+          :aria-hidden="Number(level) !== optimization"
+          label="main.mcfunction"
+          language="mcfunction"
+        />
         <div class="smithing-result nv-slot" aria-live="polite">
           <span>[Chat] {{ PREVIEW_CHAT }}</span>
-          <span class="smithing-count">{{ commandCount }} {{ commandCount === 1 ? "cmd" : "cmds" }} · 0 scoreboard</span>
+          <span class="smithing-count">Commands: {{ commandCount }} · 0 scoreboard</span>
         </div>
       </div>
     </div>
@@ -53,10 +60,17 @@ function toggleOptimization() {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
-.smithing-source, .smithing-output { display: flex; flex-direction: column; min-width: 0; }
-.smithing-output { gap: 12px; }
-.smithing-wells .numbered-code { flex: 1; }
-.smithing-source .numbered-code { box-shadow: none; }
+.smithing-source { display: flex; flex-direction: column; min-width: 0; }
+.smithing-source .numbered-code { flex: 1; box-shadow: none; }
+.smithing-output {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  gap: 12px;
+}
+/* Both outputs share a row sized by the longer example at the current width. */
+.smithing-output .numbered-code { grid-area: 1 / 1; }
+.smithing-output > .numbered-code[aria-hidden="true"] { visibility: hidden; }
 .smithing-result {
   display: flex;
   align-items: center;
@@ -74,7 +88,6 @@ function toggleOptimization() {
 }
 @media (max-width: 1023px) {
   .smithing-wells { grid-template-columns: minmax(0, 1fr); }
-  .smithing-output .numbered-code { min-height: 112px; }
 }
 @media (max-width: 767px) {
   .home-smithing :deep(.workbench-toolbar) { flex-direction: column; align-items: stretch; }

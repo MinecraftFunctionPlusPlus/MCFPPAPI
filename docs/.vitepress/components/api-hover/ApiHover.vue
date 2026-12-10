@@ -174,7 +174,6 @@ onBeforeUnmount(() => {
 .mcfpp-api-card ul, .mcfpp-api-card ol { margin: 6px 0; padding-left: 20px; }
 .mcfpp-api-card ul { list-style: disc; }
 .mcfpp-api-card ol { list-style: decimal; }
-.mcfpp-api-card a { color: var(--accent-link); text-decoration: underline; }
 .mcfpp-api-card blockquote { border-left: 3px solid var(--vp-c-divider); padding-left: 12px; color: var(--vp-c-text-2); }
 .mcfpp-api-card img { max-width: 100%; }
 .mcfpp-api-tags { margin-top: 12px; }

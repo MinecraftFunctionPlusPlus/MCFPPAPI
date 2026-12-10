@@ -49,7 +49,7 @@ onBeforeUnmount(() => clearTimeout(noticeTimer));
             ? "面向 Minecraft 数据包的现代静态类型编译器。把抽象留在编译期，把零冗余的原版命令留给游戏。"
             : "A modern statically typed compiler for Minecraft datapacks. Keep abstractions at compile time and send optimized vanilla commands to the game." }}</p>
           <div class="hero-actions">
-            <a class="nv-btn nv-btn-impulse" href="#install">Get Started
+            <a class="nv-btn nv-btn-impulse" :href="quickstart">Get Started
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
             <a class="nv-btn" href="#focus">Explore Architecture</a>
@@ -139,7 +139,6 @@ onBeforeUnmount(() => clearTimeout(noticeTimer));
 .prototype-install > div { max-width: 512px; margin-inline: auto; }
 .prototype-install h2 { font: 700 30px/1.2 var(--font-display); letter-spacing: -.03em; }
 .prototype-install p { max-width: 480px; margin: 24px auto; font-size: 14px; line-height: 1.625; color: var(--ink-2); }
-.prototype-install a:hover { color: var(--ink-1); text-decoration: underline; }
 .install-command { display: inline-flex; align-items: center; gap: 8px; padding: 8px; max-width: 100%; }
 .install-command .nv-slot {
   display: flex;
@@ -164,7 +163,6 @@ onBeforeUnmount(() => clearTimeout(noticeTimer));
   line-height: 16px;
 }
 .prototype-footer a { overflow-wrap: anywhere; font-family: var(--prototype-mono); }
-.prototype-footer a:hover { color: var(--accent-link); }
 .prototype-notice {
   position: fixed;
   z-index: 50;

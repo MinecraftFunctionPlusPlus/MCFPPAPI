@@ -27,7 +27,7 @@
 /* 实体石板按键 */
 .nv-btn,
 .VPNavBar .VPFlyout > .button {
-  background-color: var(--bg-panel);
+  background-color: var(--button-bg, var(--bg-panel));
   color: var(--button-ink, var(--ink-1));
   border: 1px solid var(--border-outer);
   border-radius: 0;
@@ -35,17 +35,22 @@
   box-shadow: var(--raised-bevel);
   transition: background-color 0.12s ease;
 }
-.nv-btn-impulse { --button-ink: var(--cb-impulse); }
+.nv-btn-impulse {
+  --button-ink: var(--cb-impulse-ink);
+  --button-bg: color-mix(in srgb, var(--cb-impulse) 88%, var(--bg-panel));
+  --button-hover-bg: var(--cb-impulse);
+  --button-active-bg: color-mix(in srgb, var(--cb-impulse) 80%, var(--bg-panel));
+}
 .nv-btn-chain { --button-ink: var(--cb-chain); }
 
 @media (hover: hover) {
   .nv-btn:hover:not(:disabled),
-  .VPNavBar .VPFlyout > .button:hover { background-color: var(--bg-panel-hover); }
+  .VPNavBar .VPFlyout > .button:hover { background-color: var(--button-hover-bg, var(--bg-panel-hover)); }
 }
 
 .nv-btn:active:not(:disabled),
 .VPNavBar .VPFlyout > .button:active {
-  background-color: var(--bg-slot);
+  background-color: var(--button-active-bg, var(--bg-slot));
   box-shadow: none;
 }
 
