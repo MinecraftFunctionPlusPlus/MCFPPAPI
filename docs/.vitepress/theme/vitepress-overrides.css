@@ -132,6 +132,28 @@ html::-webkit-scrollbar { display: none; }
   overscroll-behavior: contain;
 }
 
+.VPNavBar :is(.VPNavBarTranslations, .VPNavBarExtra:has(.translations)) > .button[aria-expanded="true"],
+.VPNavBarTranslations .items > .title,
+.VPNavBarExtra .translations > .trans-title,
+.VPNavScreen .VPNavScreenTranslations > .title {
+  background-color: var(--bg-slot);
+  box-shadow: var(--slot-bevel);
+}
+
+.VPNavBarTranslations .items > .title,
+.VPNavBarExtra .translations > .trans-title,
+.VPNavScreen .VPNavScreenTranslations > .title { color: var(--accent-link); }
+
+.VPNavBarTranslations .items > .title,
+.VPNavBarExtra .translations > .trans-title { margin-bottom: 4px; }
+
+.VPNavScreen .VPNavScreenTranslations:not(.open) { height: 36px; }
+.VPNavScreen .VPNavScreenTranslations > .title {
+  width: 100%;
+  min-height: 36px;
+  padding-inline: 12px;
+}
+
 .VPNavBar .DocSearch-Button,
 .VPLocalSearchBox .search-bar,
 .VPLocalSearchBox kbd,

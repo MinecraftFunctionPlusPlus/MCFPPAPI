@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { ref } from "vue";
 import CodeWell from "../components/playground/components/CodeWell.vue";
 import HighlightedCode from "../components/playground/components/HighlightedCode.vue";
 import { PREVIEW_STRUCTURE } from "../components/playground/preview-example";
@@ -59,7 +59,6 @@ func main() {
 ] as const;
 
 const selected = ref(0);
-const current = computed(() => examples[selected.value]);
 </script>
 
 <template>
@@ -78,29 +77,42 @@ const current = computed(() => examples[selected.value]);
           :data-tone="example.color"
           :aria-pressed="i === selected"
           aria-controls="feature-preview"
+          :aria-describedby="i === selected ? `feature-summary-${example.color}` : undefined"
           @click="selected = i"
         >
           <span class="focus-number nv-slot" aria-hidden="true">0{{ i + 1 }}</span>
-          <span class="focus-copy">
-            <span class="focus-title">
-              <i class="cb-pip" :class="example.color" aria-hidden="true"></i>
-              <span>{{ chinese ? example.titleZh : example.title }}</span>
-            </span>
-            <span v-if="i === selected" class="focus-summary">{{ chinese ? example.summaryZh : example.summary }}</span>
+          <span class="focus-title">
+            <i class="cb-pip" :class="example.color" aria-hidden="true"></i>
+            <span>{{ chinese ? example.titleZh : example.title }}</span>
           </span>
         </button>
       </div>
+      <div class="focus-details">
+        <p
+          v-for="(example, i) in examples"
+          :id="`feature-summary-${example.color}`"
+          :key="example.color"
+          class="focus-summary"
+          :aria-hidden="i !== selected"
+        >{{ chinese ? example.summaryZh : example.summary }}</p>
+      </div>
     </div>
-    <div id="feature-preview" class="feature-preview nv-panel" :data-tone="current.color">
-      <div :key="selected" class="feature-content">
+    <div id="feature-preview" class="feature-preview nv-panel">
+      <div
+        v-for="(example, i) in examples"
+        :key="example.color"
+        class="feature-content"
+        :data-tone="example.color"
+        :aria-hidden="i !== selected"
+      >
         <div class="preview-caption">
-          <span><i class="cb-pip" :class="current.color" aria-hidden="true"></i>{{ current.file }}</span>
-          <span>{{ current.tag }}</span>
+          <span><i class="cb-pip" :class="example.color" aria-hidden="true"></i>{{ example.file }}</span>
+          <span>{{ example.tag }}</span>
         </div>
-        <CodeWell :code="current.source" :label="current.file" language="mcfpp" />
+        <CodeWell :code="example.source" :label="example.file" language="mcfpp" />
         <div class="feature-emit nv-slot">
           <span>EMITTED</span>
-          <HighlightedCode :code="current.output" language="mcfunction" />
+          <HighlightedCode :code="example.output" language="mcfunction" />
         </div>
       </div>
     </div>
@@ -155,9 +167,27 @@ const current = computed(() => examples[selected.value]);
   box-shadow: none;
 }
 .focus-title { display: flex; align-items: center; gap: 8px; font: 600 18px/28px var(--font-display); letter-spacing: -.03em; }
-.focus-summary { display: block; margin-top: 6px; font-size: 14px; line-height: 1.625; color: var(--ink-2); }
-.feature-preview { grid-column: span 7; min-width: 0; padding: 20px; }
-.feature-content { display: grid; gap: 12px; animation: feature-swap .14s ease-out; }
+.focus-details { display: grid; margin-top: 10px; padding-inline-start: 56px; }
+.focus-summary { grid-area: 1 / 1; font-size: 14px; line-height: 1.625; color: var(--ink-2); }
+.feature-preview {
+  grid-column: span 7;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+}
+/* Lay out every example so captions, code and output share the same row sizes. */
+.feature-content {
+  display: grid;
+  grid-area: 1 / 1 / 4 / 2;
+  grid-template-rows: auto 1fr auto;
+  grid-template-rows: subgrid;
+  gap: inherit;
+}
+:is(.focus-summary, .feature-content)[aria-hidden="true"] { visibility: hidden; }
+.feature-content[aria-hidden="false"] { animation: feature-swap .14s ease-out; }
 .feature-content .numbered-code { min-height: 175px; padding-block: 20px; }
 .preview-caption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-inline: 4px; font: 11px/16px var(--vp-font-family-mono); }
 .preview-caption span:first-child { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
@@ -174,8 +204,8 @@ const current = computed(() => examples[selected.value]);
 .feature-emit > span { color: var(--ink-3); }
 .feature-emit code { min-width: 0; overflow-wrap: anywhere; }
 @keyframes feature-swap {
-  from { opacity: .35; transform: translateY(2px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: .35; }
+  to { opacity: 1; }
 }
 @media (max-width: 1023px) {
   .prototype-features { grid-template-columns: minmax(0, 1fr); gap: 48px; }
@@ -189,6 +219,6 @@ const current = computed(() => examples[selected.value]);
   .feature-emit code { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .feature-content { animation: none; }
+  .feature-content[aria-hidden="false"] { animation: none; }
 }
 </style>
