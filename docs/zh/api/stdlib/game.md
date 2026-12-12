@@ -7,6 +7,7 @@
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib
 import mcfpp.minecraft:*
 
+@Run
 func main() {
     Scoreboard.addObjective("demo_points")
     Scoreboard.setDisplay("sidebar", "demo_points")
@@ -28,6 +29,7 @@ func cleanup() {
 import mcfpp.minecraft:*
 import mcfpp.lang:*
 
+@Run
 func main() {
     var builders = Team("builders", Text.of("Builders"))
     builders.register()
@@ -44,6 +46,7 @@ func main() {
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib
 import mcfpp.minecraft:*
 
+@Run
 func main() {
     var delay = Time.second(2) as int
     schedule(delay) {

@@ -2,9 +2,21 @@
 
 # mcfpp.minecraft.entity
 
-[All namespaces](./)
+[All namespaces](./) · [Types, fields and enums](./mcfpp.minecraft.entity.types.md) · [Summon entities and store state](../../quickstart/minecraft/entity-templates)
 
 Import this namespace with `import mcfpp.minecraft.entity:*`.
+
+## Namespace functions
+
+<a id="api-e3a674241be7ac86"></a>
+
+### entityPool
+
+<pre class="mcfpp-reference-signature" v-pre><code>func entityPool&lt;T, S&gt;(id: string): EntityPool&lt;T, S&gt;</code></pre>
+
+Declares a pool with stable identity. Initialize its carrier location from a load hook.
+
+Source `src/main/mcfpp/minecraft/entity/EntityPool.mcfpp:32`
 
 ## AcaciaBoat
 
@@ -16,7 +28,7 @@ Import this namespace with `import mcfpp.minecraft.entity:*`.
 
 Prepares the settings for a `AcaciaBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:542`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:569`
 
 ## AcaciaChestBoat
 
@@ -28,7 +40,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:542`
 
 Prepares the settings for a `AcaciaChestBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:546`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:573`
 
 ## Allay
 
@@ -40,7 +52,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:546`
 
 Prepares the settings for a `Allay` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:14`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:30`
 
 ## AreaEffectCloud
 
@@ -52,7 +64,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:14`
 
 Prepares the settings for a `AreaEffectCloud` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:18`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:34`
 
 ## Armadillo
 
@@ -64,7 +76,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:18`
 
 Prepares the settings for a `Armadillo` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:22`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:38`
 
 ## ArmorStand
 
@@ -76,7 +88,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:22`
 
 Prepares the settings for a `ArmorStand` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:26`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:42`
 
 ## Arrow
 
@@ -88,7 +100,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:26`
 
 Prepares the settings for a `Arrow` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:30`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:46`
 
 ## Axolotl
 
@@ -100,7 +112,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:30`
 
 Prepares the settings for a `Axolotl` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:34`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:50`
 
 ## BambooChestRaft
 
@@ -112,7 +124,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:34`
 
 Prepares the settings for a `BambooChestRaft` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:554`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:581`
 
 ## BambooRaft
 
@@ -124,7 +136,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:554`
 
 Prepares the settings for a `BambooRaft` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:550`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:577`
 
 ## Bat
 
@@ -136,7 +148,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:550`
 
 Prepares the settings for a `Bat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:38`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:54`
 
 ## Bee
 
@@ -148,7 +160,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:38`
 
 Prepares the settings for a `Bee` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:42`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:58`
 
 ## BirchBoat
 
@@ -160,7 +172,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:42`
 
 Prepares the settings for a `BirchBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:558`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:585`
 
 ## BirchChestBoat
 
@@ -172,7 +184,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:558`
 
 Prepares the settings for a `BirchChestBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:562`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:589`
 
 ## Blaze
 
@@ -184,7 +196,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:562`
 
 Prepares the settings for a `Blaze` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:46`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:62`
 
 ## BlockDisplay
 
@@ -196,7 +208,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:46`
 
 Prepares the settings for a `BlockDisplay` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:50`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:67`
 
 ## Boat
 
@@ -208,7 +220,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:50`
 
 Prepares the settings for a `Boat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:54`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:71`
 
 ## Bogged
 
@@ -220,7 +232,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:54`
 
 Prepares the settings for a `Bogged` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:58`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:75`
 
 ## Breeze
 
@@ -232,7 +244,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:58`
 
 Prepares the settings for a `Breeze` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:62`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:79`
 
 ## BreezeWindCharge
 
@@ -244,7 +256,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:62`
 
 Prepares the settings for a `BreezeWindCharge` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:66`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:83`
 
 ## Camel
 
@@ -256,7 +268,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:66`
 
 Prepares the settings for a `Camel` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:70`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:87`
 
 ## Cat
 
@@ -268,7 +280,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:70`
 
 Prepares the settings for a `Cat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:74`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:91`
 
 ## CaveSpider
 
@@ -280,7 +292,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:74`
 
 Prepares the settings for a `CaveSpider` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:78`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:95`
 
 ## CherryBoat
 
@@ -292,7 +304,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:78`
 
 Prepares the settings for a `CherryBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:566`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:593`
 
 ## CherryChestBoat
 
@@ -304,7 +316,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:566`
 
 Prepares the settings for a `CherryChestBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:570`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:597`
 
 ## ChestBoat
 
@@ -316,7 +328,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:570`
 
 Prepares the settings for a `ChestBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:82`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:99`
 
 ## ChestMinecart
 
@@ -328,7 +340,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:82`
 
 Prepares the settings for a `ChestMinecart` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:86`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:103`
 
 ## Chicken
 
@@ -340,7 +352,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:86`
 
 Prepares the settings for a `Chicken` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:90`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:107`
 
 ## Cod
 
@@ -352,7 +364,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:90`
 
 Prepares the settings for a `Cod` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:94`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:111`
 
 ## Cow
 
@@ -364,7 +376,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:94`
 
 Prepares the settings for a `Cow` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:98`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:115`
 
 ## Creaking
 
@@ -376,7 +388,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:98`
 
 Prepares the settings for a `Creaking` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:102`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:119`
 
 ## Creeper
 
@@ -388,7 +400,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:102`
 
 Prepares the settings for a `Creeper` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:106`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:123`
 
 ## DarkOakBoat
 
@@ -400,7 +412,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:106`
 
 Prepares the settings for a `DarkOakBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:574`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:601`
 
 ## DarkOakChestBoat
 
@@ -412,7 +424,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:574`
 
 Prepares the settings for a `DarkOakChestBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:578`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:605`
 
 ## DisplayBrightness
 
@@ -454,7 +466,7 @@ Creates a `DisplayVector3` value from its field defaults. Call it as `DisplayVec
 
 Prepares the settings for a `Dolphin` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:110`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:127`
 
 ## Donkey
 
@@ -466,7 +478,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:110`
 
 Prepares the settings for a `Donkey` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:114`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:131`
 
 ## DragonFireball
 
@@ -478,7 +490,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:114`
 
 Prepares the settings for a `DragonFireball` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:118`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:135`
 
 ## Drowned
 
@@ -490,7 +502,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:118`
 
 Prepares the settings for a `Drowned` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:122`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:139`
 
 ## Egg
 
@@ -502,7 +514,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:122`
 
 Prepares the settings for a `Egg` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:126`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:143`
 
 ## ElderGuardian
 
@@ -514,7 +526,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:126`
 
 Prepares the settings for a `ElderGuardian` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:130`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:147`
 
 ## EndCrystal
 
@@ -526,7 +538,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:130`
 
 Prepares the settings for a `EndCrystal` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:134`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:151`
 
 ## EnderDragon
 
@@ -538,7 +550,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:134`
 
 Prepares the settings for a `EnderDragon` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:138`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:155`
 
 ## Enderman
 
@@ -550,7 +562,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:138`
 
 Prepares the settings for a `Enderman` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:146`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:163`
 
 ## Endermite
 
@@ -562,7 +574,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:146`
 
 Prepares the settings for a `Endermite` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:150`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:167`
 
 ## EnderPearl
 
@@ -574,7 +586,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:150`
 
 Prepares the settings for a `EnderPearl` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:142`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:159`
 
 ## EntityData
 
@@ -612,7 +624,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityAttributeData.kt:22`
 
 Adds a tag to the receiver entities. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:12`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:13`
 
 <a id="api-10811aafac8519dd"></a>
 
@@ -642,7 +654,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/PlayerXpData.kt:15`
 
 Checks whether the entity belongs to the specified kind or template. The target must select at most one entity.
 
-Source `src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt:47`
+Source `src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt:53`
 
 <a id="api-9a018898bc48e969"></a>
 
@@ -734,7 +746,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityEffectData.kt:25`
 
 Returns `true` if the target matches at least one entity.
 
-Source `src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt:42`
+Source `src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt:48`
 
 <a id="api-bb92ba43ec988422"></a>
 
@@ -864,7 +876,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTeamData.kt:25`
 
 Lists the tags on the receiver entities. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:31`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:32`
 
 <a id="api-dc3b96a22899abdb"></a>
 
@@ -904,7 +916,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityAttributeData.kt:52`
 
 Removes a tag from the receiver entities. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:22`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:23`
 
 <a id="api-4ab8850577db1e2f"></a>
 
@@ -964,7 +976,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/PlayerAdvancementData.kt:78`
 
 Makes the receiver mount the supplied entity. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityRideData.kt:15`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityRideData.kt:16`
 
 <a id="api-7b139b43fb7dff3c"></a>
 
@@ -1014,7 +1026,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/PlayerXpData.kt:29`
 
 Dismounts the receiver from its vehicle. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityRideData.kt:24`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/EntityRideData.kt:25`
 
 <a id="api-28b5277bda9f7608"></a>
 
@@ -1124,6 +1136,64 @@ Sends a private message to the receiver players using the w command. Returns the
 
 Source `src/main/kotlin/top/mcfpp/mni/minecraft/PlayerMessageData.kt:25`
 
+## EntityPool
+
+<a id="api-2425d4d9e6536a06"></a>
+
+### EntityPool.add
+
+<pre class="mcfpp-reference-signature" v-pre><code>func add(target: EntityContext, initialState: S): PoolRegistration</code></pre>
+
+Registers a task for the current executor. Failure leaves `handle` absent.
+
+Source `src/main/kotlin/top/mcfpp/mni/EntityPoolData.kt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func add(target: EntityRef&lt;T&gt;, initialState: S): PoolRegistration</code></pre>
+
+Registers a task for the target. On success, read the `handle` field.
+
+Source `src/main/kotlin/top/mcfpp/mni/EntityPoolData.kt`
+
+<a id="api-e56273b2f9983184"></a>
+
+### EntityPool.forEach
+
+<pre class="mcfpp-reference-signature" v-pre><code>func forEach(callback: (PoolEntry&lt;T, S&gt;) -&gt; void): bool</code></pre>
+
+Activates pending tasks and visits active slots. New tasks join the next traversal.
+
+Source `src/main/kotlin/top/mcfpp/core/lang/pool/PoolCallbacks.kt`
+
+<a id="api-614409e34b50487c"></a>
+
+### EntityPool.init
+
+<pre class="mcfpp-reference-signature" v-pre><code>func init(dimension: Dimension, position: pos3): bool</code></pre>
+
+Creates or reopens the pool at absolute coordinates in a loaded chunk.
+
+Source `src/main/kotlin/top/mcfpp/mni/EntityPoolData.kt`
+
+<a id="api-e18ea25e9a7c11b6"></a>
+
+### EntityPool.remove
+
+<pre class="mcfpp-reference-signature" v-pre><code>func remove(handle: PoolHandle): bool</code></pre>
+
+Releases a slot by handle and keeps the target entity.
+
+Source `src/main/kotlin/top/mcfpp/mni/EntityPoolData.kt`
+
+<a id="api-9079af3d3f4ab3f2"></a>
+
+### EntityPool.withEntry
+
+<pre class="mcfpp-reference-signature" v-pre><code>func withEntry(handle: PoolHandle, callback: (PoolEntry&lt;T, S&gt;) -&gt; void): bool</code></pre>
+
+Visits the current occupant of a slot. A reused slot gives access to its new task.
+
+Source `src/main/kotlin/top/mcfpp/core/lang/pool/PoolCallbacks.kt`
+
 ## Evoker
 
 <a id="api-3cc2e77c4cb91614"></a>
@@ -1134,7 +1204,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/PlayerMessageData.kt:25`
 
 Prepares the settings for a `Evoker` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:154`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:171`
 
 ## EvokerFangs
 
@@ -1146,7 +1216,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:154`
 
 Prepares the settings for a `EvokerFangs` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:158`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:175`
 
 ## ExperienceBottle
 
@@ -1158,7 +1228,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:158`
 
 Prepares the settings for a `ExperienceBottle` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:162`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:179`
 
 ## ExperienceOrb
 
@@ -1170,7 +1240,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:162`
 
 Prepares the settings for a `ExperienceOrb` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:166`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:183`
 
 ## EyeOfEnder
 
@@ -1182,7 +1252,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:166`
 
 Prepares the settings for a `EyeOfEnder` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:170`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:187`
 
 ## FallingBlock
 
@@ -1194,7 +1264,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:170`
 
 Prepares the settings for a `FallingBlock` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:174`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:191`
 
 ## Fireball
 
@@ -1206,7 +1276,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:174`
 
 Prepares the settings for a `Fireball` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:178`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:195`
 
 ## FireworkRocket
 
@@ -1218,7 +1288,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:178`
 
 Prepares the settings for a `FireworkRocket` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:182`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:199`
 
 ## FishingBobber
 
@@ -1230,7 +1300,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:182`
 
 Prepares the settings for a `FishingBobber` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:186`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:203`
 
 ## Fox
 
@@ -1242,7 +1312,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:186`
 
 Prepares the settings for a `Fox` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:190`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:207`
 
 ## Frog
 
@@ -1254,7 +1324,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:190`
 
 Prepares the settings for a `Frog` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:194`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:211`
 
 ## FurnaceMinecart
 
@@ -1266,7 +1336,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:194`
 
 Prepares the settings for a `FurnaceMinecart` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:198`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:215`
 
 ## Ghast
 
@@ -1278,7 +1348,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:198`
 
 Prepares the settings for a `Ghast` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:202`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:219`
 
 ## Giant
 
@@ -1290,7 +1360,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:202`
 
 Prepares the settings for a `Giant` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:206`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:223`
 
 ## GlowItemFrame
 
@@ -1302,7 +1372,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:206`
 
 Prepares the settings for a `GlowItemFrame` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:210`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:227`
 
 ## GlowSquid
 
@@ -1314,7 +1384,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:210`
 
 Prepares the settings for a `GlowSquid` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:214`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:231`
 
 ## Goat
 
@@ -1326,7 +1396,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:214`
 
 Prepares the settings for a `Goat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:218`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:235`
 
 ## Guardian
 
@@ -1338,7 +1408,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:218`
 
 Prepares the settings for a `Guardian` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:222`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:239`
 
 ## HappyGhast
 
@@ -1350,7 +1420,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:222`
 
 Prepares the settings for a `HappyGhast` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:226`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:243`
 
 ## Hoglin
 
@@ -1362,7 +1432,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:226`
 
 Prepares the settings for a `Hoglin` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:230`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:247`
 
 ## HopperMinecart
 
@@ -1374,7 +1444,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:230`
 
 Prepares the settings for a `HopperMinecart` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:234`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:251`
 
 ## Horse
 
@@ -1386,7 +1456,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:234`
 
 Prepares the settings for a `Horse` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:238`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:255`
 
 ## Husk
 
@@ -1398,7 +1468,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:238`
 
 Prepares the settings for a `Husk` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:242`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:259`
 
 ## Illusioner
 
@@ -1410,7 +1480,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:242`
 
 Prepares the settings for a `Illusioner` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:246`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:263`
 
 ## Interaction
 
@@ -1422,7 +1492,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:246`
 
 Prepares the settings for a `Interaction` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:250`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:267`
 
 ## IronGolem
 
@@ -1434,7 +1504,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:250`
 
 Prepares the settings for a `IronGolem` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:254`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:271`
 
 ## Item
 
@@ -1446,7 +1516,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:254`
 
 Prepares the settings for a `Item` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:258`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:275`
 
 ## ItemDisplay
 
@@ -1458,7 +1528,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:258`
 
 Prepares the settings for a `ItemDisplay` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:262`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:281`
 
 ## ItemFrame
 
@@ -1470,7 +1540,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:262`
 
 Prepares the settings for a `ItemFrame` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:266`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:285`
 
 ## JungleBoat
 
@@ -1482,7 +1552,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:266`
 
 Prepares the settings for a `JungleBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:582`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:609`
 
 ## JungleChestBoat
 
@@ -1494,7 +1564,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:582`
 
 Prepares the settings for a `JungleChestBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:586`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:613`
 
 ## LeashKnot
 
@@ -1506,7 +1576,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:586`
 
 Prepares the settings for a `LeashKnot` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:270`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:289`
 
 ## LightningBolt
 
@@ -1518,7 +1588,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:270`
 
 Prepares the settings for a `LightningBolt` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:274`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:293`
 
 ## LingeringPotion
 
@@ -1530,7 +1600,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:274`
 
 Prepares the settings for a `LingeringPotion` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:538`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:565`
 
 ## Llama
 
@@ -1542,7 +1612,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:538`
 
 Prepares the settings for a `Llama` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:278`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:297`
 
 ## LlamaSpit
 
@@ -1554,7 +1624,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:278`
 
 Prepares the settings for a `LlamaSpit` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:282`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:301`
 
 ## MagmaCube
 
@@ -1566,7 +1636,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:282`
 
 Prepares the settings for a `MagmaCube` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:286`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:305`
 
 ## MangroveBoat
 
@@ -1578,7 +1648,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:286`
 
 Prepares the settings for a `MangroveBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:590`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:617`
 
 ## MangroveChestBoat
 
@@ -1590,7 +1660,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:590`
 
 Prepares the settings for a `MangroveChestBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:594`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:621`
 
 ## Marker
 
@@ -1602,7 +1672,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:594`
 
 Prepares the settings for a `Marker` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:290`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:309`
 
 ## Minecart
 
@@ -1614,7 +1684,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:290`
 
 Prepares the settings for a `Minecart` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:294`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:313`
 
 ## Mooshroom
 
@@ -1626,7 +1696,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:294`
 
 Prepares the settings for a `Mooshroom` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:298`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:317`
 
 ## Mule
 
@@ -1638,7 +1708,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:298`
 
 Prepares the settings for a `Mule` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:302`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:321`
 
 ## OakBoat
 
@@ -1650,7 +1720,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:302`
 
 Prepares the settings for a `OakBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:598`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:625`
 
 ## OakChestBoat
 
@@ -1662,7 +1732,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:598`
 
 Prepares the settings for a `OakChestBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:602`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:629`
 
 ## Ocelot
 
@@ -1674,7 +1744,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:602`
 
 Prepares the settings for a `Ocelot` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:306`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:325`
 
 ## OminousItemSpawner
 
@@ -1686,7 +1756,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:306`
 
 Prepares the settings for a `OminousItemSpawner` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:310`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:329`
 
 ## Painting
 
@@ -1698,7 +1768,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:310`
 
 Prepares the settings for a `Painting` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:314`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:333`
 
 ## PaleOakBoat
 
@@ -1710,7 +1780,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:314`
 
 Prepares the settings for a `PaleOakBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:606`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:633`
 
 ## PaleOakChestBoat
 
@@ -1722,7 +1792,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:606`
 
 Prepares the settings for a `PaleOakChestBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:610`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:637`
 
 ## Panda
 
@@ -1734,7 +1804,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:610`
 
 Prepares the settings for a `Panda` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:318`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:337`
 
 ## Parrot
 
@@ -1746,7 +1816,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:318`
 
 Prepares the settings for a `Parrot` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:322`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:341`
 
 ## Phantom
 
@@ -1758,7 +1828,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:322`
 
 Prepares the settings for a `Phantom` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:326`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:345`
 
 ## Pig
 
@@ -1770,7 +1840,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:326`
 
 Prepares the settings for a `Pig` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:330`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:349`
 
 ## Piglin
 
@@ -1782,7 +1852,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:330`
 
 Prepares the settings for a `Piglin` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:334`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:353`
 
 ## PiglinBrute
 
@@ -1794,7 +1864,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:334`
 
 Prepares the settings for a `PiglinBrute` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:338`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:357`
 
 ## Pillager
 
@@ -1806,7 +1876,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:338`
 
 Prepares the settings for a `Pillager` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:342`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:361`
 
 ## Player
 
@@ -1818,7 +1888,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:342`
 
 Prepares the settings for a `Player` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:346`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:365`
 
 ## PolarBear
 
@@ -1830,7 +1900,59 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:346`
 
 Prepares the settings for a `PolarBear` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:350`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:369`
+
+## PoolEntry
+
+<a id="api-cddfb98d88d66301"></a>
+
+### PoolEntry.queryTarget
+
+<pre class="mcfpp-reference-signature" v-pre><code>func queryTarget(callback: (EntityRef&lt;T&gt;) -&gt; R): PoolQuery&lt;R&gt;</code></pre>
+
+Stores the callback result in `value`. An unavailable target leaves the field absent.
+
+Source `src/main/kotlin/top/mcfpp/core/lang/pool/PoolCallbacks.kt`
+
+<a id="api-efbde2bea73d79b2"></a>
+
+### PoolEntry.remove
+
+<pre class="mcfpp-reference-signature" v-pre><code>func remove(): void</code></pre>
+
+Releases the slot for the current task.
+
+Source `src/main/kotlin/top/mcfpp/mni/EntityPoolData.kt`
+
+<a id="api-63639d8747ffd5cf"></a>
+
+### PoolEntry.withTarget
+
+<pre class="mcfpp-reference-signature" v-pre><code>func withTarget(callback: (EntityRef&lt;T&gt;) -&gt; void): bool</code></pre>
+
+Runs as the target at the caller’s position. Returns false if unavailable.
+
+Source `src/main/kotlin/top/mcfpp/core/lang/pool/PoolCallbacks.kt`
+
+## PoolQuery
+
+<a id="api-c05367d7bce673e4"></a>
+
+### PoolQuery.new
+
+<pre class="mcfpp-reference-signature" v-pre><code>new()</code></pre>
+
+Creates a `PoolQuery` value from its field defaults. Call it as `PoolQuery()`.
+
+## PoolRegistration
+
+<a id="api-e905b5106dfdb86e"></a>
+
+### PoolRegistration.new
+
+<pre class="mcfpp-reference-signature" v-pre><code>new()</code></pre>
+
+Creates a `PoolRegistration` value from its field defaults. Call it as `PoolRegistration()`.
 
 ## Potion
 
@@ -1842,7 +1964,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:350`
 
 Prepares the settings for a `Potion` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:354`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:373`
 
 ## Pufferfish
 
@@ -1854,7 +1976,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:354`
 
 Prepares the settings for a `Pufferfish` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:358`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:377`
 
 ## Rabbit
 
@@ -1866,7 +1988,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:358`
 
 Prepares the settings for a `Rabbit` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:362`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:381`
 
 ## Ravager
 
@@ -1878,7 +2000,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:362`
 
 Prepares the settings for a `Ravager` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:366`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:385`
 
 ## Salmon
 
@@ -1890,7 +2012,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:366`
 
 Prepares the settings for a `Salmon` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:370`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:389`
 
 ## Sheep
 
@@ -1902,7 +2024,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:370`
 
 Prepares the settings for a `Sheep` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:374`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:393`
 
 ## Shulker
 
@@ -1914,7 +2036,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:374`
 
 Prepares the settings for a `Shulker` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:378`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:397`
 
 ## ShulkerBullet
 
@@ -1926,7 +2048,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:378`
 
 Prepares the settings for a `ShulkerBullet` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:382`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:401`
 
 ## Silverfish
 
@@ -1938,7 +2060,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:382`
 
 Prepares the settings for a `Silverfish` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:386`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:405`
 
 ## Skeleton
 
@@ -1950,7 +2072,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:386`
 
 Prepares the settings for a `Skeleton` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:390`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:409`
 
 ## SkeletonHorse
 
@@ -1962,7 +2084,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:390`
 
 Prepares the settings for a `SkeletonHorse` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:394`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:413`
 
 ## Slime
 
@@ -1974,7 +2096,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:394`
 
 Prepares the settings for a `Slime` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:398`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:417`
 
 ## SmallFireball
 
@@ -1986,7 +2108,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:398`
 
 Prepares the settings for a `SmallFireball` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:402`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:421`
 
 ## Sniffer
 
@@ -1998,7 +2120,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:402`
 
 Prepares the settings for a `Sniffer` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:406`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:425`
 
 ## Snowball
 
@@ -2010,7 +2132,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:406`
 
 Prepares the settings for a `Snowball` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:414`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:433`
 
 ## SnowGolem
 
@@ -2022,7 +2144,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:414`
 
 Prepares the settings for a `SnowGolem` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:410`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:429`
 
 ## SpawnerMinecart
 
@@ -2034,7 +2156,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:410`
 
 Prepares the settings for a `SpawnerMinecart` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:418`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:437`
 
 ## SpectralArrow
 
@@ -2046,7 +2168,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:418`
 
 Prepares the settings for a `SpectralArrow` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:422`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:441`
 
 ## Spider
 
@@ -2058,7 +2180,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:422`
 
 Prepares the settings for a `Spider` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:426`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:445`
 
 ## SplashPotion
 
@@ -2070,7 +2192,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:426`
 
 Prepares the settings for a `SplashPotion` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:534`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:561`
 
 ## SpruceBoat
 
@@ -2082,7 +2204,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:534`
 
 Prepares the settings for a `SpruceBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:614`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:641`
 
 ## SpruceChestBoat
 
@@ -2094,7 +2216,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:614`
 
 Prepares the settings for a `SpruceChestBoat` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:618`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:645`
 
 ## Squid
 
@@ -2106,7 +2228,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:618`
 
 Prepares the settings for a `Squid` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:430`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:449`
 
 ## Stray
 
@@ -2118,7 +2240,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:430`
 
 Prepares the settings for a `Stray` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:434`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:453`
 
 ## Strider
 
@@ -2130,7 +2252,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:434`
 
 Prepares the settings for a `Strider` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:438`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:457`
 
 ## Tadpole
 
@@ -2142,7 +2264,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:438`
 
 Prepares the settings for a `Tadpole` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:442`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:461`
 
 ## TextDisplay
 
@@ -2154,7 +2276,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:442`
 
 Prepares the settings for a `TextDisplay` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:446`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:473`
 
 ## Tnt
 
@@ -2166,7 +2288,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:446`
 
 Prepares the settings for a `Tnt` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:450`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:477`
 
 ## TntMinecart
 
@@ -2178,7 +2300,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:450`
 
 Prepares the settings for a `TntMinecart` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:454`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:481`
 
 ## TraderLlama
 
@@ -2190,7 +2312,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:454`
 
 Prepares the settings for a `TraderLlama` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:458`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:485`
 
 ## Trident
 
@@ -2202,7 +2324,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:458`
 
 Prepares the settings for a `Trident` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:462`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:489`
 
 ## TropicalFish
 
@@ -2214,7 +2336,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:462`
 
 Prepares the settings for a `TropicalFish` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:466`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:493`
 
 ## Turtle
 
@@ -2226,7 +2348,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:466`
 
 Prepares the settings for a `Turtle` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:470`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:497`
 
 ## Vex
 
@@ -2238,7 +2360,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:470`
 
 Prepares the settings for a `Vex` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:474`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:501`
 
 ## Villager
 
@@ -2250,7 +2372,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:474`
 
 Prepares the settings for a `Villager` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:478`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:505`
 
 ## Vindicator
 
@@ -2262,7 +2384,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:478`
 
 Prepares the settings for a `Vindicator` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:482`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:509`
 
 ## WanderingTrader
 
@@ -2274,7 +2396,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:482`
 
 Prepares the settings for a `WanderingTrader` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:486`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:513`
 
 ## Warden
 
@@ -2286,7 +2408,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:486`
 
 Prepares the settings for a `Warden` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:490`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:517`
 
 ## WindCharge
 
@@ -2298,7 +2420,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:490`
 
 Prepares the settings for a `WindCharge` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:494`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:521`
 
 ## Witch
 
@@ -2310,7 +2432,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:494`
 
 Prepares the settings for a `Witch` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:498`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:525`
 
 ## Wither
 
@@ -2322,7 +2444,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:498`
 
 Prepares the settings for a `Wither` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:502`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:529`
 
 ## WitherSkeleton
 
@@ -2334,7 +2456,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:502`
 
 Prepares the settings for a `WitherSkeleton` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:506`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:533`
 
 ## WitherSkull
 
@@ -2346,7 +2468,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:506`
 
 Prepares the settings for a `WitherSkull` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:510`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:537`
 
 ## Wolf
 
@@ -2358,7 +2480,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:510`
 
 Prepares the settings for a `Wolf` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:514`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:541`
 
 ## Zoglin
 
@@ -2370,7 +2492,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:514`
 
 Prepares the settings for a `Zoglin` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:518`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:545`
 
 ## Zombie
 
@@ -2382,7 +2504,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:518`
 
 Prepares the settings for a `Zombie` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:522`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:549`
 
 ## ZombieHorse
 
@@ -2394,7 +2516,7 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:522`
 
 Prepares the settings for a `ZombieHorse` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:526`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:553`
 
 ## ZombieVillager
 
@@ -2406,23 +2528,17 @@ Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:526`
 
 Prepares the settings for a `ZombieVillager` template. The constructor stores the supplied NBT. Call `summon` to create the entity.
 
-Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:530`
+Source `src/main/mcfpp/minecraft/entity/Templates.mcfpp:557`
 
-## 实体模板 / Entity template
+## Entity template
 
 <a id="api-8951046dccd3d008"></a>
 
-### 实体模板 / Entity template.summon
-
-<pre class="mcfpp-reference-signature" v-pre><code>func summon(): EntityRef&lt;T&gt;</code></pre>
-
-Summons an entity at the current position with the template settings and returns its UUID-backed reference.
-
-Source `src/main/kotlin/top/mcfpp/core/lang/entity/EntityTemplates.kt`
+### Entity template.summon
 
 <pre class="mcfpp-reference-signature" v-pre><code>func summon(data: nbt): EntityRef&lt;T&gt;</code></pre>
 
-Summons at the current position and merges the supplied NBT into the template settings. Supplied values take precedence.
+Summons an entity here and returns a reference containing its UUID. Use `template.summon({})` for the template defaults. Fields in the supplied NBT take precedence.
 
 Source `src/main/kotlin/top/mcfpp/core/lang/entity/EntityTemplates.kt`
 

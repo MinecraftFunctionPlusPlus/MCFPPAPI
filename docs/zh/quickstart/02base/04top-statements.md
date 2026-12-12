@@ -1,35 +1,55 @@
----
-lastUpdated: true
----
+# 文件顺序、初始化与入口
 
-# 顶层语句与初始化
-
->[!DANGER]
-> 此功能不稳定，极可能在未来发生破坏性更改。
-
-顶层语句写在函数和模板声明之前。编译器将它们放入加载函数，并添加到 `minecraft:load` 标签中。
+先判断代码的执行时机。`/reload` 会重新运行加载逻辑。每 tick 的逻辑会持续执行。手动入口由玩家、命令方块或另一个函数调用。
 
 ```mcfpp
-var message = "Datapack loaded"
-print(message)
+namespace hello
 
+var message = "Ready"
+
+@Load
+func setup() {
+    /scoreboard objectives add clock_demo dummy
+    /scoreboard players set #time clock_demo 0
+}
+
+@Tick
+func advance() {
+    /scoreboard players add #time clock_demo 1
+}
+
+@Run
 func main() {
     print(message)
+    /scoreboard players get #time clock_demo
 }
 ```
 
-加载数据包或执行 `/reload` 时，顶层的 `print(message)` 输出一次消息。之后执行 `main`，可以再次读取同文件的顶层变量。
+安装包后执行 `/reload`，再执行两次 `/function hello:main`。每次显示 `Ready`。用 `/scoreboard players get #time clock_demo` 查看两次之间增长的计数。再次加载时 `setup` 会把计数归零。要跨重载保留进度，避免在每次加载时重新写入初值。
 
-文件的顺序为：命名空间、导入、类型别名、顶层语句、函数和模板声明。顶层语句可以调用本文件中后面声明的函数。
+| 位置或注解 | 执行时机 |
+| --- | --- |
+| 顶层语句 | 编译器放入加载流程。适合同文件共享变量的初始化 |
+| `@Load` | 通过 `minecraft:load` 调用具名函数 |
+| `@Tick` | 通过 `minecraft:tick` 每个游戏刻调用 |
+| `@Run` | 保留手动入口。仅声明 `func main()` 并不能让它自动成为入口 |
+| `@Test` | 在[源码测试](../01project/07source-tests)中被发现和执行 |
 
-使用顶层语句初始化自己的计分项：
+## 一个文件的顺序
+
+按 `namespace`、`import`、`typealias`、顶层语句、函数或模板声明的顺序书写。各部分都可省略。顶层语句可以调用后面声明的函数。语句用换行分开，同一行的两条语句用分号隔开。
 
 ```mcfpp
-/scoreboard objectives add rewards dummy
+namespace hello
+import mcfpp.lang:*
+typealias int as Points
 
-func main() {
-    /scoreboard players add @s rewards 1
+var initial: Points = 3
+announce(initial)
+
+func announce(value: Points) {
+    print(value)
 }
 ```
 
-命名函数通过显式调用运行。使用[函数标签资源](../01project/04build-and-ir)安排每 tick 工作时，将对应函数加入 `minecraft:tick` 标签。
+`announce` 由加载逻辑调用，打印 `3`。链接器从入口和原版资源引用出发保留所需函数。面向原版进度、标签或 `schedule` 的稳定 ID 可用 [`entrypoints`](../01project/06vanilla-resources)。短期任务可用 [`tick`、`loop` 和 `schedule`](../minecraft/displays)。

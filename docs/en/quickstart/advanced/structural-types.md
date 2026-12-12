@@ -18,6 +18,7 @@ func label(value: { name: string }): string {
     return value.name
 }
 
+@Run
 func main() {
     var x = 3
     var z = 4
@@ -53,6 +54,7 @@ func show(value: ({ x: int } & { name: string })) {
     print(value.x)
 }
 
+@Run
 func main() {
     show({ x: 3, name: "spawn" })
 }

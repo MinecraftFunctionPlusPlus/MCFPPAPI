@@ -2,7 +2,7 @@
 
 # mcfpp.math
 
-[所有命名空间](./)
+[所有命名空间](./) · [类型、字段与枚举](./mcfpp.math.types.md) · [计算位移与旋转](../../quickstart/minecraft/vectors)
 
 用 `import mcfpp.math:*` 导入这个命名空间。
 
@@ -371,6 +371,70 @@
 <pre class="mcfpp-reference-signature" v-pre><code>new()</code></pre>
 
 用字段的初始值创建一个 `IntRange` 对象。可用 `IntRange()` 调用。
+
+## Quat
+
+<a id="api-92c79e14e1d82da9"></a>
+
+### Quat.dot
+
+<pre class="mcfpp-reference-signature" v-pre><code>func dot(other: Quat): float</code></pre>
+
+返回两个四元数对应分量乘积的和。
+
+源码 `src/main/mcfpp/math/Quat.mcfpp:6`
+
+<a id="api-05df17bef08d0789"></a>
+
+### Quat.normalized
+
+<pre class="mcfpp-reference-signature" v-pre><code>func normalized(): Quat</code></pre>
+
+返回单位四元数。长度为零时返回 [0, 0, 0, 1]。
+
+源码 `src/main/mcfpp/math/Quat.mcfpp:12`
+
+<a id="api-7c7b1e6decd8e28a"></a>
+
+### Quat.prepareSlerp
+
+<pre class="mcfpp-reference-signature" v-pre><code>func prepareSlerp(other: Quat): QuatInterpolation</code></pre>
+
+为同一段旋转预先计算可重复使用的插值参数。
+
+源码 `src/main/mcfpp/math/Quat.mcfpp:27`
+
+<a id="api-58c5a98b6fb7a8ce"></a>
+
+### Quat.slerp
+
+<pre class="mcfpp-reference-signature" v-pre><code>func slerp(other: Quat, progress: float): Quat</code></pre>
+
+沿较短的旋转路径插值。进度可以超出 [0, 1]。
+
+源码 `src/main/mcfpp/math/Quat.mcfpp:21`
+
+## QuatInterpolation
+
+<a id="api-cfd4142c4504b231"></a>
+
+### QuatInterpolation.at
+
+<pre class="mcfpp-reference-signature" v-pre><code>func at(progress: float): Quat</code></pre>
+
+按进度计算预处理过的旋转，支持外插。
+
+源码 `src/main/mcfpp/math/Quat.mcfpp:55`
+
+<a id="api-67a4c17c35f4140b"></a>
+
+### QuatInterpolation.new
+
+<pre class="mcfpp-reference-signature" v-pre><code>new(initial: Quat, destination: Quat, linear: bool, angle: float, divisor: float)</code></pre>
+
+保存起点、终点与插值参数。通常用 `prepareSlerp` 计算这些参数。
+
+源码 `src/main/mcfpp/math/Quat.mcfpp:50`
 
 ## SinCos
 

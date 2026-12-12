@@ -11,6 +11,7 @@ func apply(value: int, transform: (int) -> int): int {
     return transform(value)
 }
 
+@Run
 func main() {
     var add: (int, int) -> int = { left, right -> left + right }
     print(add(2, 3))
@@ -31,6 +32,7 @@ The lambda's final expression supplies its result. Use `return` for an early res
 A lambda copies local values when you create it:
 
 ```mcfpp
+@Run
 func main() {
     var bonus = 3
     var addBonus: (int) -> int = { value -> value + bonus }
@@ -48,6 +50,7 @@ func doubleScore(value: int): int {
     return value * 2
 }
 
+@Run
 func main() {
     var transform: (int) -> int = doubleScore
     print(transform(6))

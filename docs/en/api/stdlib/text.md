@@ -7,6 +7,7 @@ A `text` value is a Minecraft text component. It can contain styles, translation
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib
 import mcfpp.lang:*
 
+@Run
 func main() {
     var title = Text.of("Daily reward").color("gold").bold()
     var points = Text.of(25).color("green")
@@ -25,6 +26,7 @@ Style methods such as `color` and `bold` return new text, so you can chain calls
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib
 import mcfpp.lang:*
 
+@Run
 func main() {
     print(Text.of("Jump: ") + Text.keybind("key.jump"))
     print(Text.translatable("demo.welcome", [Text.of("Steve")], "Welcome, %s!"))

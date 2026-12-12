@@ -7,6 +7,7 @@ lastUpdated: true
 `map<T>` stores values under string keys. It provides `keys` for iteration.
 
 ```mcfpp
+@Run
 func main() {
     var rewards: map<int> = {entries: [
         {key: "daily", value: 10},
@@ -28,6 +29,7 @@ func main() {
 A Map uses an `entries` list. Each entry contains `key` and `value`. Create an empty Map with:
 
 ```mcfpp
+@Run
 func main() {
     var rewards: map<int> = {entries: []} as map<int>
     rewards["daily"] = 10

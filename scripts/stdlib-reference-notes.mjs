@@ -86,6 +86,23 @@ const relationContexts = [
   `Runs as the executor’s ${en} and keeps the caller’s position. Requires Minecraft 1.19.4 or later.`])
 
 export const intrinsics = [
+  ...operations(sourceRoot + 'mni/EntityPoolData.kt', 'mcfpp.minecraft.entity', 'EntityPool', [
+    ['init(dimension: Dimension, position: pos3): bool', '在常加载区块的绝对坐标创建或重新打开任务池。', 'Creates or reopens the pool at absolute coordinates in a loaded chunk.'],
+    ['add(target: EntityRef<T>, initialState: S): PoolRegistration', '为目标登记一项任务。成功时读取 `handle`。', 'Registers a task for the target. On success, read the `handle` field.'],
+    ['add(target: EntityContext, initialState: S): PoolRegistration', '为当前执行实体登记任务。失败时没有 `handle`。', 'Registers a task for the current executor. Failure leaves `handle` absent.'],
+    ['remove(handle: PoolHandle): bool', '按句柄回收槽位，保留目标实体。', 'Releases a slot by handle and keeps the target entity.'],
+  ]),
+  ...operations(sourceRoot + 'core/lang/pool/PoolCallbacks.kt', 'mcfpp.minecraft.entity', 'EntityPool', [
+    ['forEach(callback: (PoolEntry<T, S>) -> void): bool', '激活暂存任务并遍历活动槽位。回调内新增的任务从下一轮参与。', 'Activates pending tasks and visits active slots. New tasks join the next traversal.'],
+    ['withEntry(handle: PoolHandle, callback: (PoolEntry<T, S>) -> void): bool', '在当前槽位执行回调。槽位复用后句柄指向新任务。', 'Visits the current occupant of a slot. A reused slot gives access to its new task.'],
+  ]),
+  ...operations(sourceRoot + 'core/lang/pool/PoolCallbacks.kt', 'mcfpp.minecraft.entity', 'PoolEntry', [
+    ['withTarget(callback: (EntityRef<T>) -> void): bool', '以目标为执行者，沿用调用处的位置。目标不可用时返回 false。', 'Runs as the target at the caller’s position. Returns false if unavailable.'],
+    ['queryTarget(callback: (EntityRef<T>) -> R): PoolQuery<R>', '把回调结果放入 `value` 字段。目标不可用时省略该字段。', 'Stores the callback result in `value`. An unavailable target leaves the field absent.'],
+  ]),
+  ...operations(sourceRoot + 'mni/EntityPoolData.kt', 'mcfpp.minecraft.entity', 'PoolEntry', [
+    ['remove(): void', '回收当前任务的槽位。', 'Releases the slot for the current task.'],
+  ]),
   ...operations(collections, 'mcfpp.lang', 'list<E> / ImmutableList<E>', list),
   ...operations(collections, 'mcfpp.lang', 'T', scoped),
   ...operations(collections, 'mcfpp.lang', 'int / float', numeric),
@@ -116,8 +133,7 @@ export const intrinsics = [
     ['tryRead(action: (T) -> void): bool', '读取目标 NBT。读到值时立即调用回调并返回 `true`。找不到时返回 `false`。', 'Reads the addressed NBT. It calls the callback immediately and returns `true` when the value exists.'],
   ]),
   ...operations(sourceRoot + 'core/lang/entity/EntityTemplates.kt', 'mcfpp.minecraft.entity', '实体模板 / Entity template', [
-    ['summon(): EntityRef<T>', '按模板保存的配置，在当前位置生成实体。返回的引用保存新实体的 UUID。', 'Summons an entity at the current position with the template settings and returns its UUID-backed reference.'],
-    ['summon(data: nbt): EntityRef<T>', '在当前位置生成实体。把调用提供的 NBT 合并进模板生成配置，同名字段以调用提供的值为准。', 'Summons at the current position and merges the supplied NBT into the template settings. Supplied values take precedence.'],
+    ['summon(data: nbt): EntityRef<T>', '在当前位置生成实体，返回保存新实体 UUID 的引用。用 `template.summon({})` 沿用模板配置。传入 NBT 时同名字段以调用提供的值为准。', 'Summons an entity here and returns a reference containing its UUID. Use `template.summon({})` for the template defaults. Fields in the supplied NBT take precedence.'],
     ['summon(position: (pos3 | ContextPosition)): EntityRef<T>', '在给定位置生成实体。使用位置上下文时也切换到它记录的维度。', 'Summons at the supplied position, including its dimension when it comes from a context.'],
   ]),
 ]
@@ -138,4 +154,23 @@ const math = {
   hypot: ['返回二维或三维向量的长度，也就是分量平方和的平方根。', 'Returns the length of a two- or three-dimensional vector, the square root of the sum of its squared components.'],
   floorDiv: ['先除以 `y`，再把商向下取整。`y` 须为非零值。', 'Divides by `y` and rounds the quotient down. The divisor must be nonzero.'],
 }
-export const referenceNotes = Object.fromEntries(Object.entries(math).map(([name, doc]) => [`mcfpp.math:${name}`, doc]))
+export const referenceNotes = {
+  ...Object.fromEntries(Object.entries(math).map(([name, doc]) => [`mcfpp.math:${name}`, doc])),
+  'mcfpp.math:Quat.dot': ['返回两个四元数对应分量乘积的和。', 'Sums the products of matching quaternion components.'],
+  'mcfpp.math:Quat.normalized': ['返回单位四元数。长度为零时返回 [0, 0, 0, 1]。', 'Returns a unit quaternion. Zero length yields [0, 0, 0, 1].'],
+  'mcfpp.math:QuatInterpolation.new': ['保存起点、终点与插值参数。通常用 `prepareSlerp` 计算这些参数。', 'Stores both endpoints and interpolation parameters. Use `prepareSlerp` to compute them.'],
+  'mcfpp.minecraft.resource:Storage.new': ['通过资源 ID 选择命令存储。用 `dat()` 访问根节点。', 'Selects command storage by resource ID. Access the root with `dat()`.'],
+  'mcfpp.lang:NBTRef.path': ['在当前地址后追加路径，返回指向子节点的引用。', 'Appends a path to this address and returns a reference to the child.'],
+  'mcfpp.lang:NBTRef.view': ['保留当前地址，使用 S 的字段布局访问。', 'Keeps the address and selects the field layout of S.'],
+  'top.mcfpp.mni.ScoreReferenceData#setScoreRef': ['把来源分数复制到目标。', 'Copies the source score to the destination.'],
+  'mcfpp.lang:ScoreRef.add': ['把整数或来源分数加到当前分数。', 'Adds the integer or source score to this score.'],
+  'mcfpp.lang:ScoreRef.subtract': ['从当前分数扣除整数或来源分数。', 'Subtracts the integer or source score from this score.'],
+  'mcfpp.lang:ScoreRef.multiply': ['把当前分数乘以参数并写回。', 'Multiplies this score by the operand and stores the product.'],
+  'mcfpp.lang:ScoreRef.divide': ['把当前分数除以参数并向下取整。除数为零时命令失败。', 'Divides this score by the operand and rounds down. Zero divisors fail the command.'],
+  'mcfpp.lang:ScoreRef.modulo': ['按计分板取模规则将余数写回当前分数。', 'Stores the remainder using scoreboard modulo rules.'],
+  'mcfpp.lang:ScoreRef.min': ['将当前分数限制在给定上限以内。', 'Caps this score at the supplied value.'],
+  'mcfpp.lang:ScoreRef.max': ['将当前分数提高到至少给定下限。', 'Raises this score to at least the supplied value.'],
+  'mcfpp.lang:ScoreRef.swap': ['交换两个地址上的分数。', 'Exchanges the scores at the two addresses.'],
+  'mcfpp.lang:ScoreRef.increase': ['增加指定数值，省略时加一。', 'Increases this score by the amount, defaulting to one.'],
+  'mcfpp.lang:ScoreRef.decrease': ['减去指定数值，省略时减一。', 'Decreases this score by the amount, defaulting to one.'],
+}

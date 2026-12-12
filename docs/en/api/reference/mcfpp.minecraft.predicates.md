@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft.predicates
 
-[All namespaces](./)
+[All namespaces](./) · [Types, fields and enums](./mcfpp.minecraft.predicates.types.md) · [Filter blocks for replacement](./mcfpp.minecraft.std#fillreplace)
 
 Import this namespace with `import mcfpp.minecraft.predicates:*`.
 

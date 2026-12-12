@@ -11,6 +11,7 @@ func apply(value: int, transform: (int) -> int): int {
     return transform(value)
 }
 
+@Run
 func main() {
     var add: (int, int) -> int = { left, right -> left + right }
     print(add(2, 3))
@@ -31,6 +32,7 @@ lambda 的最后一个表达式提供结果。也可以用 `return` 提前返回
 lambda 创建时会复制使用到的局部变量值：
 
 ```mcfpp
+@Run
 func main() {
     var bonus = 3
     var addBonus: (int) -> int = { value -> value + bonus }
@@ -48,6 +50,7 @@ func doubleScore(value: int): int {
     return value * 2
 }
 
+@Run
 func main() {
     var transform: (int) -> int = doubleScore
     print(transform(6))

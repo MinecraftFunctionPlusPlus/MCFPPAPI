@@ -48,10 +48,25 @@ async function importLibrary() {
   const implementations = new Map()
   for (const item of providers.symbols) {
     if (item.kind !== 'function') continue
-    const key = `${item.namespace}.${item.owner?.replaceAll('.', '$')}#${item.name}`
+    // Top-level standard commands share the Kotlin @file:JvmName("StdCommands") facade.
+    const owner = item.owner?.replaceAll('.', '$') ??
+      (item.namespace === 'top.mcfpp.mni.minecraft' ? 'StdCommands' : undefined)
+    if (!owner) continue
+    const key = `${item.namespace}.${owner}#${item.name}`
     const matches = implementations.get(key) ?? []
     matches.push(item)
     implementations.set(key, matches)
+  }
+  // The export includes declarations that cannot be called, e.g. NBT schemas and enum members.
+  const types = []
+  const members = new Map()
+  for (const { symbol, sourceSignature } of library.entries) {
+    if (callable.has(symbol.kind)) continue
+    const { namespace, name, owner, kind, signature } = symbol
+    const key = namespace + ':' + (owner ?? name)
+    if (!members.has(key)) members.set(key, [])
+    if (owner) members.get(key).push(sourceSignature || signature)
+    else types.push({ namespace, name, kind, declaration: sourceSignature || signature, members: members.get(key) })
   }
   const items = library.entries.filter(({ symbol }) => callable.has(symbol.kind))
   const entries = items.map(({ symbol: s, provider, origin, sourceSignature, construction }) => {
@@ -78,7 +93,10 @@ async function importLibrary() {
     const source = origin ?? (implementation && { file: 'src/main/kotlin/' + implementation.source.file, line: implementation.source.line })
     const { id, namespace, owner, name, kind, access } = s
     const signature = sourceSignature || s.signature.replaceAll('context.position', 'ContextPosition').replaceAll(': Type>', ': type>')
-    return { id, namespace, owner: owner ?? s.receiver ?? null, name, kind, signature, access, zh, en,
+      .replace('path<p0: type>', 'path<U>').replace('view<p0: type>', 'view<S>')
+    // These provider exports omit the list receiver. Share its reference section with the other list operations.
+    const listMacro = provider?.startsWith('top.mcfpp.mni.CollectionMacros#')
+    return { id, namespace, owner: owner ?? s.receiver ?? (listMacro ? 'list<E> / ImmutableList<E>' : null), name, kind, signature, access, zh, en,
       parameters: s.parameters, readonlyParameters: s.readonlyParameters, returnType: s.returnType, receiver: s.receiver,
       ...(tags.length ? { tags } : {}), ...(source ? { source } : {}), ...(provider ? { provider } : {}) }
   })
@@ -91,7 +109,7 @@ async function importLibrary() {
     console.error('Add descriptions for the entries listed in build/docs/stdlib-doc-gaps.json.')
     process.exitCode = 1
   }
-  return { schemaVersion: 1, target: library.target, entries }
+  return { schemaVersion: 1, target: library.target, entries, types }
 }
 
 const catalogue = importSource ? await importLibrary() : await json(snapshot)
@@ -122,6 +140,17 @@ for (const entry of catalogue.entries) {
   groups.set(entry.namespace, entries)
 }
 
+const guides = {
+  'mcfpp.lang': ['../../quickstart/advanced/collections', '用回调计算奖励', 'Calculate rewards with list callbacks'],
+  'mcfpp.math': ['../../quickstart/minecraft/vectors', '计算位移与旋转', 'Compute movement and rotation'],
+  'mcfpp.minecraft': ['../stdlib/game', '管理记分项、队伍与时间', 'Manage objectives, teams and time'],
+  'mcfpp.minecraft.entity': ['../../quickstart/minecraft/entity-templates', '生成实体与保存状态', 'Summon entities and store state'],
+  'mcfpp.minecraft.item': ['./mcfpp.minecraft.item#itempredicate', '物品数量与组件条件', 'Item counts and component tests'],
+  'mcfpp.minecraft.other': ['../../quickstart/minecraft/commands', '选择方块状态与区域命令', 'Choose block states and region commands'],
+  'mcfpp.minecraft.predicates': ['./mcfpp.minecraft.std#fillreplace', '按方块条件替换', 'Filter blocks for replacement'],
+  'mcfpp.minecraft.resource': ['../../quickstart/minecraft/commands', '用物品 ID 发奖励', 'Give a reward by item ID'],
+  'mcfpp.minecraft.std': ['../../quickstart/minecraft/commands', '读取命令结果', 'Read command results'],
+}
 const captions = {
   en: { title: 'Standard library reference', usage: 'Namespace functions', source: 'Source', implementation: 'Implementation', args: 'Parameters', returns: 'Returns', protected: 'Protected member' },
   zh: { title: '标准库参考', usage: '命名空间函数', source: '源码', implementation: '实现', args: '参数', returns: '返回值', protected: '子模板可用' },
@@ -132,15 +161,21 @@ for (const locale of ['zh', 'en']) {
   const labels = captions[locale]
   const directory = resolve(root, `docs/${locale}/api/reference`)
   const namespaceNames = [...groups.keys()].sort(order)
-  const pages = new Set(['index.md', ...namespaceNames.map(name => name + '.md')])
+  const pages = new Set(['index.md', ...namespaceNames.flatMap(name => [name + '.md', name + '.types.md'])])
   for (const old of await readdir(directory).catch(error => error.code === 'ENOENT' ? [] : Promise.reject(error))) {
     if (old.endsWith('.md') && !pages.has(old)) throw new Error(`Remove stale generated reference page: ${resolve(directory, old)}`)
   }
   const intro = isChinese
     ? `这些函数签名来自为 Minecraft ${catalogue.target} 编译的标准库。页面按命名空间和接收者排列，同名函数的各个重载列在一起。可以用站内搜索查找函数名。\n\n调用示例见[标准库和 MNI 指南](../index)。`
     : `These signatures come from the standard library built for Minecraft ${catalogue.target}. Each page groups functions by receiver and lists their overloads together. Use site search to find a function by name.\n\nSee the [API guides](../index) for examples.`
+  function guideLink(name) {
+    const [path, zh, en] = guides[name] ?? ['../index', 'API 指南', 'API guides']
+    return `[${isChinese ? zh : en}](${path})`
+  }
   const index = header + `# ${labels.title}\n\n${intro}\n\n` +
-    namespaceNames.map(name => `- [${name}](./${name}.md)`).join('\n') + '\n'
+    (isChinese ? '| 命名空间与函数 | 类型、字段与枚举 | 用法 |' : '| Namespace and functions | Types, fields and enums | Usage |') +
+    '\n| --- | --- | --- |\n' + namespaceNames.map(name =>
+      `| [${name}](./${name}.md) | [${isChinese ? '查看声明' : 'Declarations'}](./${name}.types.md) | ${guideLink(name)} |`).join('\n') + '\n'
   await publish(resolve(directory, 'index.md'), index)
   for (const namespace of namespaceNames) {
     const entries = groups.get(namespace).slice().sort((a, b) =>
@@ -152,24 +187,39 @@ for (const locale of ['zh', 'en']) {
       return map
     }, new Map())
     const importStatement = '\u0060import ' + namespace + ':*\u0060'
+    const typeTitle = isChinese ? '类型、字段与枚举' : 'Types, fields and enums'
+    const all = isChinese ? '[所有命名空间](./)' : '[All namespaces](./)'
+    const functions = isChinese ? '函数与重载' : 'Functions and overloads'
+    const typeLines = [header.trimEnd(), '', `# ${namespace} · ${typeTitle}`, '',
+      `${all} · [${functions}](./${namespace}.md) · ${guideLink(namespace)}`, '',
+      isChinese
+        ? `用 ${importStatement} 导入。以下列出模板、单例、枚举及其直接声明的公开字段或成员。字段名区分大小写。类型后的 \`?\` 表示可缺失。父模板的字段可在对应父类型下查找。`
+        : `Use ${importStatement}. These are templates, singletons, enums and their directly declared public fields or members. Field names are case sensitive. A trailing \`?\` marks an optional field. Look up inherited fields under the parent type.`, '']
+    for (const type of catalogue.types.filter(t => t.namespace === namespace).sort((a, b) => order(a.name, b.name))) {
+      typeLines.push('## ' + escapeHeading(type.name), '', '```text', type.declaration, ...type.members.map(m => '    ' + m), '```', '')
+    }
+    await publish(resolve(directory, namespace + '.types.md'), typeLines.join('\n'))
     const lines = [header.trimEnd(), '', `# ${namespace}`, '',
-      isChinese ? '[所有命名空间](./)' : '[All namespaces](./)', '',
+      `${all} · [${typeTitle}](./${namespace}.types.md) · ${guideLink(namespace)}`, '',
       isChinese ? `用 ${importStatement} 导入这个命名空间。` : `Import this namespace with ${importStatement}.`, '']
     for (const [owner, entries] of owners) {
-      lines.push(`## ${escapeHeading(owner || labels.usage)}`, '')
+      const heading = owner === '实体模板 / Entity template' ? (isChinese ? '实体模板' : 'Entity template') : owner
+      lines.push(`## ${escapeHeading(heading || labels.usage)}`, '')
       let previous
       for (const entry of entries) {
         if (entry.name !== previous) {
           lines.push(`<a id="${referenceAnchor(entry)}"></a>`, '')
-          lines.push(`### ${escapeHeading(owner ? `${owner}.${entry.name}` : entry.name)}`, '')
+          lines.push(`### ${escapeHeading(heading ? `${heading}.${entry.name}` : entry.name)}`, '')
           previous = entry.name
         }
         lines.push(`<pre class="mcfpp-reference-signature" v-pre><code>${escapeHeading(entry.signature)}</code></pre>`,
           '', safeMarkdown(entry[locale]), '')
         if (entry.access === 'protected') lines.push(labels.protected + '.', '')
         for (const tag of entry.tags ?? []) {
-          if (tag.name === 'param') lines.push(`- \`${tag.subject}\` — ${safeMarkdown(tag.content)}`)
-          else if (tag.name === 'return') lines.push(`- ${labels.returns} — ${safeMarkdown(tag.content)}`)
+          const translations = isChinese ? publicZh : publicEn
+          const description = translations[tag.content] ?? tag.content
+          if (tag.name === 'param') lines.push(`- \`${tag.subject}\` — ${safeMarkdown(description)}`)
+          else if (tag.name === 'return') lines.push(`- ${labels.returns} — ${safeMarkdown(description)}`)
         }
         if (lines.at(-1) !== '') lines.push('')
         if (entry.source) lines.push(`${labels.source} \`${entry.source.file}${entry.source.line ? ':' + entry.source.line : ''}\``, '')

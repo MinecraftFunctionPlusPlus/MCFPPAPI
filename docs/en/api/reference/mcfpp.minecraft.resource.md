@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft.resource
 
-[All namespaces](./)
+[All namespaces](./) · [Types, fields and enums](./mcfpp.minecraft.resource.types.md) · [Give a reward by item ID](../../quickstart/minecraft/commands)
 
 Import this namespace with `import mcfpp.minecraft.resource:*`.
 
@@ -167,3 +167,15 @@ Source `src/main/kotlin/top/mcfpp/mni/resource/RecipeData.kt:25`
 Removes all recipes from the supplied players' recipe books. Returns the command result.
 
 Source `src/main/kotlin/top/mcfpp/mni/resource/RecipeObjectData.kt:25`
+
+## Storage
+
+<a id="api-d79517c1ca68b25e"></a>
+
+### Storage.new
+
+<pre class="mcfpp-reference-signature" v-pre><code>new(id: string)</code></pre>
+
+Selects command storage by resource ID. Access the root with `dat()`.
+
+Source `src/main/mcfpp/minecraft/resource/Storage.mcfpp:4`

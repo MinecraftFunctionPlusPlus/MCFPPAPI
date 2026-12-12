@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft
 
-[All namespaces](./)
+[All namespaces](./) · [Types, fields and enums](./mcfpp.minecraft.types.md) · [Manage objectives, teams and time](../stdlib/game)
 
 Import this namespace with `import mcfpp.minecraft:*`.
 
@@ -28,7 +28,7 @@ Source `src/main/mcfpp/minecraft/geom.mcfpp:9`
 
 Stores the game rule ID. Choose the value type with `T`, usually `bool` or `int`.
 
-Source `src/main/mcfpp/minecraft/GameRule.mcfpp:7`
+Source `src/main/mcfpp/minecraft/GameRule.mcfpp:6`
 
 ## GameRule&lt;T&gt;
 
@@ -148,13 +148,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/RandomObjectData.kt:19`
 
 Creates an objective with the specified Minecraft criterion.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:26`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:28`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func addObjective(p0: string): CommandResult</code></pre>
 
 Creates a `dummy` objective. Commands or code manage its scores.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:15`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:16`
 
 <a id="api-a215c77de871d9b5"></a>
 
@@ -164,7 +164,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:15`
 
 Clears the objective displayed in the given slot.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:32`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:34`
 
 <a id="api-e45d7c5532f74e56"></a>
 
@@ -174,7 +174,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:32`
 
 Removes the objective and its scores.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:28`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:30`
 
 <a id="api-3ce8b67fc51caa49"></a>
 
@@ -184,7 +184,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:28`
 
 Removes the targets' scores for the given objective.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:34`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:36`
 
 <a id="api-a73df4bc18b2eda8"></a>
 
@@ -194,7 +194,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:34`
 
 Removes the targets' scores from all objectives.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:36`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:38`
 
 <a id="api-afd30ba8bcc5843f"></a>
 
@@ -204,7 +204,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:36`
 
 Shows the objective in the specified slot, such as `sidebar`.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:30`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:32`
 
 ## Team
 

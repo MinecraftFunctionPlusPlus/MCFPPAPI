@@ -143,6 +143,26 @@
       "markdown": "Ready.",
       "tags": []
     },
+    "kotlin:top.mcfpp.annotations.CompoundNbtOperands": {
+      "sourceHash": "1c6c6d38ed9d506f001e60fc0d72e6c63ef88dc2aec43ab0566a533d2767a515",
+      "markdown": "This NBT member consumes a compound receiver and compound arguments.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.annotations.EditorMemberDocumentation": {
+      "sourceHash": "6727cddcfb48184f91d163a5d7ca6d7535c3043a0fd051e047e2e7deee6dd7be",
+      "markdown": "Documentation and receiver requirements exported with an MNI member's signature.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.annotations.EditorMemberDocumentation.text": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.annotations.EditorMemberDocumentation.requiresConstantReceiver": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
     "kotlin:top.mcfpp.annotations.InsertCommand": {
       "sourceHash": "1bf75c1a047056a059e9a3d1ccf436aa76d1b15f79f76b868e544a50b6d0968f",
       "markdown": "Marks a JVM function or constructor as an entry point that inserts generated commands.",
@@ -213,6 +233,11 @@
       "markdown": "Whether constant arguments produce a constant result. Defaults to false.",
       "tags": []
     },
+    "kotlin:top.mcfpp.annotations.MNIFunction.parameterNames": {
+      "sourceHash": "7dd54969f5965449c506bdf1daeb9f8a95dc7968a1a90978d88acda639c9b7a7",
+      "markdown": "Public parameter names in the order of [normalParams]. When omitted, the compiler generates names.",
+      "tags": []
+    },
     "kotlin:top.mcfpp.annotations.MNIMacro": {
       "sourceHash": "037d10e0905c5518e851e7c21eb6f05a99484c7c12a18ceda56648b7c30e386d",
       "markdown": "Describes a public static JVM method that expands an MCFPP macro during compilation.\nExpose each macro with an explicit MCFPP `func ... = Provider.method` declaration.\nThe method receives MacroContext first. Value, Ref, Const, and InlineFn wrappers determine parameter modes.",
@@ -279,8 +304,8 @@
       "tags": []
     },
     "kotlin:top.mcfpp.command.Command": {
-      "sourceHash": "79d2ef431f9775ef27637f2dbeb7dcd7be5f05f9c0cbae1216e7c4166393d8ac",
-      "markdown": "A command. During MCFPP compilation, a command can consist of multiple fragments implementing `ICommandPart`. A `Command` object can contain multiple `CommandPart` objects. String labels identify fragments so that selected parts of the command can be replaced.\n\nStart a command with `Command.build` in the companion object or the `Command(String)` constructor. Chain the member methods `build(String)` or `build(Command)` to append fragments. Use `build(command: String, pointID: String)` to append a fragment and label its replacement point with `pointID`.\n\nFor a macro command, use `buildMacro(id: Var<*>)`, where `id` is the variable passed to the macro. Then use `buildMacroFunction` to convert the command into a macro function call for more efficient execution. It returns a new `Command` that calls that macro function.\n\nUse `replace(pointID: String, target: String)` or `replace(pointID: String, target: Command)` to replace fragments labeled with `pointID` with `target`.",
+      "sourceHash": "59aa960b119c8a99183bd5efc9dee6528eb42284544a8418920ace2c8c4ed3f2",
+      "markdown": "A command. A `Command` can contain several parts implementing `ICommandPart`. Label a part with a string to replace it later.\n\nStart with `Command.build` or `Command(String)`. Chain `build(String)` or `build(Command)` to append parts. Use `build(command: String, pointID: String)` to label a part as you append it.\n\nFor a macro, pass its variable to `buildMacro(id: Var<*>)` and call `buildMacroFunction`. The returned `Command` invokes the generated macro function.\n\nUse `replace(\"pointID\" to \"target\")` to change a labeled part.",
       "tags": [
         {
           "name": "constructor",
@@ -310,16 +335,6 @@
     "kotlin:top.mcfpp.command.Command.debugPointCaptured": {
       "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
       "markdown": "",
-      "tags": []
-    },
-    "kotlin:top.mcfpp.command.Command.commandParts": {
-      "sourceHash": "02f6f61c60eea5f4967eda0696869c930f21d3f84da6f7afa0820e91fca44d9c",
-      "markdown": "The list of command fragments.",
-      "tags": []
-    },
-    "kotlin:top.mcfpp.command.Command.isCompleted": {
-      "sourceHash": "4022ef1176ca7948bf2974e15c8504be331a7d96d2f02d1042cd9e52786bdad5",
-      "markdown": "Whether command construction is complete. Once complete, fragments cannot be appended or replaced.",
       "tags": []
     },
     "kotlin:top.mcfpp.command.Command.isMacro": {
@@ -480,16 +495,6 @@
       "markdown": "",
       "tags": []
     },
-    "kotlin:top.mcfpp.command.Command.selectorStringGuard(Var<*>,Boolean)": {
-      "sourceHash": "8304d83e32d7d50d18bb6f4fc5beffdd74bdda9d528635295ace3c1bb37441a8",
-      "markdown": "Propagates only selector-string lexical validation to its real consumer.",
-      "tags": []
-    },
-    "kotlin:top.mcfpp.command.Command.entityTargetStringGuard(Var<*>,top.mcfpp.lib.SelectorExpression.DirectKind)": {
-      "sourceHash": "5ec53cf372fa4afe423f79b05e50f1c71a3248c5c439a83dfe478842168c1232",
-      "markdown": "Direct-target validation travels with the operand through command composition and copies.",
-      "tags": []
-    },
     "kotlin:top.mcfpp.command.Command.buildMacroFunction()": {
       "sourceHash": "696070a2b386089c166fd3693de22fa881e2910a3b58a1ec2fb2cd87b039abf3",
       "markdown": "Calls this command as a macro command, automatically determining the macro argument path.",
@@ -590,11 +595,6 @@
       "markdown": "",
       "tags": []
     },
-    "kotlin:top.mcfpp.command.Command.ICommandPart": {
-      "sourceHash": "f29a79569f4acc63201b9eecac1c735548069e6f81b171ff2968d6944861663f",
-      "markdown": "A fragment forming part of a command. A command object contains multiple command fragments.",
-      "tags": []
-    },
     "kotlin:top.mcfpp.mni.api.ApiVersion": {
       "sourceHash": "1092418fb45ab0fb2d85b7c89dcf1b03ab9b458d083e8581c9104c85ae46dcc8",
       "markdown": "The version of the public MNI API, tracked separately from compiler releases.\n\nThis version covers `top.mcfpp.mni.api`, `@MNIMacro`, and explicit macro declarations in MCFPP source.\nDuring the experimental 0.x series, a minor version change may require provider changes.\n\nA Kotlin provider can check its required version during initialization:\n\n```kotlin\nrequire(ApiVersion.isCompatibleWith(\"0.2\")) { \"Provider requires MNI API 0.2\" }\n```\n\nSee `docs/mni/api-versioning.md` for the compatibility policy.",
@@ -636,8 +636,8 @@
       "tags": []
     },
     "kotlin:top.mcfpp.mni.api.ApiVersion.isCompatibleWith(String)": {
-      "sourceHash": "5a73e4b5b1bdf31ad82737267e45943aa7dee1b9b4ec508d1ad1f4566a463aee",
-      "markdown": "True when a provider requiring [required] can run on this API.\n\n[required] accepts `major.minor` or `major.minor.patch`, with an optional suffix such as `-experimental`.\nAn omitted patch means zero. The comparison uses the numeric components.\nIn the 0.x series, major and minor must match, and the current patch must meet the required patch.\nFrom 1.0, a newer minor also satisfies an older required minor within the same major.\nReturns false for malformed versions or negative components.",
+      "sourceHash": "a329c3775903aa88c93fa3cfd2f51bb18e9a9f139b70fdfccf792e2debe7fbc6",
+      "markdown": "True when a provider requiring [required] can run on this API.\n\n[required] accepts `major.minor` or `major.minor.patch`, with an optional suffix such as `-experimental`.\nAn omitted patch means zero. The comparison uses the numeric components.\nIn the 0.x series, major and minor must match, and the current patch must meet the required patch.\nReturns false for malformed versions or negative components.",
       "tags": []
     },
     "kotlin:top.mcfpp.mni.api.Code": {
@@ -730,6 +730,11 @@
       "markdown": "Builds the condition and body once. The generated loop evaluates the condition before each iteration.",
       "tags": []
     },
+    "kotlin:top.mcfpp.mni.api.CodeBuilder.forEachList(Expr<*>,TypeRef<T>,java.util.function.BiConsumer<CodeBuilder,Expr<T>>)": {
+      "sourceHash": "591b14a3aa00acab4f16f5823e39b155e644cf8dfceb48cecec1c4928eb2ae3e",
+      "markdown": "Visit a snapshot of a list in order. The entry belongs to the iteration body.",
+      "tags": []
+    },
     "kotlin:top.mcfpp.mni.api.CodeBuilder.call(FunctionRef<R>,List<CallArgument>)": {
       "sourceHash": "eb2dc79acfb8a1107d916c2f386c1fcd5f204c3fcdfc8c1c086d6fd9003a2822",
       "markdown": "Builds a call expression. The call executes where the returned expression is used.",
@@ -738,6 +743,26 @@
     "kotlin:top.mcfpp.mni.api.CodeBuilder.callVoid(FunctionRef<VoidT>,List<CallArgument>)": {
       "sourceHash": "cb6f6951788174f43e49177f2261ef3f38fd3248b519de20bd41ad6117ca062f",
       "markdown": "Adds a call statement for a function with a void result.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.mni.api.CodeBuilder.call(Ref<*>,FunctionRef<R>,List<CallArgument>)": {
+      "sourceHash": "15de0a868504c50652a5e42836e96aec4e8a3ee223179de4aafcd7c694320599",
+      "markdown": "Calls an instance member using the original receiver location.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.mni.api.CodeBuilder.callVoid(Ref<*>,FunctionRef<VoidT>,List<CallArgument>)": {
+      "sourceHash": "ce33274ce6df471b2f2a65eb00f6b45011a43bc13fe5cb60072814ed614e5ec8",
+      "markdown": "Calls a void instance member using the original receiver location.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.mni.api.CodeBuilder.emptyList(TypeRef<T>)": {
+      "sourceHash": "4ccea15b1b916fa6c20e5a4e8a4b964d232bd2e0f9aeb9142ab1411011cd1097",
+      "markdown": "Creates an empty mutable list of the supplied list type.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.mni.api.CodeBuilder.index(Expr<*>,Expr<IntT>,TypeRef<T>)": {
+      "sourceHash": "a90ccb10e5faa502e07866514077a80e8624ddfe9bf9ce9a43685b918ce1d829",
+      "markdown": "Reads an element from an indexable expression.",
       "tags": []
     },
     "kotlin:top.mcfpp.mni.api.CodeBuilder.inline(InlineFn<*>,List<InlineArgument>)": {
@@ -1425,6 +1450,26 @@
       "markdown": "Declares an initialized local variable with a suggested generated name.",
       "tags": []
     },
+    "kotlin:top.mcfpp.mni.api.CodeScope.emptyList(TypeRef<T>)": {
+      "sourceHash": "e98230e93d0822035adba8bbc3d605ef9b0f6c11d34f8c715e454143288064bb",
+      "markdown": "Creates an empty mutable list.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.mni.api.CodeScope.index(Expr<*>,Expr<IntT>,TypeRef<T>)": {
+      "sourceHash": "cc379941cc4913439422e34b0aa80d41e06d2881c269ca2024ff1585086f39e5",
+      "markdown": "Reads the element at a list index.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.mni.api.CodeScope.call(Ref<*>,FunctionRef<R>,List<CallArgument>)": {
+      "sourceHash": "c515f48fe671aee48c2fd38308d4de8bbe343727fc192b18f427090c7624fb51",
+      "markdown": "Calls a member using the receiver's location.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.mni.api.CodeScope.callVoid(Ref<*>,FunctionRef<VoidT>,List<CallArgument>)": {
+      "sourceHash": "f86b25720941b7ab8a7c9ba8ae9787a2d6ca96a95c2955dd5033df98334a6c1a",
+      "markdown": "Calls a void member using the receiver's location.",
+      "tags": []
+    },
     "kotlin:top.mcfpp.mni.api.CodeScope.Value<T>.value": {
       "sourceHash": "ef90e42384f72635933d2e96664fd13952700f2f55eed4d8d69bd36e68ab2ef2",
       "markdown": "Reads the macro argument's bound value. Repeated reads use the same value.",
@@ -1703,6 +1748,16 @@
     "kotlin:top.mcfpp.mni.api.TypeService.voidType()": {
       "sourceHash": "05f15011195f0523c50d0ceb02c035167622066841b334fcc3f8c5ea1bb7d796",
       "markdown": "Returns the MCFPP void type for a body that produces statements.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.mni.api.TypeService.listType(TypeRef<*>)": {
+      "sourceHash": "9f2f34bec12396126893e3686e43035bccb3bb8d3da946a8b27f5f91d6bb3353",
+      "markdown": "Returns the prepared mutable list type with the given element type.",
+      "tags": []
+    },
+    "kotlin:top.mcfpp.mni.api.TypeService.memberFunction(TypeRef<*>,String,List<TypeRef<*>>)": {
+      "sourceHash": "d387203cda6180effa59f172c5015c7602911f6f836aa293cecda007944cbef1",
+      "markdown": "Finds a prepared instance member applicable to the given argument types.",
       "tags": []
     },
     "kotlin:top.mcfpp.mni.api.TypeService.lookup(String)": {
@@ -2709,345 +2764,605 @@
       "markdown": "Source location included in the error message.",
       "tags": []
     },
-    "s-79223cddd156de742212567b23371bab9ea85309743cdf901081b29ec89dd28b": {
+    "s-02af19512fbc91912032230a39936bb1814b7dc5b7f380843e59944a4fbe7399": {
+      "sourceHash": "4a85224dfee9846c26ece1ee4f81c30fbf4673230cd5f43345d4504462b9cee2",
+      "markdown": "Chooses the feet or eyes as the origin for local coordinates and facing calculations.",
+      "tags": []
+    },
+    "s-db343257011336d5919d1e41071e7a20619267d8aeaebfe04f23d9e941ccc94a": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-e43e5567085ee646c9559e02f5c2f2609af069535edae48070d6bf4a1d4fa721": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-9f53e17dbf475a29ab821c715f60c831e4870c733cf4ef3705be666cbb615c53": {
+      "sourceHash": "b777cdb4fd7a2f408aafb88f05185fec09e1dc7da1b5a3a1fa28ef40573edb0d",
+      "markdown": "Coordinate axes to round down.",
+      "tags": []
+    },
+    "s-95cc50ff731660b11ecc941535697cfe9cec362abdefaada0a307e6632549b2f": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-7e3080bc66d7df8230971c1ff92ee2e2144ebdfb335961f59ace9c62ff57d14e": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-702f9b0fab65608d0b321a6a56bed2a700abb8d28d7285ea8228133b8550d7cc": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-73a40da61362193da2e4ab85e88cc29bab7752ce6afee258372a68ef1d77bd9b": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-41da851fcd8f336e699d857b465794902f5dd8f41d5754c89ef3fa8116461d0d": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-cb09a5ddf63b7d09589ff114470bc836204d4f4ee26b6a89e66909feee76b237": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-afdf73508132dfe6dd210242d9878003369cf861e7b3a4be1969f5ffe2bec5dc": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-643031c729ad281473237df61aa27c665eb2682fe7a23f608c136a3c18aa0931": {
+      "sourceHash": "1dedad2cbadd9cf65af764892ff1eaa53e6075e79c9e7e62a965a3c1fd5e2134",
+      "markdown": "Heightmap for `execute positioned over`.",
+      "tags": []
+    },
+    "s-5fc06977a1bfdc5b7defdceb8967e384d4366b12f6f848fae203147265e40f99": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-36724242799e2248d29a42131618a738e2245485153a9c9d5728212345f1cc0e": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-bc8b7037775593a0889dd26479622d7b1f55e3149d36a3e6bcf3cf6dca67b906": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-e7a7c0a40e597270ef586edac255a22a33c5e73bb83d11ce09ccf0497dd0a4ec": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-3f17edd3c597fe5b0d0223b56c7f73bf367077f8b63cd312412bd9efae156a24": {
+      "sourceHash": "759ee131ba740423a1b845af82b73a19b51dc7c21ecf9fee03118dc13ee29b7d",
+      "markdown": "Execution rotation. `relativeYaw` and `relativePitch` specify whether each angle is relative to the current rotation.",
+      "tags": []
+    },
+    "s-2f1f5fac07207c4380a58c290b9edadb3d1ad8d0e34d7e508e85a0ac29da71c0": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-baeed6d9af2167992b487e73d63b8b3d9c314912b2e59b34fdc84f51d26cc386": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-1b83d3d9f9d4f3ef01dd8ad4d889be81f7b6b12736918c84304bee90b955442e": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-863add966ecfc36a7b31d41ca7c2286851707e11fd51ca06133b887eaa42cd0d": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-b3b2b09b008a2980ed27251a85347cf8151a2954023c7ff25e54d362282fd16e": {
+      "sourceHash": "e0c38bda2c5fd1b80b9b1d20f575ab4ef471fb6fc7b6c293bca597b8eb6e0f51",
+      "markdown": "Builds a rotation from angles in degrees. The two relative flags add the angles to the current rotation when set. All arguments must be known at compile time.",
+      "tags": []
+    },
+    "s-7a6359a5aae9d8d19b47a268678e8b4cc692d842809ca2042721fdb05d4e4bb5": {
       "sourceHash": "da2fea6e2c31464935062ee3fbef55ca7d9f9748e74cdcd0349f95929093cae2",
       "markdown": "Returns the int value of value.",
       "tags": []
     },
-    "s-ec613e7b2130846305eb8c10da1ca6c296328c32407381e182030cd0e0dcc080": {
+    "s-52b3fdd02ce3bbe2d7a6f147819c8bcf1f28a3ed7114cb2d13dd6171383de365": {
       "sourceHash": "68e17ba5e71e0c315b4ff57d64e7f0ea6080dd0bf1be07776e5c83c0955a12c2",
       "markdown": "Converts value from float to int and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-c4860b61b1e6434700d30ea82e00d0dfaaacb92e50cffb5ca2e382d550c2d7cc": {
+    "s-ef6e8212404ed3e0ed21eb40c945f7333ae02a3375316d4b8b80d9274c13c62d": {
       "sourceHash": "6522f4aedb78b95ce9b243dd8164b09fe3f7dbbcb1e029d271db56d8576e7980",
       "markdown": "Converts value from byte to int and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-6b72ee8237e89e1d938f02270d27e6b2cef78e7b774c939ce1024f18c06a6e2a": {
+    "s-ba0a7b9c763989be8e47d989fdab60dab89e82bb5e2b64ec457f05b5823f3435": {
       "sourceHash": "f7bca1b2503f76d16fe42cef8e6a879c63c0ca537bdf0bf072116bf16eaffb97",
       "markdown": "Converts value from short to int and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-470fbedcfc1872e237c807d7efdf66987f218e1e97eef01a1d58defaaa4a31bd": {
+    "s-cc3eecca697e072b64a60ed65ed076ea35ac03c4fb8e31710d7670da0eb7a2a4": {
       "sourceHash": "19bcd369c4c1eac596ec18053b358ba903283b08d5c35d2a740b5221f4132c28",
       "markdown": "Converts value from long to int and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-607611b39bc2c26468b9dfdfe451c2aa6d6ed5c28749046e104bacdff671da0d": {
+    "s-76aec0300e735ac0abb8dddeda18aef0c05c5f0122d931f4c7b8e1a6368b6f67": {
       "sourceHash": "00cfd901e2e9bbf0f4d055eb105b45bf145f0edc99535810bdb2dbba471b4ab8",
       "markdown": "Converts value from double to int and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-3e2816cd1cb25ef1dd4bc01ddd896101d92da82b2fee2ac4d72de683d3c006af": {
+    "s-121deea19af33b1640891df040e7ab17aef3db1fe104232f47f96c4affae8db1": {
       "sourceHash": "f3b3eafff55299b23691b0576868876e460c2f876a17d35fadfbf5703893d726",
       "markdown": "Converts value from int to float and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-86e34a070ceb88663960286d044308a47c1b22d07c0e4274d143763ecaeb3a36": {
+    "s-a891f05202df67aa045df983d08494e18c02708238288c860445ab0e346a4852": {
       "sourceHash": "4d4765f28e49ef690c6398763e06fde5fe27c933aa9a9f0ce7bbbf2e89edf125",
       "markdown": "Returns the float value of value.",
       "tags": []
     },
-    "s-6b1ec86bf4e191051c043bde82efab92240a16efadcc26292b44503ffec3c22d": {
+    "s-8ee4c7175da2a5f1b7eaff4053fb05f97a46cdcb1f908d8db120a1128dcfa999": {
       "sourceHash": "1ef1e480eb55830b8fe1b0fc27da84fde9ffeec83447fc859417997aecdff4f9",
       "markdown": "Converts value from byte to float and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-0bb96b89df3676fc9ee864a102e38857c35127414a2e5a0166d887bda66b7a2b": {
+    "s-42114aae3ef3edf3c6d6f2fbdcee1edd53eddd1a5734128d3b7da6cc1d806455": {
       "sourceHash": "1042ebf0cacfd9fb0bf6c206d5912f2289c6b42e718438d328b6fa058aa3c496",
       "markdown": "Converts value from short to float and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-b0ae0ef4c56d0fd6fdcf1007f767bc3175e4cdfc394c603aabe9f4a96ee78f2a": {
+    "s-bed3d7dbe051f1fb0a20174ba4ce699c87a9739b0e0218a99d4f304eb2003e9f": {
       "sourceHash": "94e4f425fcc49774aa58e91a7d2a8c458723fa50755d1c80825ce03c54366add",
       "markdown": "Converts value from long to float and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-0a8a4e8a257171c6946c48f398c92b80ddb37207e13510275135b0fdde3d9b27": {
+    "s-8d15fff57249f125c4d2bf0b46e5d20f8a02e30c8dea1d9634d556a7dc9e2e8f": {
       "sourceHash": "e273098043051de045541c4c71b97baab001677e360f85ebca1227b2acf1f0f6",
       "markdown": "Converts value from double to float and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-08a9a1d10a41d2212e5240941d92a25aecbe51fb6ad9cbb42e3844b2c15028da": {
+    "s-b518f1247397889f0afd55db9d1764f2e4747b1d8df0779fca926fb24411aba0": {
       "sourceHash": "0f8678a5b29cd2011e9ca0a75716bda295dcabcfbd8904e6569c38fb293133ae",
       "markdown": "Converts value from int to byte and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-00d835f49f25e63486f732f3dc095e3766fb6417360854573810bc650a695e1e": {
+    "s-d3a9a485bd026cd107f3e42483a085e63f0446dd4c1c7dd32e07afd3b2da88d1": {
       "sourceHash": "d0e454d9c47c67c801f043bb97a0ac486b8121cbec46e85c0efd852736208c0e",
       "markdown": "Converts value from float to byte and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-dea2d0b5a825a367164874e7ad3ebe3cc4ca6125e4b34996743c22d857872a1a": {
+    "s-5eda7b7ddcd832c38224c822fb51c6c16714537c8b93a44d048880b68b7089ca": {
       "sourceHash": "b0dd160a15c6a67f4c099d26b62586c1c3c5b4252c5a1cefd395555446b6a0c1",
       "markdown": "Returns the byte value of value.",
       "tags": []
     },
-    "s-0fafb164383023950378ab7c81e1b0b430e5440c3da7d30a885b6b8d132cc834": {
+    "s-ff6cdf08f203f8d9259634a4012ec10a0119565d0bfd6c16c0915d893b761fc6": {
       "sourceHash": "9e47f8cfb402ec9a2a0594c3f26e42d1cddb293fed3823c030aa9a2f5a1f1cdf",
       "markdown": "Converts value from short to byte and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-2a4bb0d5c02749483e883dcc1bd3c0a349d23c3e7c7e1214877903371ac42fab": {
+    "s-6d393fd970815fb9f5e23452028b708dfc2075735cdff74cac2f7d754ab3ea8a": {
       "sourceHash": "451f7cacf969a79592a69035e1b78d913f75888501247d655140754e84331ee1",
       "markdown": "Converts value from long to byte and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-949e08c957bf70fa03705802dacbd885936038974efade183cbe649979e27e15": {
+    "s-f1baaaa1ba982bb29bd32bc7a956defa1148b155c8d07939c211165f7d466baf": {
       "sourceHash": "921b1724c37efee69291b2250aaa70338dcaa6d042c57c543d32df7bfec9fb11",
       "markdown": "Converts value from double to byte and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-75357914f1940960b5e5e311993e885aa4ecace9e2cfc00ca4de3d5135ba3869": {
+    "s-6f354585d945f604645f0a2dbcd8aa983299b3be84e3cc7f090250499b3f9d16": {
       "sourceHash": "c5244816e43024827788f7954e1a82e95dceba1e4461e697e9278c5334bce065",
       "markdown": "Converts value from int to short and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-c0044254ac94161706c80d70d42ce6f9c1e263cd58a1e0a98b3b7332010e5020": {
+    "s-3a3aedc5ebbe37f4b9654b6568643088332b0aecd5efc50e21fedc3755d5f95a": {
       "sourceHash": "2d0c5290e80e100546af1ede296bc08eeebf5dd355bdd4855c86fac5b21c9948",
       "markdown": "Converts value from float to short and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-47bbd320631ad38c97e868432b8929d5c2567c5084135ad2e35f64698a07fe5a": {
+    "s-82d380acfc95f1df3119a3550a3012da98b77412affc033bc037db33f7c6bf86": {
       "sourceHash": "4770000222c4b304eb8cf049b28a07d590e9e0448e1be39032278d274d7d95ea",
       "markdown": "Converts value from byte to short and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-1cca560812d879f3237ed936a3fe60d8be4c575646ee98bcd8bdace42e662750": {
+    "s-688e3d3e8b5aa9ca2692cee54f482bea5b599b24b05c7a158b4b878ab94043a9": {
       "sourceHash": "90338c4be7da7ae514777cf2e4d421fbc241f252ff0a8c0cde021930abfcf28d",
       "markdown": "Returns the short value of value.",
       "tags": []
     },
-    "s-a86d5afacdcb6088dbe1445699646fa5143d3be5d5faef71748c7ea8bada8341": {
+    "s-ec0043276b4dc41ed336a5db4cf2290de2c40105660ad243c9735eab4746f5fd": {
       "sourceHash": "e2efa92151fe8d13e53f232219397decf490c1d9d90c4a05a077471f0eccea6d",
       "markdown": "Converts value from long to short and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-b0732e91684ff1eddc2109c755120f944f458bde5fbd808a207bef25f6b2ae01": {
+    "s-bee267780dde7bbaddbe99aa79f1ce74cbc10d7660a7e6d50e629fd989d7f07e": {
       "sourceHash": "4dd4199a826805657d49dea19d56cb3af09d6cea4b337222d4d0c771ece79387",
       "markdown": "Converts value from double to short and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-fa2bcabce01980592b420920d83a67a518f58105a9dadc2670b825b75e4ed867": {
+    "s-aed52737499962b0d3fe88796a2d639ac8a7617a35ed84f5c85925ff6eacb01f": {
       "sourceHash": "23912efe3975730d964a147c31d3793ef0bb8c8f787048c2ae859b420dc0ae28",
       "markdown": "Converts value from int to long and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-a233152d11dc533bc8c8e9f31745063f98fdc767ea07ccd1252d4de17348a4b8": {
+    "s-92881cc387df4218137e3bb23b59dbdf5b281f2864633bce3ecb51c31e36cb15": {
       "sourceHash": "7393dc2353968928c87fb2cad2b33c26ccb3d85b311fd7177278e0ff7cbd35aa",
       "markdown": "Converts value from float to long and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-741908b467c2c57e5714dce907e5fb5f1f12ee185620e95735ebfb379bc4a638": {
+    "s-4bab83eb5bc3c8bbf1bc629d8c5d3da031bd259ba069a27854c0f6b2848c6a76": {
       "sourceHash": "a26703771b9b80313e2b57bf0af4d78ece9ba6f1ede01eb21135755a114ea345",
       "markdown": "Converts value from byte to long and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-8066b03888ad865089a9b4b51d638e8708318b02cef2c5bf75d157e22a101601": {
+    "s-e158ac1f557ed92539aa36746fc0e507b86a03bce63b13ed40849fffcc6b9b8f": {
       "sourceHash": "31ed57b1310301c5e05ec0aed3eaf31e06612184ed05233f7f150b4d87e7457d",
       "markdown": "Converts value from short to long and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-4c41f92493d3f619c847826bb4df075c36508d97230950ce8d8b2cf84d5df718": {
+    "s-c76cc52052ff8e765e1bd56922ececf61c60fe43b1440ce5f7cad4aa88824db5": {
       "sourceHash": "bf5a88acd76ddbe3d7a7255a4da518ffef7064402ffa98cf2e7477f203d1dca3",
       "markdown": "Returns the long value of value.",
       "tags": []
     },
-    "s-a4f4501ae3e7ffd65a8e894c3dac2f2825ec2e0b61fdbb87e8f8556d71c6ee7d": {
+    "s-f0dc39c7d14a8243ff4a64c5bd13d003c71ec16574a5ded98752049af879e21e": {
       "sourceHash": "d0b8b7b57d8aaad4206d9c28359175b0554dbccb9156263539b44af00efbf1fd",
       "markdown": "Converts value from double to long and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-b23750bd81bccf47ed396fb3e5496ae2dabc5690f44536bfbdbe360ef8148a39": {
+    "s-1f06b2e7a9ad496b9a4e58c668868d2b4335587a3500e4817d8380562e9ec3f8": {
       "sourceHash": "8dcf0043243e974b25100f6e76bf125f9ffa28ef6f10dcb9e28f4b0daf731134",
       "markdown": "Converts value from int to double and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-a99c43fbadf99f3ccaeaa265ce9e912ba3f08343e49797e3c5bcf9661328e97a": {
+    "s-cbd8fb2bebfd020fa89cf557ffb6334e9b5ff3d61f6ccab6096d4698905e13d6": {
       "sourceHash": "c42892b28308cc293c7fb5c28094a52784acdb9baa5532e104353ecc34a902ee",
       "markdown": "Converts value from float to double and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-ff9531653c9854ff2403b291cae5a6bc3f175fc9ed4e31ac7c8f381a6a4edf53": {
+    "s-6c22359638f95a7378b77eb41a1be12e3531af509ad6fb99d7e4666263bea4cd": {
       "sourceHash": "f934f77bfd1401a39e0848fc98ca2778e52a1eb17db358db0263bb34e799a95a",
       "markdown": "Converts value from byte to double and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-2d2e383382c4d713949a512f89d779c62acc4250d97625a335462cc9e02e169d": {
+    "s-c8e856632d91675a27f86d7a833debee001fba431ea1095088caf2ac7be7c7c8": {
       "sourceHash": "d14549fd3081b9f788a6a2cec461929b040c25f9a8aa4d754769a562c77e337d",
       "markdown": "Converts value from short to double and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-d1d50ab24bd022396ea86e8143a6f82a635c50dcaa2c497bb6950a8e3793f372": {
+    "s-931265b7da5158f1da11aa879d8866cc5db2b76e9e878c2ea6f709773f4d5ab9": {
       "sourceHash": "21a6a6168166ff5a8b3660bfd2596d3e23664cbad2d86dd1f4762849e60dec97",
       "markdown": "Converts value from long to double and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-8991a6e6016a70eb486d53d9f453127713c534f80fc67a7374f6d10ea6607446": {
+    "s-9b19504eaf4fd001a05ff34664f7adebc92d543873da9db25844f4efef1ea7fa": {
       "sourceHash": "d85d893d68b64e5a5e4be9c305ec989cecb3c21e5f6f56f073e2b2d68c052d55",
       "markdown": "Returns the double value of value.",
       "tags": []
     },
-    "s-a3d2966449c909c696fe639ce39582607df8369c9c5e11ce1672b7287a5db312": {
+    "s-d9085643ecc669010b363147c4a7c8ab47543fd29fc77d507274f590954cc45c": {
       "sourceHash": "593b19941564362c34f5f18c379f025591e0744f17521db3307d42be7f54b536",
       "markdown": "Converts value from int to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-dc29bd87b0eb193aecb46098d1f22c7158d29f24904a07d81544774c0ce8d47f": {
+    "s-98a452d6ad903f73cc636e730fef6d46e1c22be789ee5447be269114e5ad82a3": {
       "sourceHash": "9ca543c88c3cc25895851a848bca032790f968c6bc7cc689b4e9387675c0f338",
       "markdown": "Converts value from float to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-6735540f2366330e2e8ec3aaf313490a1d12c999e02de97c25ba1b7157e2ca1b": {
+    "s-f149f804aec3ef3eed7435f945f97b1d0f9212e50297d3dd5602f08caac91aa7": {
       "sourceHash": "d7ce71f8c338eabcbc333c367d8b023d47e00980f4caed4eec61f3a00b78800e",
       "markdown": "Converts value from byte to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-a5949b4b00a9d894689b3df1bd23325fe32e35cdd23d9992943f70b6fbb11178": {
+    "s-20dee2e2d1a6449e7497e5600dd8b7fa91dfca0b0bd48a2950ca77aa201e4bb5": {
       "sourceHash": "aae88cbfe7cf7d672ca7c92d9925d90dc281555b06d7afcefa8c0ba4a270283f",
       "markdown": "Converts value from short to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-9c6fdcaf2e87dee5ab039e3c1a5c5883e566bf19de06a3918ec40e82e6d89e2a": {
+    "s-4c33bc9cbce8737d6bfd1ef430803566708ff963863812651e8d71783ddf5fd9": {
       "sourceHash": "04235c4b315efcea3095f61fc67343234afd97cc7552b7840248096b5f09a859",
       "markdown": "Converts value from long to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-c2ad61f72f6a7486bfba4aeef44455b08d9dc17866d8db45025011b6a8c5c26f": {
+    "s-378293fb35f866d944ac26534696a13964ca9f1b5e6b0d18df8242089a13b8fd": {
       "sourceHash": "a5f680aa03b6f2628a79ee30f6b13c56f226a5afb1a24e8078000f0036da698f",
       "markdown": "Converts value from double to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-77cd05c0caba698f7021e998a82996db5d85fe36328771b6caa143c6414910bd": {
+    "s-166a5fe3cdd2aac9cfe570907dc11abba801ea88c2a378b87af58f3cec5bc116": {
       "sourceHash": "e10991303acad48ff955729ef63b0c4d567822a775cf5629b9b8d7bc9a2da657",
       "markdown": "Converts value from bool to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-070dac5bab496449a01c77157175e88d995b00422951444a0d8929d62bc0f626": {
+    "s-7b4639458dd7ff02702dd8a3f3477f028eebf4ade4c7df4e44dc626a771c1bc4": {
       "sourceHash": "7909d257dd90f44582d2cd8244da716727bee90594c508c364173999c6c935d4",
       "markdown": "Converts value from string to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-b3a38755f891b96f050d128addfc06f7361a709bd2129d3b1f5035ba32b5f04f": {
+    "s-4b88b7b494b167670c02e7be8d9cb4ea77cf0e5c8328359d7050c6f47a87fa2a": {
       "sourceHash": "1817022f1d6d4cfdbebc4000201935400c7ff5891e98bc7886ca839b4d925a4b",
       "markdown": "Returns the NBT value of value.",
       "tags": []
     },
-    "s-97bb3c18cfae96a402d90f692fc6a038132a43899bda1b136c3fe385c309f8b0": {
+    "s-35a93b2ff63a763d7eb93b39fe46e3b416ffa21c86ac34e2f9cd1d96f985c63f": {
       "sourceHash": "ce0906f10b3f4845fc7504ea99ca11cac16dd0011e9a8a74d0bc8177284b7923",
       "markdown": "Converts value from DataObject to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-93a29083dadcd25547fce16d7f461e30ce01523e1be8afe7e9d11d132869f0a8": {
+    "s-c4f51b8d33e1056ce557a86dc432af61fd19acdb16fc90daab6fc40d5da0b10d": {
       "sourceHash": "f20b35dff4711566d2d838f9c0e11ab18ab29faba103e6e40aabb51e3cb8bcf7",
       "markdown": "Converts value from ByteArray to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-f047c9424f6b9157236910077f2deb14f91bf582c212d9313449927941bb4d09": {
+    "s-faad527bc82d5df923b8c70c5c28cf614df108ea264d7af9a91c7a29138442c8": {
       "sourceHash": "01c3916a7d35b1e76f05ce8d4c60409bcf69f23b527b8547d1ae1b4ef461a3dd",
       "markdown": "Converts value from IntArray to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-fdd49207ace9c5966da9f8d0167c937fc190dccd5e47ddcd48aa5c4cf42d303d": {
+    "s-4d9749f30c7276f0efb1684593a8e252bf253590c6b978714b0a54556ad97cd7": {
       "sourceHash": "d78783d01568a7c087dbb60fa97f869a719ca9de5b64b314527dba3b52334ca1",
       "markdown": "Converts value from LongArray to nbt and returns the result, using MCFPP type conversion rules.",
       "tags": []
     },
-    "s-9223eadf5b2dea8ff30cd0b7f3ca030eb33d34a57589b7c907e43dd461198325": {
+    "s-e82abc281c0e133233f3e8c19bfd619f4b460a0eacfc6fb62d80c9effd4ed395": {
       "sourceHash": "7fc4d7f480e6fd0b659c4b3e6511df986e7957e2c92183291c839cabda2ef6e3",
       "markdown": "Creates an entity target by player name. Names contain 1–16 ASCII letters, digits, or underscores. The entity is looked up when the target is used.",
       "tags": []
     },
-    "s-9182f62061276b94a63d2f32def738cb0d0b892ada2c895ab6672adc7caa2f51": {
+    "s-95778a0a89ec87f99ca32a7caa8b496ad8d900b36909f2be7d178ceae5074e58": {
       "sourceHash": "ea2aee4e1b538ae9b9aa185312a5c0fbebea094f5425965028c0b7e9f1db760d",
       "markdown": "Creates an entity target by UUID text. The text contains five hexadecimal groups with maximum widths of 8-4-4-4-12. The entity is looked up when the target is used.",
       "tags": []
     },
-    "s-5738b8d70d3c845ab2464ee5669ecc187b51dc8cc371c49948d2083cdb4b4b34": {
+    "s-bb1e90ad7d5079d9b72eb3b5070e2dc1c30cbb95f34589e75ea4694edd0538f8": {
+      "sourceHash": "1846204bc99a525648d3e658ea1261cb20e61ef706cb10497b33dd7dd983e521",
+      "markdown": "Looks up a typed entity reference by UUID text. Choose T and use `checkType<T>()` to verify it.",
+      "tags": []
+    },
+    "s-8b90adf69d052690803ab102ea8c9011441930c3901b7586bd242063121d786c": {
+      "sourceHash": "8bb790c34f829e84c406cf70f0ad372dd251d1cebf42beef4ed5aed35b3f60af",
+      "markdown": "Identifies an entity by UUID. The command looks it up when it runs.",
+      "tags": []
+    },
+    "s-b2b539af285193ea54d3044d0a7708038ba77e0474add943bbd51cdd5f4baa39": {
+      "sourceHash": "2413286e3ae0d05ba6429d00ae0d2869b5dffd7451c6b088e8eb2d54eac279de",
+      "markdown": "Looks up a typed entity reference by UUID. Choose T and use `checkType<T>()` to verify it.",
+      "tags": []
+    },
+    "s-e550280b0b6dbf0acf4fa4f32bdb42cc18bdf537adb120cf062c2941b7e36106": {
+      "sourceHash": "885c548a1b92b9f90764922ba09efbf82d10cf24df44148ef49cf9b5de5e7b4f",
+      "markdown": "Parses a UUID from five groups of hexadecimal digits separated by hyphens.",
+      "tags": []
+    },
+    "s-34384b411fbeb14cf0a7f94ce722e7f7b6010e672271f04da28fa842908ec745": {
+      "sourceHash": "475783caabb5f40883917829d59222ee61a91a74a81b768f2f5500bbaf59617d",
+      "markdown": "Creates a UUID from four integers in Minecraft NBT order.",
+      "tags": []
+    },
+    "s-60998a80c42edffb12ba8ce69ffeff29b23177740bd24bfcafbfa0c08252267e": {
+      "sourceHash": "8b655f9ce95efe2a07f5d89d19a0aa61a6f4d11ebc2f3b4df38edeae5c0956f6",
+      "markdown": "Summons an entity of type T at the given coordinates with `initialNBT`. Returns the command result.",
+      "tags": []
+    },
+    "s-034f202292f85a13b4baa8dea49fbb4139242e5f40e92290b437a85c7b17cd52": {
+      "sourceHash": "6310788241fefa7868a41014272941b3f77886b2e47e1f519a7b3acd0fb2c3e0",
+      "markdown": "Converts `initialNBT` to a compound and summons an entity of type T at the given coordinates. Returns the command result.",
+      "tags": []
+    },
+    "s-142a004b988272d83f92a972a455dea6be38489c0ebbce37daaa1527e601b5b1": {
+      "sourceHash": "d540b2b6caa104c11b73a58717b2b9ead0803f74866730890b7663e4e1ad0c98",
+      "markdown": "Summons an entity of type T at the saved position and dimension with `initialNBT`. Returns the command result.",
+      "tags": []
+    },
+    "s-b4dd1fa8068a34bba373c823bf67245c7d0990719b8f3bd13c9523716227bb4d": {
+      "sourceHash": "936f009806ffc1acc5616e2e8bd32c5e84933b8e2abba320b515859acd4da8b3",
+      "markdown": "Converts `initialNBT` to a compound and summons an entity of type T at the saved position and dimension. Returns the command result.",
+      "tags": []
+    },
+    "s-e5092b44b050d97e663d13623999dee8d8caf0f5022f649fc18a33e6a2bd7580": {
+      "sourceHash": "2d7c5abcd766069f5b27f44442ded8b0cbc8f32035b14a1cc488b762f769bfc9",
+      "markdown": "Summons an entity of type T with vanilla defaults at the given coordinates. Returns the command result.",
+      "tags": []
+    },
+    "s-8d4dfbbc113166a6010b71c224a62f81b32a32023f688215e5cf338144d4d7a6": {
+      "sourceHash": "e2922f25c5c21bf6c7f50453a3459fa6f267936656b15268b90c73839c062bdd",
+      "markdown": "Summons an entity of type T with vanilla defaults at the saved position and dimension. Returns the command result.",
+      "tags": []
+    },
+    "s-5c37353b57c98d55d964ac8206aab4a6bdcc69e3176a71d1a5aa4359b8cebbfb": {
+      "sourceHash": "53562fbe61d849cc2fc3018e9afbfc3a8d8d976c8f1ee914d9ea263db6e39446",
+      "markdown": "A map entry. Projecting entries produces independent snapshots.",
+      "tags": []
+    },
+    "s-ebb61b2a5af8e90510d54c48843417c2bf7997aceb59305f95cc8571e361c5d6": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-368527e58f4960436c91782ad13f0b8863bbf2733bc2bec3e5b0783f2c6bb238": {
+      "sourceHash": "e4109d9d9a90cc34438d85492098d3ab7a3d979269bfe18edfd224d788c8ef85",
+      "markdown": "",
+      "tags": []
+    },
+    "s-608ffd178628bafb91b1d54a69a70cb5d817b24ae61f1237717107f640394039": {
+      "sourceHash": "cf4a8a014748c7ea25f050d1fc924d44e61d393669ff21a4e1c5712255f85ff8",
+      "markdown": "Pairs a string key with a value of type T.",
+      "tags": []
+    },
+    "s-0b001218e04e4d65f36a8ca5ed2f4bc186f3b4c74cba5efc51c7a2d4a36c01ab": {
       "sourceHash": "b4ce487f3f7de9048423a60104e475e6f5ad063d934bb0dfea41a61da4311487",
       "markdown": "Creates a scoreboard address. holder is a fixed score holder name, and objective is the objective name. Both arguments are captured at creation.",
       "tags": []
     },
-    "s-b88b6a515ee244e5cd264905ed28d1775f7c25fa940efccd9f6ee7a0d2659bd2": {
+    "s-75030289889bb87b9fd4fd9c7b5318e484386eca3d8b0e0fbbb759b8d5e440af": {
       "sourceHash": "e86477584ec4511da3379bdfea02acb69eb4a4e601ccfdf527ddc74659d15e0a",
       "markdown": "Creates an NBT address in command storage. storage specifies the storage identifier, path specifies the NBT path, and T specifies the type of values read and written.",
       "tags": []
     },
-    "s-8547b0ae3116bb11133c4575538e158841c908ab64caf5e08a540f0b199120aa": {
+    "s-4bd354ed68995bed960331dfd608e5e4ce3378a7c7defed2bb5da15ce9b01ae8": {
       "sourceHash": "967853d3f5b941d92829b2824e6245dadf84f6cbfb69f625d19b0adff641fb0e",
       "markdown": "Creates an entity NBT address. target specifies the entity, path specifies the NBT path, and T specifies the type of values read and written.",
       "tags": []
     },
-    "s-40b85d43fd2a4a204e2ede724415aaea62c0d41bdcae7826f793edf1cf9cdf35": {
+    "s-29ca3a48951bbaf59011dfc7e47789baf3e8d26763fcc11c8592bd759d40c13e": {
       "sourceHash": "9b18ec8eaec904ef85eb09c57e2838bdb12fd676708e2f74f35802b54add86af",
       "markdown": "Creates a block entity NBT address. dimension and x, y, z specify the location, path specifies the NBT path, and T specifies the value type.",
       "tags": []
     },
-    "s-0c6579682978019e49adbd6429ceff1a644e10dd8e52b5af55aa66f7f415d211": {
+    "s-e054eef1817c67646f32f7f965bab64c963cb17a8c3a0c5f1e91e226ac6d4587": {
+      "sourceHash": "4fd6f0585eb32cb2bdc3f57b21d6694f95a0fd20315dc731d7fb6eef41b032d2",
+      "markdown": "Captures a dimension and absolute block coordinates. Use `dat()` to access NBT there.",
+      "tags": []
+    },
+    "s-53421bedd31878f71665fb0ac843652cea6b354cd0baf15e12f5f9fdfbcf60cd": {
+      "sourceHash": "53547721d6cd757cd358fbbf36524bbbe96e098fd4fbf22d110d4d9e9e3e88c2",
+      "markdown": "Uses an absolute `pos3` and rounds each axis down.",
+      "tags": []
+    },
+    "s-18d3c29246967f9e2f430f0059ffadfdaed5540ddc4e7f1afda37f5bf710bbd0": {
+      "sourceHash": "1aeaf16c0900fab63405c4a8cdf045f616c783903dc6239984f8c4276e25290d",
+      "markdown": "Runs from the next tick. The callback receives an index starting at zero and stops the loop by returning false.",
+      "tags": []
+    },
+    "s-fa19b99ef6a56d822cf8a0f728b1d7c56937b473badb48a407ad49913c2f5d5b": {
+      "sourceHash": "44f322c5ec646c719b619a245c747137d34b752848a1f562c44fa74a790c479d",
+      "markdown": "Runs every tick after waiting `delay` ticks. A zero delay starts on the next tick.",
+      "tags": []
+    },
+    "s-59695b5098747db2d0fe16639a62fd5dfbf3657eead42d19342efb60bebfeda1": {
+      "sourceHash": "a56304256b08e503f213fad39799717481d20d16f2e8451e055855493c8987b1",
+      "markdown": "Runs after `interval` ticks and repeats at that interval until the callback returns false.",
+      "tags": []
+    },
+    "s-260bc01e618d4b5403be333d5bae679114a168ee65ae4ddffb86b4623b7a1810": {
+      "sourceHash": "67d14bb3ec09453321d213fcad8dd04af18eb81fa98e97df062a19bcded0dc2c",
+      "markdown": "Runs once after `delay` ticks. A zero delay runs synchronously at the call site.",
+      "tags": []
+    },
+    "s-5651ba9e1496f45920f21351ae43e1d1f86788746ceda39fecd81fd39064fced": {
+      "sourceHash": "389e26056e72e484ad7e53b773207ad8bd574e9a5c6712c9a5ae8a351dae85a8",
+      "markdown": "Joins two strings, preserving quotes, backslashes and UTF-16 content. Also available as `left.contact(right)`.",
+      "tags": []
+    },
+    "s-a083dc9d9c028aea14063662822aa9a21a6d8116295f4de748a4fc5b968155c8": {
       "sourceHash": "9e4738afda6f04d143cf7994bd2cd3809b342631880056de1d39dc87b3aa92a1",
       "markdown": "Prints the runtime value of value to every player’s chat.",
       "tags": []
     },
-    "s-78f5f7dfba2cc2a5de82b55488dcc7b970d8ef77411417ddae4c479df2977fc5": {
+    "s-96c2bc0c3b90f606eb39e8a9a349057170051f93f7092a69a8236ec5570e6c86": {
       "sourceHash": "47d2f6497e8f1c2ec64c81f806e58b5c7233113a324f58c9d1270e1e12f03421",
       "markdown": "Prints a Boolean value to every player’s chat. true is displayed as 1, and false as 0.",
       "tags": []
     },
-    "s-be4f50ebe1d76f3d113c5fb9adf7326241857fe81de95e9243ded62588f20ce7": {
+    "s-51e200108216670594bef3a27b190557eaa0250daa0fa88a5e032ddeab2af2a0": {
       "sourceHash": "9e4738afda6f04d143cf7994bd2cd3809b342631880056de1d39dc87b3aa92a1",
       "markdown": "Prints the runtime value of value to every player’s chat.",
       "tags": []
     },
-    "s-8f64d7c4a72ef135efecf37a280a7f72091f8429d85d5c15fc03cb7ea914fabc": {
+    "s-0602b85fb34d9c70372d243e153e824e55e565ab62a0a127853c17d5e450dd65": {
       "sourceHash": "9e4738afda6f04d143cf7994bd2cd3809b342631880056de1d39dc87b3aa92a1",
       "markdown": "Prints the runtime value of value to every player’s chat.",
       "tags": []
     },
-    "s-7dde377e9766a646efcb44fc178853491cb48e86c00fcbd2b6bb297bdf278f83": {
+    "s-10dee8b022debd544957d74c6da517707354d7b40710412aacba672598eac4bd": {
       "sourceHash": "9e4738afda6f04d143cf7994bd2cd3809b342631880056de1d39dc87b3aa92a1",
       "markdown": "Prints the runtime value of value to every player’s chat.",
       "tags": []
     },
-    "s-64533a2390715a0bf0420504b056c9f1097f2bb7d26e0731842c0044cd8b665a": {
+    "s-9f3b5b3243c6c92492cd1938ecc830d44b556725004aa198f4a883cde931f0ae": {
       "sourceHash": "9e4738afda6f04d143cf7994bd2cd3809b342631880056de1d39dc87b3aa92a1",
       "markdown": "Prints the runtime value of value to every player’s chat.",
       "tags": []
     },
-    "s-a088f090bd6641277b99259de58551537f1f422110d7731ee0d747ddce953932": {
+    "s-95df2d611d1ff7d48f1c89ab344eec215a9d2e3597a879c5a20db7f08e9303e6": {
       "sourceHash": "2067f1dc5f5889a37f428694abc92954d3864c224f2f83810da99bd486507659",
       "markdown": "Prints formatted text to every player’s chat, preserving text component styles.",
       "tags": []
     },
-    "s-2cf70ff01de626fef7b85ea8cf07f96221f64de508c7eced348450ca2ffc6f52": {
+    "s-685722e33f67c809b7687cf9bc460fcb8a62f4265b15363e7eeee162f24dea3c": {
       "sourceHash": "29d4b7fb7c12736f3cf566935258369d5879fa3c6ef206d49bb2824b68ed7227",
       "markdown": "Provides a compiler debugging breakpoint location. Set a breakpoint in the corresponding JVM implementation when debugging the compiler.",
       "tags": []
     },
-    "s-17a6c44a21bad30b98409bb7733a0d8ac05dd6b11d5fea9a7fb256ee3a755c00": {
+    "s-7bfcbf9d68a1adad22c6374351f7918ed50cdd9b15cb27c314bc8b40cb2e8f26": {
       "sourceHash": "365f1ed184c82921bf0ff29807975f145af0a6fd7a6a9fd492cc903772e49615",
       "markdown": "Logs information during compilation. Known strings display their content; runtime strings display the compiler’s value description.",
       "tags": []
     },
-    "s-7900499cbb4835d1f088ed3e9ded341240ff5823f136a706f58781a3d739d227": {
+    "s-495dee4649d694b7be0f8d743381597b8d6113356c43029b6c95ca5c4b1ef490": {
       "sourceHash": "10e5ed07812252c81e25634ddee241567dc1bf9d8d4a6536dfb4e093e719110f",
       "markdown": "Logs a warning during compilation. Known strings display their content; runtime strings display the compiler’s value description.",
       "tags": []
     },
-    "s-75189741cc287b22a283451a115b639f4c36f92576b769271f09668463b9f8bb": {
+    "s-eacb4dadbdde367034af6a875091e183aff69aef51e1879cb3b9b7d490506c9f": {
       "sourceHash": "2a7ecdea5a8d532d938b541cbf657c15b77864def7a7f69ecd902ae1dee17fb8",
       "markdown": "Logs an error during compilation. Known strings display their content; runtime strings display the compiler’s value description.",
       "tags": []
     },
-    "s-be06acd30b22cae2031659afbf62a6cc2feba6a128f76cd723dc0c726a48b295": {
+    "s-dfe6076e361c2b917d3961da76ccf6023357eba80c36ac6637eac76b81f075c8": {
       "sourceHash": "7a01ee037a9de4841eb3318b6760e88d07d5d580dbcd4c7ec25d6ac1e5d44114",
       "markdown": "Teleports the target entities to the given coordinates. Returns the command’s numeric result and success status.",
       "tags": []
     },
-    "s-b8ef9c719bc9c7c715642097221f352fc55289b3bbcaeab28eb1bb176f6e38ee": {
+    "s-d933515d49f8d1ec825c6a1730e70af76b1f1e45b9393cea8fb419b39dd46282": {
       "sourceHash": "1da85476ba237539193523078fce704c54e6116c962ea0bcf400d7f731642f91",
       "markdown": "Teleports the target entities to a context position using its captured dimension. Returns the command’s numeric result and success status.",
       "tags": []
+    },
+    "s-d194aa000d7f674ec4c2e2bf10c4240c334cc822de9294dbdffa40a539946449": {
+      "sourceHash": "d0592b67d556849204c34c668ea8048cc74a8bedd3dc5ee497d18c298c19c91b",
+      "markdown": "Builds Minecraft text components with styles, interactive events, translation keys and game data queries.\n\n`Text.of` saves the value at the time of the call. `Text.score`, `Text.selector` and `Text.nbtStorage` store queries that Minecraft evaluates when displaying the text. `Text.translatable` and `Text.keybind` follow each recipient’s settings.\n\nUse `left + right` or `left.append(right)` to preserve each part’s style. Chained style methods return new values. Assigning `color`, `font`, `insertion`, `bold`, `italic`, `underlined`, `strikethrough` or `obfuscated` updates the current variable. Reads use the first root component’s explicit settings. Defaults are `white`, `minecraft:default`, an empty insertion and `false` for boolean styles.\n\n`print(value)` sends text to all players. Displaying structured text built at runtime requires Minecraft 1.21.5 or later.\n\n```mcfpp\nvar label = Text.of(\"Claim reward\").color(\"gold\").bold()\n    .hover(Text.of(\"Click to fill in the command\")).suggestCommand(\"/trigger reward\")\nprint(label)\n```",
+      "tags": []
+    },
+    "s-140bbfe15b93c03b39d977fc7e3a3b1e7810eb2cbf9c72c48bd7309dea40a24f": {
+      "sourceHash": "575d581a36216a563d377be1e44bb09a3e9bab388a6c6ff3d2233165a6cb4471",
+      "markdown": "Joins parts in order, inserting the separator only between adjacent parts. Each part and separator keeps its style and interactions.",
+      "tags": [
+        {
+          "content": "Text components to join.",
+          "name": "param",
+          "subject": "parts"
+        },
+        {
+          "content": "Text to insert between adjacent parts.",
+          "name": "param",
+          "subject": "separator"
+        },
+        {
+          "content": "Joined text. An empty list yields `Text.empty()`.",
+          "name": "return"
+        }
+      ]
+    },
+    "s-473151104c5161eb45086fdfcd5f7f807e5e0646aeed813471a571a2e19b5c2a": {
+      "sourceHash": "8d4b58cb9cad1cd7ba5e0bf73ba1600fa272fdf7171ae921bdfe7fe9870b2a55",
+      "markdown": "Joins parts in order, preserving each part’s styles and interactions.",
+      "tags": [
+        {
+          "content": "Text components to join.",
+          "name": "param",
+          "subject": "parts"
+        },
+        {
+          "content": "Joined text. An empty list yields `Text.empty()`.",
+          "name": "return"
+        }
+      ]
     },
     "stdlib:mcfpp.lang:Text.empty(): text": {
       "sourceHash": "36066cbce1569489d300c4abfe720919941c7a6d8bf2322a8a7339171cb22bf1",

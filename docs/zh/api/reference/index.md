@@ -6,12 +6,14 @@
 
 调用示例见[标准库和 MNI 指南](../index)。
 
-- [mcfpp.lang](./mcfpp.lang.md)
-- [mcfpp.math](./mcfpp.math.md)
-- [mcfpp.minecraft](./mcfpp.minecraft.md)
-- [mcfpp.minecraft.entity](./mcfpp.minecraft.entity.md)
-- [mcfpp.minecraft.item](./mcfpp.minecraft.item.md)
-- [mcfpp.minecraft.other](./mcfpp.minecraft.other.md)
-- [mcfpp.minecraft.predicates](./mcfpp.minecraft.predicates.md)
-- [mcfpp.minecraft.resource](./mcfpp.minecraft.resource.md)
-- [mcfpp.minecraft.std](./mcfpp.minecraft.std.md)
+| 命名空间与函数 | 类型、字段与枚举 | 用法 |
+| --- | --- | --- |
+| [mcfpp.lang](./mcfpp.lang.md) | [查看声明](./mcfpp.lang.types.md) | [用回调计算奖励](../../quickstart/advanced/collections) |
+| [mcfpp.math](./mcfpp.math.md) | [查看声明](./mcfpp.math.types.md) | [计算位移与旋转](../../quickstart/minecraft/vectors) |
+| [mcfpp.minecraft](./mcfpp.minecraft.md) | [查看声明](./mcfpp.minecraft.types.md) | [管理记分项、队伍与时间](../stdlib/game) |
+| [mcfpp.minecraft.entity](./mcfpp.minecraft.entity.md) | [查看声明](./mcfpp.minecraft.entity.types.md) | [生成实体与保存状态](../../quickstart/minecraft/entity-templates) |
+| [mcfpp.minecraft.item](./mcfpp.minecraft.item.md) | [查看声明](./mcfpp.minecraft.item.types.md) | [物品数量与组件条件](./mcfpp.minecraft.item#itempredicate) |
+| [mcfpp.minecraft.other](./mcfpp.minecraft.other.md) | [查看声明](./mcfpp.minecraft.other.types.md) | [选择方块状态与区域命令](../../quickstart/minecraft/commands) |
+| [mcfpp.minecraft.predicates](./mcfpp.minecraft.predicates.md) | [查看声明](./mcfpp.minecraft.predicates.types.md) | [按方块条件替换](./mcfpp.minecraft.std#fillreplace) |
+| [mcfpp.minecraft.resource](./mcfpp.minecraft.resource.md) | [查看声明](./mcfpp.minecraft.resource.types.md) | [用物品 ID 发奖励](../../quickstart/minecraft/commands) |
+| [mcfpp.minecraft.std](./mcfpp.minecraft.std.md) | [查看声明](./mcfpp.minecraft.std.types.md) | [读取命令结果](../../quickstart/minecraft/commands) |

@@ -6,7 +6,7 @@ lastUpdated: true
 
 `mcfpp.toml` 中的 `version` 选择本次构建的 Minecraft Java 版目标。每次构建生成一个目标版本的数据包。
 
-当前本地 CLI 和 IDEA 的新工程默认目标为 `26.3`。已有工程按自己的 `version` 构建。 本站 [Playground](/zh/playground) 使用固定的浏览器目标 `1.21.8`。运行 [示例](/zh/examples/)时，请使用本地工具链。
+本地 CLI 和 IDEA 的新工程默认目标为 `26.3`。已有工程按自己的 `version` 构建。本站 [Playground](/zh/playground) 内置 MCFPP 0.1.0，游戏目标固定为 `26.3`。运行[示例工程](/zh/examples/)时，请使用本地 0.2.0 工具链。
 
 ```toml
 version = "26.3"
@@ -29,6 +29,7 @@ version = "26.3"
 ## 根据版本选择源码
 
 ```mcfpp
+@Run
 func main() {
 #if MC >= 26.3
     print("Number provider target")

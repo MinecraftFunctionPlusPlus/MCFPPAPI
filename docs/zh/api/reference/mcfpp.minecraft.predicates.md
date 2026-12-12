@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft.predicates
 
-[所有命名空间](./)
+[所有命名空间](./) · [类型、字段与枚举](./mcfpp.minecraft.predicates.types.md) · [按方块条件替换](./mcfpp.minecraft.std#fillreplace)
 
 用 `import mcfpp.minecraft.predicates:*` 导入这个命名空间。
 

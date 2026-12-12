@@ -13,6 +13,7 @@ func first(values: ImmutableList<int>): int {
     return values[0]
 }
 
+@Run
 func main() {
     var source = [2, 4, 6]
     var view = source as ImmutableList<int>
@@ -28,6 +29,7 @@ func main() {
 NBT 数组保存固定的整数种类，使用 `B`、`I` 或 `L` 标记。
 
 ```mcfpp
+@Run
 func main() {
     var bytes = [B; 1b, 2b, 3b]
     var numbers = [I; 10, 20, 30]
@@ -43,6 +45,7 @@ func main() {
 ## 遍历整数范围
 
 ```mcfpp
+@Run
 func main() {
     for (index: 1..3) {
         print(index)

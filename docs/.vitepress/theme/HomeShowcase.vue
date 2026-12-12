@@ -9,52 +9,55 @@ defineProps<{ chinese: boolean }>();
 const examples = [
   {
     color: "impulse",
-    title: "Impulse · Structured source",
-    titleZh: "Impulse · 结构化源码入口",
-    summary: "Model datapack state with data templates, generics and lambdas. Check types and NBT contracts at compile time.",
-    summaryZh: "用 data 结构体、泛型与 Lambda 编写高可读数据包源码，在入口阶段完成静态类型与 NBT 契约校验。",
-    file: "src/player_stats.mcfpp",
-    tag: "IMPULSE · STRUCTURAL ENTRY",
+    title: "Calculate a player’s power",
+    titleZh: "用数据模板计算战力",
+    summary: "PlayerStats starts with 20 health and level 5. Each level adds two points, so main prints 30. Change level to 6 to get 32.",
+    summaryZh: "PlayerStats 的默认生命值是 20，等级是 5。每级增加两点战力，运行 main 会打印 30。把等级改成 6，结果变为 32。",
+    file: "src/main/mcfpp/player_stats.mcfpp",
+    tag: "DATA",
     source: `${PREVIEW_STRUCTURE}
 
+@Run
 func main() {
-    var p = PlayerStats();
-    var power = p.hp + p.level * 2;
-    /tellraw @a {"text":"Effective Power: \${power}"}
+    var p = PlayerStats()
+    var power = p.hp + p.level * 2
+    print(power)
 }`,
-    output: "function playground:player_stats/_init_playerstats_0",
+    output: 'data modify storage mcfpp:system stack_frame prepend value {"p":{"hp":20,"level":5}}',
   },
   {
     color: "chain",
-    title: "Chain · O2 and cross-version builds",
-    titleZh: "Chain · O2 优化与跨版本链",
-    summary: "Use #if and O2 constant folding to select version-specific code, inline calls and remove excess scoreboard work.",
-    summaryZh: `通过 #if MC >= ${minecraftTarget} 与 O2 常量折叠管线，一份源码按目标版本自动裁剪、内联并消除冗余记分板操作。`,
-    file: "src/reward.mcfpp",
-    tag: "CHAIN · CROSS-VERSION & O2",
-    source: `func main() {
-    #if MC >= ${minecraftTarget}
-        /give @s diamond_sword[custom_name={text:"Blade"}]
-    #else
-        /give @s diamond_sword
-    #endif
+    title: "Choose a reward for each version",
+    titleZh: "按目标版本发放奖励",
+    summary: "The compiler selects a branch from the version in mcfpp.toml. Run main as a player on 26.3 for two apples. Build for 26.2 to get one.",
+    summaryZh: "编译器依据 mcfpp.toml 的 version 选择分支。以玩家身份运行 main，26.3 版发两个苹果。将目标改成 26.2 再构建，奖励就变成一个。",
+    file: "src/main/mcfpp/reward.mcfpp",
+    tag: "#IF",
+    source: `@Run
+func main() {
+#if MC >= ${minecraftTarget}
+    /give @s minecraft:apple 2
+#else
+    /give @s minecraft:apple 1
+#endif
 }`,
-    output: 'give @s diamond_sword[custom_name={text:"Blade"}]',
+    output: "give @s minecraft:apple 2",
   },
   {
     color: "repeat",
-    title: "Repeating · Vanilla output and MNI",
-    titleZh: "Repeating · 原版输出与 MNI 沙盒",
-    summary: "Use Kotlin MNI to emit expressions and vanilla commands at compile time. Try generated datapacks in the browser with WasmGC and DSB.",
-    summaryZh: "借助 Kotlin MNI 在编译期生成查找表与原生命令，并通过 TeaVM WasmGC + DSB 沙盒在浏览器中即时验证运行结果。",
-    file: "src/math_mni.mcfpp",
-    tag: "REPEATING · MNI & VANILLA EMIT",
-    source: `func answer(): int = showcase.mni.ShowcaseMacros.answer
+    title: "Call Kotlin at build time",
+    titleZh: "在编译期调用 Kotlin",
+    summary: "Add the Answers provider from the MNIFunction guide to an MNI project. It supplies 42 during compilation. The world runs the generated tellraw command.",
+    summaryZh: "在 MNI 工程中加入 MNIFunction 教程里的 Answers 提供者。编译时由 Kotlin 返回 42，游戏中执行生成的 tellraw 命令。",
+    file: "src/main/mcfpp/answer.mcfpp",
+    tag: "MNI",
+    source: `func answer(): int = example.mni.Answers.answer
 
+@Run
 func main() {
     print(answer())
 }`,
-    output: 'tellraw @a {"text":"42"}',
+    output: 'tellraw @a "42"',
   },
 ] as const;
 
@@ -65,8 +68,8 @@ const selected = ref(0);
   <section class="prototype-features" aria-labelledby="showcase-title">
     <div class="feature-controls">
       <div>
-        <div class="feature-kicker">IMPULSE · CHAIN · REPEATING</div>
-        <h2 id="showcase-title">{{ chinese ? "三色即管线，一色一职责" : "Three colors. Three stages." }}</h2>
+        <div class="feature-kicker">MCFPP 0.2.0 · MC {{ minecraftTarget }}</div>
+        <h2 id="showcase-title">{{ chinese ? "从源码到游戏命令" : "From source to commands" }}</h2>
       </div>
       <div class="focus-list">
         <button
@@ -94,7 +97,9 @@ const selected = ref(0);
           :key="example.color"
           class="focus-summary"
           :aria-hidden="i !== selected"
-        >{{ chinese ? example.summaryZh : example.summary }}</p>
+        >{{ chinese ? example.summaryZh : example.summary }}
+          <a v-if="example.color === 'repeat' && i === selected" class="mni-guide" :href="chinese ? '/zh/api/annotation/mnifunction.html' : '/en/api/annotation/mnifunction.html'">{{ chinese ? "查看 Kotlin 代码" : "View Kotlin code" }}</a>
+        </p>
       </div>
     </div>
     <div id="feature-preview" class="feature-preview nv-panel">
@@ -111,7 +116,7 @@ const selected = ref(0);
         </div>
         <CodeWell :code="example.source" :label="example.file" language="mcfpp" />
         <div class="feature-emit nv-slot">
-          <span>EMITTED</span>
+          <span>{{ chinese ? "命令节选" : "EXCERPT" }}</span>
           <HighlightedCode :code="example.output" language="mcfunction" />
         </div>
       </div>
@@ -169,6 +174,7 @@ const selected = ref(0);
 .focus-title { display: flex; align-items: center; gap: 8px; font: 600 18px/28px var(--font-display); letter-spacing: -.03em; }
 .focus-details { display: grid; margin-top: 10px; padding-inline-start: 56px; }
 .focus-summary { grid-area: 1 / 1; font-size: 14px; line-height: 1.625; color: var(--ink-2); }
+.mni-guide { color: var(--vp-c-brand-1); text-decoration: underline; }
 .feature-preview {
   grid-column: span 7;
   display: grid;

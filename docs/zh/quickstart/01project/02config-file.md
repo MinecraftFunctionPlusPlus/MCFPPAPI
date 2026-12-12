@@ -63,10 +63,29 @@ mcfpp --project ./hello build
 >[!NOTE]
 > `--dump-ir=inspect` 将会把 IR 写入 `build/inspect/`。参见[构建产物与 IR](./04build-and-ir)。
 
-## 依赖和 MNI
+## 选择产物与运行时检查
 
->[!WARNING]
-> 依赖管理系统目前处于早期测试中。
+默认同时生成数据包和库。下面的配置只需要数据包，并启用两种检查。把前两行放在 `mcfpp.toml` 的第一个表之前，在文件末尾添加 `[behavior]`。已有同名表时直接把字段放进去。
+
+```toml
+noDatapack = false
+noMcLib = true
+
+[behavior]
+checkedNbtPath = true
+checkedMath = true
+```
+
+只[导出库](../08library/02export-library)时，设置 `noDatapack = true`、`noMcLib = false`。构建数据包时才检查入口。
+
+| 默认关闭的选项 | 何时开启 | 临时覆盖 |
+| --- | --- | --- |
+| `checkedNbtPath` | 将动态字符串接在已有地址后，片段可能以 `[` 或 `{` 开头。运行时选择分隔符，空片段视为无效地址。已知索引也可直接用[类型化访问](../minecraft/projections) | `--checked-nbt-path` |
+| `checkedMath` | 需要检查旧版本的动态整数除零，或 26.3 的开方、浮点幂等运算的定义域 | `--checked-math` |
+
+用 `mcfpp build --no-checked-math` 只关闭这次构建的算术检查。编译期已知的 NBT 路径仍会校验。
+
+## 依赖和 MNI
 
 在 `mcfpp-packages.json` 中声明 MCFPP 库和 JVM 依赖。CLI 更新 `mcfpp.lock` 和 MNI 工程的 `mcfpp-mni.lock`。将配置、依赖声明和锁文件提交到版本库。
 

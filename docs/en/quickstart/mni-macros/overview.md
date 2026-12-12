@@ -63,6 +63,7 @@ func addOne(value: int): int = example.macros.ScoreMacros.addOne
 The CLI automatically loads its provider output. Load standalone JARs through `jars` in `mcfpp.toml`. `@MNIMacro` describes the JVM implementation. Each callable macro needs a source declaration; `injectedBy` does not expose macros automatically.
 
 ```mcfpp
+@Run
 func main() {
     external score: int = 10
     print(addOne(score))

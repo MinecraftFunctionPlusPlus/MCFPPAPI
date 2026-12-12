@@ -13,6 +13,7 @@ func first(values: ImmutableList<int>): int {
     return values[0]
 }
 
+@Run
 func main() {
     var source = [2, 4, 6]
     var view = source as ImmutableList<int>
@@ -28,6 +29,7 @@ func main() {
 NBT arrays contain a specific integer kind. Use the `B`, `I`, or `L` marker.
 
 ```mcfpp
+@Run
 func main() {
     var bytes = [B; 1b, 2b, 3b]
     var numbers = [I; 10, 20, 30]
@@ -43,6 +45,7 @@ The corresponding types are `ByteArray`, `IntArray`, and `LongArray`. Use these 
 ## Iterate over an integer range
 
 ```mcfpp
+@Run
 func main() {
     for (index: 1..3) {
         print(index)

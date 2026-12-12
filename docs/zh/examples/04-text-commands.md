@@ -3,6 +3,7 @@
 `rewardLabel` 组合金色名称、绿色分数、悬停说明和点击建议。`Text.translatable` 接收翻译键、参数列表和后备字符串。接下来的命令块把同一个 MCFPP 变量写入 Minecraft 计分板。
 
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib
+@Run
 func main() {
     var points = 25
     print(rewardLabel("任务奖励", points))

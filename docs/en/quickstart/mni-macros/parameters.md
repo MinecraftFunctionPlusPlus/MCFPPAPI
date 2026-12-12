@@ -94,6 +94,7 @@ func applyDamage(health: ScoreRef, amount: int) {
     }
 }
 
+@Run
 func main() {
     /scoreboard objectives add hp dummy
     /scoreboard players set #health hp 100
@@ -109,6 +110,7 @@ An NBT entry uses `normalParams = ["NBTRef<int>", "int"]` and `Value<NBTRefT<Int
 
 ```mcfpp
 func damageNbt(health: NBTRef<int>, amount: int): void = example.mnidamage.KotlinDamageMacro.damageNbt
+@Run
 func main() {
     damageNbt(nbtStorageRef<int>("example:health", "normal.hp"), 30)
 }

@@ -25,6 +25,7 @@ data Checkpoint {
     }
 }
 
+@Run
 func main() {
     var checkpoint = Checkpoint("Spawn", Position(10, 20))
     print(checkpoint.position.x)
@@ -40,6 +41,7 @@ func main() {
 沿着同一条路径写入新值。例如，把第一段代码中的 `main` 改成下面这样。
 
 ```mcfpp
+@Run
 func main() {
     var spawn = Checkpoint("Spawn", Position(10, 20))
     var exit = spawn

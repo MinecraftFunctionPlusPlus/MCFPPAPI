@@ -15,7 +15,7 @@ The CLI manages MCFPP builds; Gradle compiles and tests MNI Kotlin/JVM sources. 
 | `.mcfpp/gradle` | Generated Gradle project |
 | `build/.mcfpp/mni` | MNI build output |
 
-The current default Kotlin/JVM plugin is 2.4.10. The JDK and bytecode target are 21. IDEA synchronization uses the project-root source directories and resolved dependencies.
+MCFPP 0.2.0 uses Gradle 9.2.1, Kotlin/JVM 2.4.10 and JDK 25 with a bytecode target of 25. IDEA synchronizes the source directories and resolved dependencies of the project.
 
 ## Dependencies and extensions
 

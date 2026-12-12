@@ -6,12 +6,14 @@ These signatures come from the standard library built for Minecraft 26.3. Each p
 
 See the [API guides](../index) for examples.
 
-- [mcfpp.lang](./mcfpp.lang.md)
-- [mcfpp.math](./mcfpp.math.md)
-- [mcfpp.minecraft](./mcfpp.minecraft.md)
-- [mcfpp.minecraft.entity](./mcfpp.minecraft.entity.md)
-- [mcfpp.minecraft.item](./mcfpp.minecraft.item.md)
-- [mcfpp.minecraft.other](./mcfpp.minecraft.other.md)
-- [mcfpp.minecraft.predicates](./mcfpp.minecraft.predicates.md)
-- [mcfpp.minecraft.resource](./mcfpp.minecraft.resource.md)
-- [mcfpp.minecraft.std](./mcfpp.minecraft.std.md)
+| Namespace and functions | Types, fields and enums | Usage |
+| --- | --- | --- |
+| [mcfpp.lang](./mcfpp.lang.md) | [Declarations](./mcfpp.lang.types.md) | [Calculate rewards with list callbacks](../../quickstart/advanced/collections) |
+| [mcfpp.math](./mcfpp.math.md) | [Declarations](./mcfpp.math.types.md) | [Compute movement and rotation](../../quickstart/minecraft/vectors) |
+| [mcfpp.minecraft](./mcfpp.minecraft.md) | [Declarations](./mcfpp.minecraft.types.md) | [Manage objectives, teams and time](../stdlib/game) |
+| [mcfpp.minecraft.entity](./mcfpp.minecraft.entity.md) | [Declarations](./mcfpp.minecraft.entity.types.md) | [Summon entities and store state](../../quickstart/minecraft/entity-templates) |
+| [mcfpp.minecraft.item](./mcfpp.minecraft.item.md) | [Declarations](./mcfpp.minecraft.item.types.md) | [Item counts and component tests](./mcfpp.minecraft.item#itempredicate) |
+| [mcfpp.minecraft.other](./mcfpp.minecraft.other.md) | [Declarations](./mcfpp.minecraft.other.types.md) | [Choose block states and region commands](../../quickstart/minecraft/commands) |
+| [mcfpp.minecraft.predicates](./mcfpp.minecraft.predicates.md) | [Declarations](./mcfpp.minecraft.predicates.types.md) | [Filter blocks for replacement](./mcfpp.minecraft.std#fillreplace) |
+| [mcfpp.minecraft.resource](./mcfpp.minecraft.resource.md) | [Declarations](./mcfpp.minecraft.resource.types.md) | [Give a reward by item ID](../../quickstart/minecraft/commands) |
+| [mcfpp.minecraft.std](./mcfpp.minecraft.std.md) | [Declarations](./mcfpp.minecraft.std.types.md) | [Read command results](../../quickstart/minecraft/commands) |

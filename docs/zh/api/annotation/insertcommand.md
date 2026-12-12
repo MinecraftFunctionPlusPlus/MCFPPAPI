@@ -11,13 +11,14 @@ package example.mni
 
 import top.mcfpp.annotations.InsertCommand
 import top.mcfpp.annotations.MNIFunction
+import top.mcfpp.mni.NativeCallContext
 import top.mcfpp.model.function.Function
 
 object MarkedMessages {
     @JvmStatic
     @InsertCommand
     @MNIFunction
-    fun ready() {
+    fun ready(context: NativeCallContext) {
         Function.addCommand("say Ready")
     }
 }

@@ -32,6 +32,7 @@ After registration, source code can use the annotation and call the generated me
 @Answer
 data Reward {}
 
+@Run
 func main() {
     var reward = Reward()
     print(reward.answer())

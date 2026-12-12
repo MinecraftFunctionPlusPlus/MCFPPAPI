@@ -27,6 +27,7 @@ func showScore(box: Box<int>) {
     print(box.read())
 }
 
+@Run
 func main() {
     var score = Box<int>(10)
     var label = Box<string>("Ready")

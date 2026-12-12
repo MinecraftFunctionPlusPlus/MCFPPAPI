@@ -1,43 +1,43 @@
----
-lastUpdated: true
----
-
 # MNIFunction
 
-`top.mcfpp.annotations.MNIFunction` describes a native Kotlin/JVM MNI entry invoked during compilation.
+`top.mcfpp.annotations.MNIFunction` describes a native method invoked during compilation. In MCFPP 0.2.0 the method must be public and static, return JVM `void` and take exactly one `top.mcfpp.mni.NativeCallContext`.
 
 ```kotlin api=kotlin-mni
+package example.mni
+
 import top.mcfpp.annotations.MNIFunction
 import top.mcfpp.core.lang.MCInt
-import top.mcfpp.util.ValueWrapper
+import top.mcfpp.mni.NativeCallContext
 
-object Arithmetic {
+object Answers {
     @JvmStatic
-    @MNIFunction(normalParams = ["int", "int"], returnType = "int")
-    fun add(left: MCInt, right: MCInt, result: ValueWrapper<MCInt>) {
-        result.set(left.plus(right) as MCInt)
+    @MNIFunction(returnType = "int")
+    fun answer(context: NativeCallContext) {
+        context.publishResult(MCInt(42))
     }
 }
 ```
 
-Inputs use `Var` subclasses. Wrapper ABI order is readonly parameters, ordinary parameters, optional receiver, then the non-void result wrapper. The Kotlin method returns Unit/JVM void and supplies its MCFPP result through `result.set(value)`.
+```mcfpp
+func answer(): int = example.mni.Answers.answer
 
-| Field | Default | Meaning |
-| --- | --- | --- |
-| `readOnlyParams` | `[]` | Readonly parameter types |
-| `normalParams` | `[]` | Ordinary parameter types |
-| `caller` | `"void"` | Receiver type marker |
-| `returnType` | `"void"` | MCFPP result type |
-| `override` | `false` | Inherited override |
-| `genericType` | `[]` | Generic type parameter names |
-| `tag` | `[]` | Additional tags |
-| `identifier` | `""` | Registered name; empty uses the JVM method name |
-| `returnsConstWhenArgsConst` | `false` | Constant-result property for constant inputs |
+@Run
+func main() {
+    print(answer())
+}
+```
 
-The annotation is retained at runtime. Entries must be public and static; Kotlin object/companion methods use `@JvmStatic`. Explicit MCFPP declarations define the source interface. Defaults are not converted automatically. See [native parameters and results](/en/quickstart/11mni/02mni-framework-implementation).
+Build in a project with MNI enabled. The entry prints `42`. `returnType` describes the MCFPP result and `publishResult` supplies the value. A function returning `void` in MCFPP can emit commands directly.
 
-## NativeCallContext
+| Field | Purpose |
+| --- | --- |
+| `readOnlyParams` | Types of the readonly arguments inside angle brackets |
+| `normalParams` | Ordinary parameter types |
+| `parameterNames` | Public names matching `normalParams` in order. Generated if omitted |
+| `caller` | Member receiver type, default `void` |
+| `returnType` | Source result type, default `void` |
+| `genericType` | Generic parameter names |
+| `identifier` | Registration name. Defaults to the JVM method name |
+| `override` · `tag` | Member override and tags |
 
-An alternative entry accepts only `NativeCallContext`, which provides arguments, the receiver, and result publication. The method still returns Unit/JVM void. Property entries also use this form; see [MNIAccessor](./mniaccessor) and [MNIMutator](./mnimutator).
-
-Structured macros use the separate [MNIMacro](./mnimacro) protocol and [Kotlin DSL](../kotlin-dsl).
+`context.argument(i)` indexes readonly arguments first, then ordinary ones. See [native arguments and results](/en/quickstart/11mni/02mni-framework-implementation), [MNIAccessor](./mniaccessor) and [MNIMutator](./mnimutator). [MNIMacro](./mnimacro) uses `MacroContext` and typed wrappers.

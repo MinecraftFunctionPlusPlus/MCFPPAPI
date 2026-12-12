@@ -1,5 +1,12 @@
 // Reader-facing translations of standard library source documentation.
 export const zh = {
+  "Keeps the elements for which the predicate returns true, in their original order.": "按原顺序保留使谓词返回 true 的元素。",
+  "Combines the initial value with each element in order. An empty list returns the initial value.": "从初值开始按顺序合并各项。空列表返回初值。",
+  "Transforms each element in order and returns a new list of the results.": "依次转换元素，返回结果组成的新列表。",
+  "Prepares reusable interpolation data for several samples of the same rotation.": "为同一段旋转预先计算可重复使用的插值参数。",
+  "Interpolates along the shorter rotation and accepts progress outside [0, 1].": "沿较短的旋转路径插值。进度可以超出 [0, 1]。",
+  "Evaluates the prepared rotation at any progress, including extrapolation.": "按进度计算预处理过的旋转，支持外插。",
+  "Declares a pool with stable identity. Initialize its carrier location from a load hook.": "用固定 ID 声明实体任务池。在加载函数中初始化载体位置。",
   "Creates a text component that displays the receiver value.": "把当前值转换为文本组件。",
   "Tests whether the receiver contains the supplied element.": "列表包含给定元素时返回 `true`。",
   "Returns the first matching zero-based index, or -1 when the element is absent.": "返回首次匹配的索引，从 0 开始。找不到时返回 `-1`。",
@@ -261,6 +268,14 @@ export const zh = {
 }
 
 export const en = {
+  "源地址有可读值时，从相同目标类型的另一个 NBT 引用复制。": "Copies a readable value from another NBT reference of the same target type. A missing source leaves the destination intact.",
+  "移除显式 NBT 地址上的数据。路径缺失时保留当前状态。": "Removes data at this NBT address. A missing path has no effect.",
+  "把 E 写入该 NBT 地址。": "Writes a value of the referenced type at this NBT address.",
+  "NBTRef 的读取入口，成功时在调用点的执行上下文传入 E。": "Reads once. On success, calls the callback in the current execution context with a snapshot and returns true.",
+  "把整数写入该计分板地址。": "Writes the integer to this score.",
+  "ScoreRef 的读取入口，存在分数时在调用点的执行上下文传入 int。": "Reads once. If a score exists, calls the callback with its integer value in the current context and returns true. A score of zero counts as success.",
+  "返回向量的欧几里得长度（float）。要求 Minecraft 26.3 或更高版本。": "Returns the Euclidean length as a float. Requires Minecraft 26.3 or later.",
+  "返回已有的文本组件，保留其样式和交互。`${表达式}` 插值会调用此方法。": "Returns the existing text component with its styles and interactions. Text interpolation calls this method.",
   "把五段十六进制文本解析成 UUID。各段之间使用连字符。": "Parses a UUID from five hexadecimal groups separated by hyphens.",
   "从 Minecraft 的四整数数组创建 UUID。数组按 Minecraft NBT 中的 UUID 顺序排列。": "Creates a UUID from four integers in Minecraft's NBT UUID order.",
   "拼接两个字符串，保留引号、反斜杠与 UTF-16 内容。也可调用 left.contact(right)。": "Concatenates two strings, preserving quotes, backslashes, and UTF-16 content. You can also call `left.contact(right)`.",
@@ -351,6 +366,7 @@ export const en = {
 }
 
 export const clarifiedZh = {
+  "ScoreRef 的读取入口，存在分数时在调用点的执行上下文传入 int。": "读取一次分数。存在时在当前上下文调用回调并返回 true。零分也算读取成功。",
   "截取从起始索引到结束索引之间的内容，包含起点。索引超出字符串时取最近边界。": "返回从起始索引到结束索引之前的内容。索引超出字符串时取最近边界。",
   "返回反余弦，单位为弧度；要求 -1 <= x <= 1。": "返回反余弦，单位为弧度。输入范围为 `-1` 到 `1`，包含两端。",
   "返回反正弦，单位为弧度；要求 -1 <= x <= 1。": "返回反正弦，单位为弧度。输入范围为 `-1` 到 `1`，包含两端。",

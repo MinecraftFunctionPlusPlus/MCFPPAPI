@@ -15,6 +15,7 @@ func addBonus<bonus: int>(score: int): int {
     return score + bonus
 }
 
+@Run
 func main() {
     external score: int = 10
     print(addBonus<5>(score))
@@ -44,13 +45,14 @@ func addBonus<bonus: int>(score: int): int {
     return score + bonus
 }
 
+@Run
 func main() {
-    var extra = 2
+    const extra = 2
     print(addBonus<BASE_BONUS + extra>(10))
 }
 ```
 
-At this call, `BASE_BONUS + extra` is known to be `7`. The result is `17`. `extra` uses `var`, but the compiler still knows its value at this point.
+At this call, `BASE_BONUS + extra` is known to be `7`. The result is `17`. Both operands use `const`. Changing `extra` to `var` here triggers `ReadOnly argument should be concrete`. Use an ordinary parameter for a bonus that changes at runtime.
 
 Use ordinary parameters for game reads, runtime function inputs, and `external` variables. Readonly arguments must be known during compilation. They determine the prepared implementation.
 
@@ -75,6 +77,7 @@ data Reward<bonus: int> {
     }
 }
 
+@Run
 func main() {
     var small = Reward<5>()
     var large = Reward<20>()

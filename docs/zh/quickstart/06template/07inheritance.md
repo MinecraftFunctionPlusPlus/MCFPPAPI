@@ -18,6 +18,7 @@ data Marker: Position, Named {
 
 func label(value: { name: string }): string { return value.name }
 
+@Run
 func main() {
     var marker = Marker.new(3, 4, "spawn")
     print(label(marker))

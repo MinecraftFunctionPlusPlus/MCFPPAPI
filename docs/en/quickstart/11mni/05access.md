@@ -12,12 +12,13 @@ A native entry can append commands during compilation. This `ready()` entry make
 package example.mni
 
 import top.mcfpp.annotations.MNIFunction
+import top.mcfpp.mni.NativeCallContext
 import top.mcfpp.model.function.Function
 
 object Messages {
     @JvmStatic
     @MNIFunction
-    fun ready() {
+    fun ready(context: NativeCallContext) {
         Function.addCommand("say MNI is ready")
     }
 }
@@ -28,6 +29,7 @@ object Messages {
 ```mcfpp
 func ready() = example.mni.Messages.ready
 
+@Run
 func main() {
     ready()
 }

@@ -1,45 +1,55 @@
----
-lastUpdated: true
----
+# 变量与类型
 
-# 变量
-
-`var` 声明可重新赋值的变量，类型写在名称后面。
+用 `var` 记录会变化的值，`const` 保存编译时已知的配置，需要游戏中的存储位置时使用 `external`。类型放在名称之后，初值能确定类型时可以省略。
 
 ```mcfpp
-func main() {
-    var lives: int = 3      // 显式声明类型
-    var bonus = 2           // 隐式推断类型
-    var missing             // [!code error] // 无法推断类型，报错
-    const maxLives = 10
-    external score: int = 0
+typealias int as Points
 
+@Run
+func main() {
+    const limit = 10
+    var lives: Points = 3
+    var bonus = 2
+    external score: int = 0
     lives += bonus
-    score += lives
+    if lives <= limit { score += lives }
     print(score)
 }
 ```
 
-## 常用类型
+`Points` 是 `int` 的别名。`bonus` 推断为 `int`。生命值从 3 增至 5，未超过 10，所以打印 `5`。`external` 要求生成真实的运行时读写。要与约定名称的计分板共享数据，用 [`ScoreRef`](./06references)。
 
-| 类型 | 用途 | 示例 |
+## 选择类型
+
+| 需要保存 | 类型 | 示例 |
 | --- | --- | --- |
-| `int` | 整数与计分板运算 | `42` |
-| `float` | 浮点运算 | `1.5` |
-| `bool` | 条件 | `true` |
-| `string` | 字符串 | `"hello"` |
-| `text` | Minecraft 聊天文本 | `"hello"` |
-| `nbt` | 任意 NBT 数据 | `{count: 2}` |
-| `list<T>` | 有序元素 | `[1, 2, 3]` |
-| `dict<T>` | 字符串键和值 | `{red: 1, blue: 2}` |
-| `map<T>` | 可列出键的映射 | 见 [Map](../05nbt/04map) |
-| `entity` | 游戏实体 | 通过实体接口获取 |
-| `selector` | Minecraft 选择器 | `@a` |
+| 整数、浮点、条件 | `int` · `float` · `bool` | `42` · `1.5f` · `true` |
+| 原生 NBT 数字 | `byte` · `short` · `long` · `double` | `1b` · `2s` · `3L` · `4.5d` |
+| 普通文本、聊天组件 | `string` · `text` | `"hello"` · [`Text.of("hello")`](/zh/api/stdlib/text) |
+| 有序或按键存储 | `list<int>` · `dict<int>` · `map<int>` | `[1, 2]` · `{ red: 1 }` · [Map](../05nbt/04map) |
+| 结构和原始标签 | `{ x: int }` · `nbt` | `{ x: 3 }` |
+| 目标与位置 | `selector` · `entity` · `pos3` | `@a` · `entityByName("Alex")` · `~ ~1 ~` |
+| 位移 | `ivec3` · `fvec3` | [`ivec3(1, 0, 0)`](../minecraft/vectors) |
+| 可选的数值 | `int?` | [`var delay: int? = null`](../advanced/nullable) |
+| 行为 | `(int) -> int` | [`{ it * 2 }`](../04function/05lambda) |
 
-使用 [`data`](../06template/01define) 定义自己的字段类型。使用 [`ScoreRef` 与 `NBTRef<T>`](./06references) 保存游戏中数据的地址。
+`int` 可提升为 `float`。把小数转成整数或把 `short` 用于计算时，先用 [`toInt` 等转换函数](../advanced/conversions)。`as` 选择访问视图。要表示一个有名字的结构，用 [`data`](../06template/01define)。
 
-## const 与 external
+## 初始化与复制
 
-`const` 允许一次赋值，适合配置值和固定的地址引用。`const` 变量一般不会进入游戏内部的运行时储存（比如计分板和nbt）中。
+```mcfpp
+@Run
+func main() {
+    const defaults = { lives: 3 }
+    var player = defaults
+    player.lives -= 1
+    print(player.lives)
+    print(defaults.lives)
+}
+```
 
-`external` 要求强制使用运行时存储。上例中的 `score` 即使初始值为 `0`，后续运算也按运行时值处理，不会进行常量折叠优化。
+输出 `2`、`3`。普通赋值复制值。`const` 要求完整的编译期初值，约束也覆盖字段和下标。复制到独立 `var` 后可修改普通字段。模板自身声明的常量字段仍受保护。
+
+`var count` 缺少类型和初值，编译器无法推断。写成 `var count = 0`，或声明 `var count: int` 并在所有可达分支中赋值后再读取。需要表达缺失时，声明 `var count: int?`。
+
+`object` 是公共上层类型，只能访问其声明的成员。`any` 在实际类型唯一已知时可使用该类型的操作，来源不确定时要显式选择视图。`nbt` 表示原始标签。需要区分有限的几种记录时，用[联合类型与守卫](../advanced/guards)。

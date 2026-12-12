@@ -23,10 +23,11 @@ entity StoneDisplay: BlockDisplay {
     }
 }
 
+@Run
 func main() {
     var template = StoneDisplay({data: {example: 1}})
     template.initialCount = 20
-    var first = template.summon()
+    var first = template.summon({})
     var second = template.summon({block_state: {Name: "minecraft:granite"}})
     first.consume()
     print(first.count)
@@ -43,7 +44,7 @@ func main() {
 | 声明 | 从哪里访问 | 用途 |
 | --- | --- | --- |
 | `var`、`const` | 模板，如 `template.initialCount` | 保存生成时使用的配置 |
-| `func` | 模板，如 `template.summon()` | 准备配置或生成实体 |
+| `func` | 模板，如 `template.summon({})` | 准备配置或生成实体 |
 | `entity var`、`entity const` | 实体引用，如 `first.count` | 在实体的 `data` NBT 中保存数据 |
 | `entity func` | 实体引用，如 `first.consume()` | 以这个实体为执行者运行方法 |
 
@@ -53,7 +54,7 @@ func main() {
 
 `stoneData` 把传入的 NBT 合并到默认配置里。遇到同名字段时，`merge` 使用右侧的值。两侧都是 NBT 对象时，`merge` 继续合并其中的字段。
 
-`summon()` 使用模板保存的配置。需要为单次生成调整配置时，把 NBT 直接传给 `summon`，例如上面的花岗岩。它先复制生成配置，再初始化实体字段，最后合并传入的 NBT。需要额外的生成步骤时，可以写一个普通模板方法，在其中调用 `this.summon(...)`。
+`summon({})` 使用模板保存的配置。需要为单次生成调整配置时，把 NBT 直接传给 `summon`，例如上面的花岗岩。它先复制生成配置，再初始化实体字段，最后合并传入的 NBT。需要额外的生成步骤时，可以写一个普通模板方法，在其中调用 `this.summon(...)`。
 
 ## 保存和找回引用
 

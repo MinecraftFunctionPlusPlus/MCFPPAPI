@@ -6,7 +6,7 @@ lastUpdated: true
 
 `version` in `mcfpp.toml` selects the Minecraft Java Edition target. Each build produces a datapack for one target.
 
-New projects in the current local CLI and IDEA plugin default to `26.3`. Existing projects use their configured `version`. The site’s [Playground](/en/playground) uses a fixed browser target of `1.21.8`. Run the [26.3 examples](/en/examples/) with the local toolchain.
+New projects in the local CLI and IDEA plugin default to `26.3`. Existing projects use their configured `version`. The [Playground](/en/playground) bundles MCFPP 0.1.0 with a fixed game target of `26.3`. Run the [example projects](/en/examples/) with the local 0.2.0 toolchain.
 
 ```toml
 version = "26.3"
@@ -36,6 +36,7 @@ The target selects pack metadata and command capabilities. Each API still needs 
 ## Select source by version
 
 ```mcfpp
+@Run
 func main() {
 #if MC >= 26.3
     print("Number provider target")

@@ -16,6 +16,7 @@ func addBonus(score: int): int {
     return score + 5
 }
 
+@Run
 func main() {
     print(addBonus(10))
 }
@@ -26,6 +27,28 @@ One space after `///` separates the marker from content. Further indentation and
 Describe parameter units, boundaries, and results for functions. Describe field meanings for templates. For MNI, explain compilation work and the generated game behavior.
 
 Use ordinary `//` comments for implementation details. Use `///` for information that helps callers.
+
+## Document parameters and link overloads
+
+```mcfpp
+/// Sum two rounds. See [total(int, int)].
+/// @param base Points from the first round.
+/// @param bonus Points from the second round.
+/// @return Combined points before applying a cap.
+/// @since 1.0.0
+func total(base: int, bonus: int): int {
+    return base + bonus
+}
+```
+
+Place the comment before the declaration's annotations. Start each tag on a new line with `@` after the description. Later lines continue that tag. Code blocks preserve literal `@` characters. Match the parameter names in the declaration. Link a type with `[Counter]`, a method with `[Counter.read()]` or a qualified name with `[demo:Counter.read()]`. Supply parameter types for overloads. Ambiguous references remain text and produce a warning.
+
+| What to describe | Tags |
+| --- | --- |
+| Arguments, requirements and results | `@param` · `@receiver` · `@return` · `@throws` |
+| Data model and context | `@property` · `@constructor` · `@base` · `@context` |
+| Examples and related declarations | `@sample` · `@see` |
+| Versions, deprecation and authorship | `@since` · `@version` · `@deprecated` · `@author` |
 
 ## API documentation in code blocks
 
@@ -65,6 +88,11 @@ The example source lives in `examples/documentation` in the MCFPP repository. Se
 ```sh
 mcfpp doc
 mcfpp doc --format json --include-private --output api
+mcfpp doc --format both --include-dependencies --output api
 ```
+
+By default the export includes public declarations and `protected` members of the project. The last command includes loaded dependencies in `api/`. Select `html`, `json` or `both` with `--format`. A successful export of a single format removes the other generated format from the same directory.
+
+`doc` checks declarations, types, annotations and inheritance. Unfinished function implementations can wait. Syntax and declaration errors stop the export and preserve the last successful output. Use `mcfpp build` to check the implementation.
 
 The first command writes `build/docs/index.html` and `build/docs/docs.json` by default. Open the HTML to browse and search offline. `--include-private` includes private declarations and a relative `--output` path starts at the project root. Document your contract with `/// @param` and `/// @return`. Both IDE hovers and exported docs use these comments. Practise cross-file navigation in [example 11](../../examples/11-editor-tour).

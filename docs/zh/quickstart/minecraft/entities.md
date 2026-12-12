@@ -7,6 +7,7 @@ lastUpdated: true
 用选择器、玩家名称或 UUID 来指定要操作的实体。要生成实体并记录它自己的数据，见[实体模板](./entity-templates)。
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     var players = @a
     var alex = entityByName("Alex")
@@ -22,6 +23,7 @@ func main() {
 `withPosCtx` 在每个目标的位置调用一次回调。命令使用目标的位置、朝向和维度，`@s` 仍指向原来的执行者。
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     @a.withPosCtx { ctx ->
         /particle minecraft:flame ~ ~1 ~ 0 0 0 0 1
@@ -36,6 +38,7 @@ func main() {
 `withEntityCtx` 切换执行者。位置沿用调用处的位置。
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     @a.withEntityCtx { ctx ->
         /say Hello
@@ -50,6 +53,7 @@ func main() {
 `onPassengers` 获取直接乘客。其他关系包括 `onVehicle`、`onOrigin`、`onOwner`、`onController`、`onLeasher`、`onTarget` 和 `onAttacker`。这些关系需要 Minecraft 1.19.4 或更新版本。
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     @s.withPosCtx { origin ->
         origin.onPassengers { passenger ->
@@ -83,6 +87,7 @@ func atCheckpoint() {
     /say checkpoint
 }
 
+@Run
 func main() {
     withPosCtx(~ ~1 ~) { space -> atCheckpoint() }
 }

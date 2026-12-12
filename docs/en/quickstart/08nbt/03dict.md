@@ -7,6 +7,7 @@ lastUpdated: true
 `dict<T>` maps string keys to values of one type. It stores content in an NBT compound.
 
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib symbols=mcfpp.lang:print,mcfpp.lang:dict.containsKey,mcfpp.lang:dict.remove,mcfpp.lang:dict.size,mcfpp.lang:dict.merge
+@Run
 func main() {
     var rewards: dict<int> = {daily: 10, weekly: 50}
     rewards["bonus"] = 5

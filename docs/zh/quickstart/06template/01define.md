@@ -21,6 +21,7 @@ data Reward {
     }
 }
 
+@Run
 func main() {
     var reward = Reward.new(10, "Daily reward")
     reward.amount += 5
@@ -39,6 +40,7 @@ data Reward {
     var amount: int = 10
 }
 
+@Run
 func main() {
     var original = Reward()
     var copy = original

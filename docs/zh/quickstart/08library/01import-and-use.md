@@ -58,6 +58,7 @@ mcfpp update
 ```text
 import example.utils:*
 
+@Run
 func main() {
     print(formatScore(10))
 }

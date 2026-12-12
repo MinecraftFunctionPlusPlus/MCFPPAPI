@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft.other
 
-[所有命名空间](./)
+[所有命名空间](./) · [类型、字段与枚举](./mcfpp.minecraft.other.types.md) · [选择方块状态与区域命令](../../quickstart/minecraft/commands)
 
 用 `import mcfpp.minecraft.other:*` 导入这个命名空间。
 

@@ -3,13 +3,516 @@
   "symbols": [
     {
       "access": "public",
-      "id": "s-79223cddd156de742212567b23371bab9ea85309743cdf901081b29ec89dd28b",
+      "id": "s-02af19512fbc91912032230a39936bb1814b7dc5b7f380843e59944a4fbe7399",
+      "imports": [],
+      "kind": "enum",
+      "markdown": "锚点决定局部坐标及朝向计算使用脚部还是眼部。",
+      "name": "Anchor",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "enum Anchor",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 2
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-db343257011336d5919d1e41071e7a20619267d8aeaebfe04f23d9e941ccc94a",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "feet",
+      "namespace": "mcfpp.lang",
+      "owner": "Anchor",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "feet",
+      "source": {
+        "column": 15,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 2
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-e43e5567085ee646c9559e02f5c2f2609af069535edae48070d6bf4a1d4fa721",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "eyes",
+      "namespace": "mcfpp.lang",
+      "owner": "Anchor",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "eyes",
+      "source": {
+        "column": 21,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 2
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-9f53e17dbf475a29ab821c715f60c831e4870c733cf4ef3705be666cbb615c53",
+      "imports": [],
+      "kind": "enum",
+      "markdown": "要向下取整的坐标轴。",
+      "name": "Axes",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "enum Axes",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 5
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-95cc50ff731660b11ecc941535697cfe9cec362abdefaada0a307e6632549b2f",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "x",
+      "namespace": "mcfpp.lang",
+      "owner": "Axes",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "x",
+      "source": {
+        "column": 13,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 5
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-7e3080bc66d7df8230971c1ff92ee2e2144ebdfb335961f59ace9c62ff57d14e",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "y",
+      "namespace": "mcfpp.lang",
+      "owner": "Axes",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "y",
+      "source": {
+        "column": 16,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 5
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-702f9b0fab65608d0b321a6a56bed2a700abb8d28d7285ea8228133b8550d7cc",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "z",
+      "namespace": "mcfpp.lang",
+      "owner": "Axes",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "z",
+      "source": {
+        "column": 19,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 5
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-73a40da61362193da2e4ab85e88cc29bab7752ce6afee258372a68ef1d77bd9b",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "xy",
+      "namespace": "mcfpp.lang",
+      "owner": "Axes",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "xy",
+      "source": {
+        "column": 22,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 5
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-41da851fcd8f336e699d857b465794902f5dd8f41d5754c89ef3fa8116461d0d",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "xz",
+      "namespace": "mcfpp.lang",
+      "owner": "Axes",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "xz",
+      "source": {
+        "column": 26,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 5
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-cb09a5ddf63b7d09589ff114470bc836204d4f4ee26b6a89e66909feee76b237",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "yz",
+      "namespace": "mcfpp.lang",
+      "owner": "Axes",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "yz",
+      "source": {
+        "column": 30,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 5
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-afdf73508132dfe6dd210242d9878003369cf861e7b3a4be1969f5ffe2bec5dc",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "xyz",
+      "namespace": "mcfpp.lang",
+      "owner": "Axes",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "xyz",
+      "source": {
+        "column": 34,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 5
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-643031c729ad281473237df61aa27c665eb2682fe7a23f608c136a3c18aa0931",
+      "imports": [],
+      "kind": "enum",
+      "markdown": "execute positioned over 使用的高度图。",
+      "name": "Heightmap",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "enum Heightmap",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 8
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-5fc06977a1bfdc5b7defdceb8967e384d4366b12f6f848fae203147265e40f99",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "world_surface",
+      "namespace": "mcfpp.lang",
+      "owner": "Heightmap",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "world_surface",
+      "source": {
+        "column": 18,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 8
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-36724242799e2248d29a42131618a738e2245485153a9c9d5728212345f1cc0e",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "motion_blocking",
+      "namespace": "mcfpp.lang",
+      "owner": "Heightmap",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "motion_blocking",
+      "source": {
+        "column": 33,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 8
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-bc8b7037775593a0889dd26479622d7b1f55e3149d36a3e6bcf3cf6dca67b906",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "motion_blocking_no_leaves",
+      "namespace": "mcfpp.lang",
+      "owner": "Heightmap",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "motion_blocking_no_leaves",
+      "source": {
+        "column": 50,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 8
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-e7a7c0a40e597270ef586edac255a22a33c5e73bb83d11ce09ccf0497dd0a4ec",
+      "imports": [],
+      "kind": "enum-member",
+      "markdown": "",
+      "name": "ocean_floor",
+      "namespace": "mcfpp.lang",
+      "owner": "Heightmap",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "ocean_floor",
+      "source": {
+        "column": 77,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 8
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-3f17edd3c597fe5b0d0223b56c7f73bf367077f8b63cd312412bd9efae156a24",
+      "imports": [],
+      "kind": "data",
+      "markdown": "执行旋转。relativeYaw、relativePitch 分别控制两个轴是否相对当前旋转。",
+      "name": "Rotation",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "data Rotation",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 11
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-2f1f5fac07207c4380a58c290b9edadb3d1ad8d0e34d7e508e85a0ac29da71c0",
+      "imports": [],
+      "kind": "field",
+      "markdown": "",
+      "name": "yaw",
+      "namespace": "mcfpp.lang",
+      "owner": "Rotation",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "float",
+      "signature": "var yaw: float",
+      "source": {
+        "column": 5,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 12
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-baeed6d9af2167992b487e73d63b8b3d9c314912b2e59b34fdc84f51d26cc386",
+      "imports": [],
+      "kind": "field",
+      "markdown": "",
+      "name": "pitch",
+      "namespace": "mcfpp.lang",
+      "owner": "Rotation",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "float",
+      "signature": "var pitch: float",
+      "source": {
+        "column": 5,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 13
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-1b83d3d9f9d4f3ef01dd8ad4d889be81f7b6b12736918c84304bee90b955442e",
+      "imports": [],
+      "kind": "field",
+      "markdown": "",
+      "name": "relativeYaw",
+      "namespace": "mcfpp.lang",
+      "owner": "Rotation",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "bool",
+      "signature": "var relativeYaw: bool",
+      "source": {
+        "column": 5,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 14
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-863add966ecfc36a7b31d41ca7c2286851707e11fd51ca06133b887eaa42cd0d",
+      "imports": [],
+      "kind": "field",
+      "markdown": "",
+      "name": "relativePitch",
+      "namespace": "mcfpp.lang",
+      "owner": "Rotation",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "bool",
+      "signature": "var relativePitch: bool",
+      "source": {
+        "column": 5,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 15
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-b3b2b09b008a2980ed27251a85347cf8151a2954023c7ff25e54d362282fd16e",
+      "imports": [],
+      "kind": "native",
+      "markdown": "用角度值创建执行旋转。两个 relative 参数决定是否在当前角度上加上该值。参数须在编译时已知。",
+      "name": "rotation",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "yaw",
+          "type": "float"
+        },
+        {
+          "name": "pitch",
+          "type": "float"
+        },
+        {
+          "defaultValue": "false",
+          "name": "relativeYaw",
+          "type": "bool"
+        },
+        {
+          "defaultValue": "false",
+          "name": "relativePitch",
+          "type": "bool"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "Rotation",
+      "signature": "func rotation(yaw: float, pitch: float, relativeYaw: bool = false, relativePitch: bool = false): Rotation",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/context.mcfpp",
+        "line": 19
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-7a6359a5aae9d8d19b47a268678e8b4cc692d842809ca2042721fdb05d4e4bb5",
       "imports": [],
       "kind": "native",
       "markdown": "返回 value 的 int 值。",
       "name": "toInt",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -30,13 +533,13 @@
     },
     {
       "access": "public",
-      "id": "s-ec613e7b2130846305eb8c10da1ca6c296328c32407381e182030cd0e0dcc080",
+      "id": "s-52b3fdd02ce3bbe2d7a6f147819c8bcf1f28a3ed7114cb2d13dd6171383de365",
       "imports": [],
       "kind": "native",
       "markdown": "将 float 类型的 value 转换为 int 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toInt",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -57,13 +560,13 @@
     },
     {
       "access": "public",
-      "id": "s-c4860b61b1e6434700d30ea82e00d0dfaaacb92e50cffb5ca2e382d550c2d7cc",
+      "id": "s-ef6e8212404ed3e0ed21eb40c945f7333ae02a3375316d4b8b80d9274c13c62d",
       "imports": [],
       "kind": "native",
       "markdown": "将 byte 类型的 value 转换为 int 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toInt",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -84,13 +587,13 @@
     },
     {
       "access": "public",
-      "id": "s-6b72ee8237e89e1d938f02270d27e6b2cef78e7b774c939ce1024f18c06a6e2a",
+      "id": "s-ba0a7b9c763989be8e47d989fdab60dab89e82bb5e2b64ec457f05b5823f3435",
       "imports": [],
       "kind": "native",
       "markdown": "将 short 类型的 value 转换为 int 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toInt",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -111,13 +614,13 @@
     },
     {
       "access": "public",
-      "id": "s-470fbedcfc1872e237c807d7efdf66987f218e1e97eef01a1d58defaaa4a31bd",
+      "id": "s-cc3eecca697e072b64a60ed65ed076ea35ac03c4fb8e31710d7670da0eb7a2a4",
       "imports": [],
       "kind": "native",
       "markdown": "将 long 类型的 value 转换为 int 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toInt",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -138,13 +641,13 @@
     },
     {
       "access": "public",
-      "id": "s-607611b39bc2c26468b9dfdfe451c2aa6d6ed5c28749046e104bacdff671da0d",
+      "id": "s-76aec0300e735ac0abb8dddeda18aef0c05c5f0122d931f4c7b8e1a6368b6f67",
       "imports": [],
       "kind": "native",
       "markdown": "将 double 类型的 value 转换为 int 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toInt",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -165,13 +668,13 @@
     },
     {
       "access": "public",
-      "id": "s-3e2816cd1cb25ef1dd4bc01ddd896101d92da82b2fee2ac4d72de683d3c006af",
+      "id": "s-121deea19af33b1640891df040e7ab17aef3db1fe104232f47f96c4affae8db1",
       "imports": [],
       "kind": "native",
       "markdown": "将 int 类型的 value 转换为 float 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toFloat",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -192,13 +695,13 @@
     },
     {
       "access": "public",
-      "id": "s-86e34a070ceb88663960286d044308a47c1b22d07c0e4274d143763ecaeb3a36",
+      "id": "s-a891f05202df67aa045df983d08494e18c02708238288c860445ab0e346a4852",
       "imports": [],
       "kind": "native",
       "markdown": "返回 value 的 float 值。",
       "name": "toFloat",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -219,13 +722,13 @@
     },
     {
       "access": "public",
-      "id": "s-6b1ec86bf4e191051c043bde82efab92240a16efadcc26292b44503ffec3c22d",
+      "id": "s-8ee4c7175da2a5f1b7eaff4053fb05f97a46cdcb1f908d8db120a1128dcfa999",
       "imports": [],
       "kind": "native",
       "markdown": "将 byte 类型的 value 转换为 float 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toFloat",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -246,13 +749,13 @@
     },
     {
       "access": "public",
-      "id": "s-0bb96b89df3676fc9ee864a102e38857c35127414a2e5a0166d887bda66b7a2b",
+      "id": "s-42114aae3ef3edf3c6d6f2fbdcee1edd53eddd1a5734128d3b7da6cc1d806455",
       "imports": [],
       "kind": "native",
       "markdown": "将 short 类型的 value 转换为 float 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toFloat",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -273,13 +776,13 @@
     },
     {
       "access": "public",
-      "id": "s-b0ae0ef4c56d0fd6fdcf1007f767bc3175e4cdfc394c603aabe9f4a96ee78f2a",
+      "id": "s-bed3d7dbe051f1fb0a20174ba4ce699c87a9739b0e0218a99d4f304eb2003e9f",
       "imports": [],
       "kind": "native",
       "markdown": "将 long 类型的 value 转换为 float 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toFloat",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -300,13 +803,13 @@
     },
     {
       "access": "public",
-      "id": "s-0a8a4e8a257171c6946c48f398c92b80ddb37207e13510275135b0fdde3d9b27",
+      "id": "s-8d15fff57249f125c4d2bf0b46e5d20f8a02e30c8dea1d9634d556a7dc9e2e8f",
       "imports": [],
       "kind": "native",
       "markdown": "将 double 类型的 value 转换为 float 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toFloat",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -327,13 +830,13 @@
     },
     {
       "access": "public",
-      "id": "s-08a9a1d10a41d2212e5240941d92a25aecbe51fb6ad9cbb42e3844b2c15028da",
+      "id": "s-b518f1247397889f0afd55db9d1764f2e4747b1d8df0779fca926fb24411aba0",
       "imports": [],
       "kind": "native",
       "markdown": "将 int 类型的 value 转换为 byte 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toByte",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -354,13 +857,13 @@
     },
     {
       "access": "public",
-      "id": "s-00d835f49f25e63486f732f3dc095e3766fb6417360854573810bc650a695e1e",
+      "id": "s-d3a9a485bd026cd107f3e42483a085e63f0446dd4c1c7dd32e07afd3b2da88d1",
       "imports": [],
       "kind": "native",
       "markdown": "将 float 类型的 value 转换为 byte 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toByte",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -381,13 +884,13 @@
     },
     {
       "access": "public",
-      "id": "s-dea2d0b5a825a367164874e7ad3ebe3cc4ca6125e4b34996743c22d857872a1a",
+      "id": "s-5eda7b7ddcd832c38224c822fb51c6c16714537c8b93a44d048880b68b7089ca",
       "imports": [],
       "kind": "native",
       "markdown": "返回 value 的 byte 值。",
       "name": "toByte",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -408,13 +911,13 @@
     },
     {
       "access": "public",
-      "id": "s-0fafb164383023950378ab7c81e1b0b430e5440c3da7d30a885b6b8d132cc834",
+      "id": "s-ff6cdf08f203f8d9259634a4012ec10a0119565d0bfd6c16c0915d893b761fc6",
       "imports": [],
       "kind": "native",
       "markdown": "将 short 类型的 value 转换为 byte 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toByte",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -435,13 +938,13 @@
     },
     {
       "access": "public",
-      "id": "s-2a4bb0d5c02749483e883dcc1bd3c0a349d23c3e7c7e1214877903371ac42fab",
+      "id": "s-6d393fd970815fb9f5e23452028b708dfc2075735cdff74cac2f7d754ab3ea8a",
       "imports": [],
       "kind": "native",
       "markdown": "将 long 类型的 value 转换为 byte 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toByte",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -462,13 +965,13 @@
     },
     {
       "access": "public",
-      "id": "s-949e08c957bf70fa03705802dacbd885936038974efade183cbe649979e27e15",
+      "id": "s-f1baaaa1ba982bb29bd32bc7a956defa1148b155c8d07939c211165f7d466baf",
       "imports": [],
       "kind": "native",
       "markdown": "将 double 类型的 value 转换为 byte 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toByte",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -489,13 +992,13 @@
     },
     {
       "access": "public",
-      "id": "s-75357914f1940960b5e5e311993e885aa4ecace9e2cfc00ca4de3d5135ba3869",
+      "id": "s-6f354585d945f604645f0a2dbcd8aa983299b3be84e3cc7f090250499b3f9d16",
       "imports": [],
       "kind": "native",
       "markdown": "将 int 类型的 value 转换为 short 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toShort",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -516,13 +1019,13 @@
     },
     {
       "access": "public",
-      "id": "s-c0044254ac94161706c80d70d42ce6f9c1e263cd58a1e0a98b3b7332010e5020",
+      "id": "s-3a3aedc5ebbe37f4b9654b6568643088332b0aecd5efc50e21fedc3755d5f95a",
       "imports": [],
       "kind": "native",
       "markdown": "将 float 类型的 value 转换为 short 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toShort",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -543,13 +1046,13 @@
     },
     {
       "access": "public",
-      "id": "s-47bbd320631ad38c97e868432b8929d5c2567c5084135ad2e35f64698a07fe5a",
+      "id": "s-82d380acfc95f1df3119a3550a3012da98b77412affc033bc037db33f7c6bf86",
       "imports": [],
       "kind": "native",
       "markdown": "将 byte 类型的 value 转换为 short 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toShort",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -570,13 +1073,13 @@
     },
     {
       "access": "public",
-      "id": "s-1cca560812d879f3237ed936a3fe60d8be4c575646ee98bcd8bdace42e662750",
+      "id": "s-688e3d3e8b5aa9ca2692cee54f482bea5b599b24b05c7a158b4b878ab94043a9",
       "imports": [],
       "kind": "native",
       "markdown": "返回 value 的 short 值。",
       "name": "toShort",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -597,13 +1100,13 @@
     },
     {
       "access": "public",
-      "id": "s-a86d5afacdcb6088dbe1445699646fa5143d3be5d5faef71748c7ea8bada8341",
+      "id": "s-ec0043276b4dc41ed336a5db4cf2290de2c40105660ad243c9735eab4746f5fd",
       "imports": [],
       "kind": "native",
       "markdown": "将 long 类型的 value 转换为 short 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toShort",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -624,13 +1127,13 @@
     },
     {
       "access": "public",
-      "id": "s-b0732e91684ff1eddc2109c755120f944f458bde5fbd808a207bef25f6b2ae01",
+      "id": "s-bee267780dde7bbaddbe99aa79f1ce74cbc10d7660a7e6d50e629fd989d7f07e",
       "imports": [],
       "kind": "native",
       "markdown": "将 double 类型的 value 转换为 short 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toShort",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -651,13 +1154,13 @@
     },
     {
       "access": "public",
-      "id": "s-fa2bcabce01980592b420920d83a67a518f58105a9dadc2670b825b75e4ed867",
+      "id": "s-aed52737499962b0d3fe88796a2d639ac8a7617a35ed84f5c85925ff6eacb01f",
       "imports": [],
       "kind": "native",
       "markdown": "将 int 类型的 value 转换为 long 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toLong",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -678,13 +1181,13 @@
     },
     {
       "access": "public",
-      "id": "s-a233152d11dc533bc8c8e9f31745063f98fdc767ea07ccd1252d4de17348a4b8",
+      "id": "s-92881cc387df4218137e3bb23b59dbdf5b281f2864633bce3ecb51c31e36cb15",
       "imports": [],
       "kind": "native",
       "markdown": "将 float 类型的 value 转换为 long 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toLong",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -705,13 +1208,13 @@
     },
     {
       "access": "public",
-      "id": "s-741908b467c2c57e5714dce907e5fb5f1f12ee185620e95735ebfb379bc4a638",
+      "id": "s-4bab83eb5bc3c8bbf1bc629d8c5d3da031bd259ba069a27854c0f6b2848c6a76",
       "imports": [],
       "kind": "native",
       "markdown": "将 byte 类型的 value 转换为 long 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toLong",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -732,13 +1235,13 @@
     },
     {
       "access": "public",
-      "id": "s-8066b03888ad865089a9b4b51d638e8708318b02cef2c5bf75d157e22a101601",
+      "id": "s-e158ac1f557ed92539aa36746fc0e507b86a03bce63b13ed40849fffcc6b9b8f",
       "imports": [],
       "kind": "native",
       "markdown": "将 short 类型的 value 转换为 long 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toLong",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -759,13 +1262,13 @@
     },
     {
       "access": "public",
-      "id": "s-4c41f92493d3f619c847826bb4df075c36508d97230950ce8d8b2cf84d5df718",
+      "id": "s-c76cc52052ff8e765e1bd56922ececf61c60fe43b1440ce5f7cad4aa88824db5",
       "imports": [],
       "kind": "native",
       "markdown": "返回 value 的 long 值。",
       "name": "toLong",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -786,13 +1289,13 @@
     },
     {
       "access": "public",
-      "id": "s-a4f4501ae3e7ffd65a8e894c3dac2f2825ec2e0b61fdbb87e8f8556d71c6ee7d",
+      "id": "s-f0dc39c7d14a8243ff4a64c5bd13d003c71ec16574a5ded98752049af879e21e",
       "imports": [],
       "kind": "native",
       "markdown": "将 double 类型的 value 转换为 long 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toLong",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -813,13 +1316,13 @@
     },
     {
       "access": "public",
-      "id": "s-b23750bd81bccf47ed396fb3e5496ae2dabc5690f44536bfbdbe360ef8148a39",
+      "id": "s-1f06b2e7a9ad496b9a4e58c668868d2b4335587a3500e4817d8380562e9ec3f8",
       "imports": [],
       "kind": "native",
       "markdown": "将 int 类型的 value 转换为 double 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toDouble",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -840,13 +1343,13 @@
     },
     {
       "access": "public",
-      "id": "s-a99c43fbadf99f3ccaeaa265ce9e912ba3f08343e49797e3c5bcf9661328e97a",
+      "id": "s-cbd8fb2bebfd020fa89cf557ffb6334e9b5ff3d61f6ccab6096d4698905e13d6",
       "imports": [],
       "kind": "native",
       "markdown": "将 float 类型的 value 转换为 double 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toDouble",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -867,13 +1370,13 @@
     },
     {
       "access": "public",
-      "id": "s-ff9531653c9854ff2403b291cae5a6bc3f175fc9ed4e31ac7c8f381a6a4edf53",
+      "id": "s-6c22359638f95a7378b77eb41a1be12e3531af509ad6fb99d7e4666263bea4cd",
       "imports": [],
       "kind": "native",
       "markdown": "将 byte 类型的 value 转换为 double 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toDouble",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -894,13 +1397,13 @@
     },
     {
       "access": "public",
-      "id": "s-2d2e383382c4d713949a512f89d779c62acc4250d97625a335462cc9e02e169d",
+      "id": "s-c8e856632d91675a27f86d7a833debee001fba431ea1095088caf2ac7be7c7c8",
       "imports": [],
       "kind": "native",
       "markdown": "将 short 类型的 value 转换为 double 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toDouble",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -921,13 +1424,13 @@
     },
     {
       "access": "public",
-      "id": "s-d1d50ab24bd022396ea86e8143a6f82a635c50dcaa2c497bb6950a8e3793f372",
+      "id": "s-931265b7da5158f1da11aa879d8866cc5db2b76e9e878c2ea6f709773f4d5ab9",
       "imports": [],
       "kind": "native",
       "markdown": "将 long 类型的 value 转换为 double 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toDouble",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -948,13 +1451,13 @@
     },
     {
       "access": "public",
-      "id": "s-8991a6e6016a70eb486d53d9f453127713c534f80fc67a7374f6d10ea6607446",
+      "id": "s-9b19504eaf4fd001a05ff34664f7adebc92d543873da9db25844f4efef1ea7fa",
       "imports": [],
       "kind": "native",
       "markdown": "返回 value 的 double 值。",
       "name": "toDouble",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -975,13 +1478,13 @@
     },
     {
       "access": "public",
-      "id": "s-a3d2966449c909c696fe639ce39582607df8369c9c5e11ce1672b7287a5db312",
+      "id": "s-d9085643ecc669010b363147c4a7c8ab47543fd29fc77d507274f590954cc45c",
       "imports": [],
       "kind": "native",
       "markdown": "将 int 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1002,13 +1505,13 @@
     },
     {
       "access": "public",
-      "id": "s-dc29bd87b0eb193aecb46098d1f22c7158d29f24904a07d81544774c0ce8d47f",
+      "id": "s-98a452d6ad903f73cc636e730fef6d46e1c22be789ee5447be269114e5ad82a3",
       "imports": [],
       "kind": "native",
       "markdown": "将 float 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1029,13 +1532,13 @@
     },
     {
       "access": "public",
-      "id": "s-6735540f2366330e2e8ec3aaf313490a1d12c999e02de97c25ba1b7157e2ca1b",
+      "id": "s-f149f804aec3ef3eed7435f945f97b1d0f9212e50297d3dd5602f08caac91aa7",
       "imports": [],
       "kind": "native",
       "markdown": "将 byte 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1056,13 +1559,13 @@
     },
     {
       "access": "public",
-      "id": "s-a5949b4b00a9d894689b3df1bd23325fe32e35cdd23d9992943f70b6fbb11178",
+      "id": "s-20dee2e2d1a6449e7497e5600dd8b7fa91dfca0b0bd48a2950ca77aa201e4bb5",
       "imports": [],
       "kind": "native",
       "markdown": "将 short 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1083,13 +1586,13 @@
     },
     {
       "access": "public",
-      "id": "s-9c6fdcaf2e87dee5ab039e3c1a5c5883e566bf19de06a3918ec40e82e6d89e2a",
+      "id": "s-4c33bc9cbce8737d6bfd1ef430803566708ff963863812651e8d71783ddf5fd9",
       "imports": [],
       "kind": "native",
       "markdown": "将 long 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1110,13 +1613,13 @@
     },
     {
       "access": "public",
-      "id": "s-c2ad61f72f6a7486bfba4aeef44455b08d9dc17866d8db45025011b6a8c5c26f",
+      "id": "s-378293fb35f866d944ac26534696a13964ca9f1b5e6b0d18df8242089a13b8fd",
       "imports": [],
       "kind": "native",
       "markdown": "将 double 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1137,13 +1640,13 @@
     },
     {
       "access": "public",
-      "id": "s-77cd05c0caba698f7021e998a82996db5d85fe36328771b6caa143c6414910bd",
+      "id": "s-166a5fe3cdd2aac9cfe570907dc11abba801ea88c2a378b87af58f3cec5bc116",
       "imports": [],
       "kind": "native",
       "markdown": "将 bool 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1164,13 +1667,13 @@
     },
     {
       "access": "public",
-      "id": "s-070dac5bab496449a01c77157175e88d995b00422951444a0d8929d62bc0f626",
+      "id": "s-7b4639458dd7ff02702dd8a3f3477f028eebf4ade4c7df4e44dc626a771c1bc4",
       "imports": [],
       "kind": "native",
       "markdown": "将 string 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1191,13 +1694,13 @@
     },
     {
       "access": "public",
-      "id": "s-b3a38755f891b96f050d128addfc06f7361a709bd2129d3b1f5035ba32b5f04f",
+      "id": "s-4b88b7b494b167670c02e7be8d9cb4ea77cf0e5c8328359d7050c6f47a87fa2a",
       "imports": [],
       "kind": "native",
       "markdown": "返回 value 的 NBT 值。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1218,13 +1721,13 @@
     },
     {
       "access": "public",
-      "id": "s-97bb3c18cfae96a402d90f692fc6a038132a43899bda1b136c3fe385c309f8b0",
+      "id": "s-35a93b2ff63a763d7eb93b39fe46e3b416ffa21c86ac34e2f9cd1d96f985c63f",
       "imports": [],
       "kind": "native",
       "markdown": "将 DataObject 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1245,13 +1748,13 @@
     },
     {
       "access": "public",
-      "id": "s-93a29083dadcd25547fce16d7f461e30ce01523e1be8afe7e9d11d132869f0a8",
+      "id": "s-c4f51b8d33e1056ce557a86dc432af61fd19acdb16fc90daab6fc40d5da0b10d",
       "imports": [],
       "kind": "native",
       "markdown": "将 ByteArray 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1272,13 +1775,13 @@
     },
     {
       "access": "public",
-      "id": "s-f047c9424f6b9157236910077f2deb14f91bf582c212d9313449927941bb4d09",
+      "id": "s-faad527bc82d5df923b8c70c5c28cf614df108ea264d7af9a91c7a29138442c8",
       "imports": [],
       "kind": "native",
       "markdown": "将 IntArray 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1299,13 +1802,13 @@
     },
     {
       "access": "public",
-      "id": "s-fdd49207ace9c5966da9f8d0167c937fc190dccd5e47ddcd48aa5c4cf42d303d",
+      "id": "s-4d9749f30c7276f0efb1684593a8e252bf253590c6b978714b0a54556ad97cd7",
       "imports": [],
       "kind": "native",
       "markdown": "将 LongArray 类型的 value 转换为 nbt 并返回结果。转换使用 MCFPP 的类型转换规则。",
       "name": "toNBT",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1326,13 +1829,13 @@
     },
     {
       "access": "public",
-      "id": "s-9223eadf5b2dea8ff30cd0b7f3ca030eb33d34a57589b7c907e43dd461198325",
+      "id": "s-e82abc281c0e133233f3e8c19bfd619f4b460a0eacfc6fb62d80c9effd4ed395",
       "imports": [],
       "kind": "native",
       "markdown": "按玩家名称创建实体目标。名称使用 1–16 个 ASCII 字母、数字或下划线。使用目标时查找对应实体。",
       "name": "entityByName",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "name",
@@ -1347,19 +1850,19 @@
       "source": {
         "column": 1,
         "file": "src/main/mcfpp/lang/entity.mcfpp",
-        "line": 6
+        "line": 8
       },
       "tags": []
     },
     {
       "access": "public",
-      "id": "s-9182f62061276b94a63d2f32def738cb0d0b892ada2c895ab6672adc7caa2f51",
+      "id": "s-95778a0a89ec87f99ca32a7caa8b496ad8d900b36909f2be7d178ceae5074e58",
       "imports": [],
       "kind": "native",
       "markdown": "按 UUID 文本创建实体目标。文本由五组十六进制数字组成，最大宽度为 8-4-4-4-12。使用目标时查找对应实体。",
       "name": "entityByUUID",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "uuid",
@@ -1374,19 +1877,476 @@
       "source": {
         "column": 1,
         "file": "src/main/mcfpp/lang/entity.mcfpp",
-        "line": 8
+        "line": 10
       },
       "tags": []
     },
     {
       "access": "public",
-      "id": "s-5738b8d70d3c845ab2464ee5669ecc187b51dc8cc371c49948d2083cdb4b4b34",
+      "id": "s-bb1e90ad7d5079d9b72eb3b5070e2dc1c30cbb95f34589e75ea4694edd0538f8",
+      "imports": [],
+      "kind": "native",
+      "markdown": "用 UUID 文本找回指定类型的实体引用。T 由调用者指定，可用 checkType<T>() 核对实体类型。",
+      "name": "entityByUUID",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "uuid",
+          "type": "string"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [
+        {
+          "name": "T",
+          "type": "type"
+        }
+      ],
+      "references": [],
+      "returnType": "EntityRef<T>",
+      "signature": "func entityByUUID<T>(uuid: string): EntityRef<T>",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 12
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-8b90adf69d052690803ab102ea8c9011441930c3901b7586bd242063121d786c",
+      "imports": [],
+      "kind": "native",
+      "markdown": "用 UUID 值指定一个实体。在执行命令时查找该实体。",
+      "name": "entityByUUID",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "uuid",
+          "type": "UUID"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "entity",
+      "signature": "func entityByUUID(uuid: UUID): entity",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 14
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-b2b539af285193ea54d3044d0a7708038ba77e0474add943bbd51cdd5f4baa39",
+      "imports": [],
+      "kind": "native",
+      "markdown": "用 UUID 值找回指定类型的实体引用。T 由调用者指定，可用 checkType<T>() 核对实体类型。",
+      "name": "entityByUUID",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "uuid",
+          "type": "UUID"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [
+        {
+          "name": "T",
+          "type": "type"
+        }
+      ],
+      "references": [],
+      "returnType": "EntityRef<T>",
+      "signature": "func entityByUUID<T>(uuid: UUID): EntityRef<T>",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 16
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-e550280b0b6dbf0acf4fa4f32bdb42cc18bdf537adb120cf062c2941b7e36106",
+      "imports": [],
+      "kind": "native",
+      "markdown": "把五段十六进制文本解析成 UUID。各段之间使用连字符。",
+      "name": "UUID",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "string"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "UUID",
+      "signature": "func UUID(input: string): UUID",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 19
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-34384b411fbeb14cf0a7f94ce722e7f7b6010e672271f04da28fa842908ec745",
+      "imports": [],
+      "kind": "native",
+      "markdown": "从 Minecraft 的四整数数组创建 UUID。数组按 Minecraft NBT 中的 UUID 顺序排列。",
+      "name": "UUID",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "words",
+          "type": "IntArray"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "UUID",
+      "signature": "func UUID(words: IntArray): UUID",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 21
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-60998a80c42edffb12ba8ce69ffeff29b23177740bd24bfcafbfa0c08252267e",
+      "imports": [],
+      "kind": "native",
+      "markdown": "在给定坐标生成种类 T 的实体，使用 initialNBT 指定初始数据。返回召唤命令结果。",
+      "name": "summon",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "position",
+          "type": "pos3"
+        },
+        {
+          "name": "initialNBT",
+          "type": "nbt"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [
+        {
+          "name": "T",
+          "type": "type"
+        }
+      ],
+      "references": [],
+      "returnType": "CommandResult",
+      "signature": "func summon<T>(position: pos3, initialNBT: nbt): CommandResult",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 24
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-034f202292f85a13b4baa8dea49fbb4139242e5f40e92290b437a85c7b17cd52",
+      "imports": [],
+      "kind": "native",
+      "markdown": "将 initialNBT 转成 NBT 对象，再在给定坐标生成种类 T 的实体。返回召唤命令结果。",
+      "name": "summon",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "position",
+          "type": "pos3"
+        },
+        {
+          "name": "initialNBT",
+          "type": "any"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [
+        {
+          "name": "T",
+          "type": "type"
+        }
+      ],
+      "references": [],
+      "returnType": "CommandResult",
+      "signature": "func summon<T>(position: pos3, initialNBT: any): CommandResult",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 26
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-142a004b988272d83f92a972a455dea6be38489c0ebbce37daaa1527e601b5b1",
+      "imports": [],
+      "kind": "native",
+      "markdown": "在保存的位置和维度生成种类 T 的实体，使用 initialNBT 指定初始数据。返回召唤命令结果。",
+      "name": "summon",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "position",
+          "type": "ContextPosition"
+        },
+        {
+          "name": "initialNBT",
+          "type": "nbt"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [
+        {
+          "name": "T",
+          "type": "type"
+        }
+      ],
+      "references": [],
+      "returnType": "CommandResult",
+      "signature": "func summon<T>(position: ContextPosition, initialNBT: nbt): CommandResult",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 28
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-b4dd1fa8068a34bba373c823bf67245c7d0990719b8f3bd13c9523716227bb4d",
+      "imports": [],
+      "kind": "native",
+      "markdown": "将 initialNBT 转成 NBT 对象，再在保存的位置和维度生成种类 T 的实体。返回召唤命令结果。",
+      "name": "summon",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "position",
+          "type": "ContextPosition"
+        },
+        {
+          "name": "initialNBT",
+          "type": "any"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [
+        {
+          "name": "T",
+          "type": "type"
+        }
+      ],
+      "references": [],
+      "returnType": "CommandResult",
+      "signature": "func summon<T>(position: ContextPosition, initialNBT: any): CommandResult",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 30
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-e5092b44b050d97e663d13623999dee8d8caf0f5022f649fc18a33e6a2bd7580",
+      "imports": [],
+      "kind": "native",
+      "markdown": "在给定坐标生成种类 T 的实体，使用原版默认数据。返回召唤命令结果。",
+      "name": "summon",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "position",
+          "type": "pos3"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [
+        {
+          "name": "T",
+          "type": "type"
+        }
+      ],
+      "references": [],
+      "returnType": "CommandResult",
+      "signature": "func summon<T>(position: pos3): CommandResult",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 32
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-8d4dfbbc113166a6010b71c224a62f81b32a32023f688215e5cf338144d4d7a6",
+      "imports": [],
+      "kind": "native",
+      "markdown": "在保存的位置和维度生成种类 T 的实体，使用原版默认数据。返回召唤命令结果。",
+      "name": "summon",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "position",
+          "type": "ContextPosition"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [
+        {
+          "name": "T",
+          "type": "type"
+        }
+      ],
+      "references": [],
+      "returnType": "CommandResult",
+      "signature": "func summon<T>(position: ContextPosition): CommandResult",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/entity.mcfpp",
+        "line": 34
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-5c37353b57c98d55d964ac8206aab4a6bdcc69e3176a71d1a5aa4359b8cebbfb",
+      "imports": [],
+      "kind": "data",
+      "markdown": "映射中的一项，投影返回独立的值快照。",
+      "name": "MapEntry",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [
+        {
+          "name": "T",
+          "type": "type"
+        }
+      ],
+      "references": [],
+      "signature": "data MapEntry<T>",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/MapEntry.mcfpp",
+        "line": 2
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-ebb61b2a5af8e90510d54c48843417c2bf7997aceb59305f95cc8571e361c5d6",
+      "imports": [],
+      "kind": "field",
+      "markdown": "",
+      "name": "key",
+      "namespace": "mcfpp.lang",
+      "owner": "MapEntry",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "string",
+      "signature": "var key: string",
+      "source": {
+        "column": 5,
+        "file": "src/main/mcfpp/lang/MapEntry.mcfpp",
+        "line": 3
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-368527e58f4960436c91782ad13f0b8863bbf2733bc2bec3e5b0783f2c6bb238",
+      "imports": [],
+      "kind": "field",
+      "markdown": "",
+      "name": "value",
+      "namespace": "mcfpp.lang",
+      "owner": "MapEntry",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "T",
+      "signature": "var value: T",
+      "source": {
+        "column": 5,
+        "file": "src/main/mcfpp/lang/MapEntry.mcfpp",
+        "line": 4
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-608ffd178628bafb91b1d54a69a70cb5d817b24ae61f1237717107f640394039",
+      "imports": [],
+      "kind": "factory",
+      "markdown": "将字符串键和一个 T 类型的值组成一条 Map 记录。",
+      "name": "new",
+      "namespace": "mcfpp.lang",
+      "owner": "MapEntry",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "key",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "T"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "MapEntry",
+      "signature": "new(key: string, value: T)",
+      "source": {
+        "column": 5,
+        "file": "src/main/mcfpp/lang/MapEntry.mcfpp",
+        "line": 6
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-0b001218e04e4d65f36a8ca5ed2f4bc186f3b4c74cba5efc51c7a2d4a36c01ab",
       "imports": [],
       "kind": "native",
       "markdown": "创建记分板地址。holder 是固定持有者名称，objective 是目标名称。创建时保存这两个参数。",
       "name": "scoreRef",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "holder",
@@ -1411,13 +2371,13 @@
     },
     {
       "access": "public",
-      "id": "s-b88b6a515ee244e5cd264905ed28d1775f7c25fa940efccd9f6ee7a0d2659bd2",
+      "id": "s-75030289889bb87b9fd4fd9c7b5318e484386eca3d8b0e0fbbb759b8d5e440af",
       "imports": [],
       "kind": "native",
       "markdown": "创建命令存储中的 NBT 地址。storage 指定存储标识符，path 指定 NBT 路径，T 指定读写值的类型。",
       "name": "nbtStorageRef",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "storage",
@@ -1447,13 +2407,13 @@
     },
     {
       "access": "public",
-      "id": "s-8547b0ae3116bb11133c4575538e158841c908ab64caf5e08a540f0b199120aa",
+      "id": "s-4bd354ed68995bed960331dfd608e5e4ce3378a7c7defed2bb5da15ce9b01ae8",
       "imports": [],
       "kind": "native",
       "markdown": "创建实体的 NBT 地址。target 指定实体，path 指定 NBT 路径，T 指定读写值的类型。",
       "name": "nbtEntityRef",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "target",
@@ -1483,13 +2443,13 @@
     },
     {
       "access": "public",
-      "id": "s-40b85d43fd2a4a204e2ede724415aaea62c0d41bdcae7826f793edf1cf9cdf35",
+      "id": "s-29ca3a48951bbaf59011dfc7e47789baf3e8d26763fcc11c8592bd759d40c13e",
       "imports": [],
       "kind": "native",
       "markdown": "创建方块实体的 NBT 地址。dimension 和 x、y、z 指定位置，path 指定 NBT 路径，T 指定值类型。",
       "name": "nbtBlockRef",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "dimension",
@@ -1531,13 +2491,234 @@
     },
     {
       "access": "public",
-      "id": "s-0c6579682978019e49adbd6429ceff1a644e10dd8e52b5af55aa66f7f415d211",
+      "id": "s-e054eef1817c67646f32f7f965bab64c963cb17a8c3a0c5f1e91e226ac6d4587",
+      "imports": [],
+      "kind": "native",
+      "markdown": "捕获维度和绝对方块坐标。通过 dat 选择该位置上的 NBT。",
+      "name": "blockAt",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "dimension",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "int"
+        },
+        {
+          "name": "y",
+          "type": "int"
+        },
+        {
+          "name": "z",
+          "type": "int"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "BlockRef",
+      "signature": "func blockAt(dimension: string, x: int, y: int, z: int): BlockRef",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/reference.mcfpp",
+        "line": 12
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-53421bedd31878f71665fb0ac843652cea6b354cd0baf15e12f5f9fdfbcf60cd",
+      "imports": [],
+      "kind": "native",
+      "markdown": "使用绝对 pos3。坐标按轴向下取整。",
+      "name": "blockAt",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "dimension",
+          "type": "string"
+        },
+        {
+          "name": "position",
+          "type": "pos3"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "BlockRef",
+      "signature": "func blockAt(dimension: string, position: pos3): BlockRef",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/reference.mcfpp",
+        "line": 14
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-18d3c29246967f9e2f430f0059ffadfdaed5540ddc4e7f1afda37f5bf710bbd0",
+      "imports": [],
+      "kind": "native",
+      "markdown": "从下一 tick 开始执行。参数是从零开始的执行序号，返回 false 后停止。",
+      "name": "tick",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "callback",
+          "type": "(int)->bool"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "void",
+      "signature": "func tick(callback: (int) -> bool)",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/scheduler.mcfpp",
+        "line": 2
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-fa19b99ef6a56d822cf8a0f728b1d7c56937b473badb48a407ad49913c2f5d5b",
+      "imports": [],
+      "kind": "native",
+      "markdown": "等待 delay tick 后开始每 tick 执行。delay 为零时从下一 tick 开始。",
+      "name": "tick",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "delay",
+          "type": "int"
+        },
+        {
+          "name": "callback",
+          "type": "(int)->bool"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "void",
+      "signature": "func tick(delay: int, callback: (int) -> bool)",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/scheduler.mcfpp",
+        "line": 4
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-59695b5098747db2d0fe16639a62fd5dfbf3657eead42d19342efb60bebfeda1",
+      "imports": [],
+      "kind": "native",
+      "markdown": "等待 interval tick 后执行，之后每隔 interval tick 重复，返回 false 后停止。",
+      "name": "loop",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "interval",
+          "type": "int"
+        },
+        {
+          "name": "callback",
+          "type": "(int)->bool"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "void",
+      "signature": "func loop(interval: int, callback: (int) -> bool)",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/scheduler.mcfpp",
+        "line": 6
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-260bc01e618d4b5403be333d5bae679114a168ee65ae4ddffb86b4623b7a1810",
+      "imports": [],
+      "kind": "native",
+      "markdown": "等待 delay tick 后执行一次。delay 为零时在当前调用处同步执行。",
+      "name": "schedule",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "delay",
+          "type": "int"
+        },
+        {
+          "name": "callback",
+          "type": "()->void"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "void",
+      "signature": "func schedule(delay: int, callback: () -> void)",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/scheduler.mcfpp",
+        "line": 8
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-5651ba9e1496f45920f21351ae43e1d1f86788746ceda39fecd81fd39064fced",
+      "imports": [],
+      "kind": "native",
+      "markdown": "拼接两个字符串，保留引号、反斜杠与 UTF-16 内容。也可调用 left.contact(right)。",
+      "name": "contact",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "left",
+          "type": "string"
+        },
+        {
+          "name": "right",
+          "type": "string"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "string",
+      "signature": "func contact(left: string, right: string): string",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/strings.mcfpp",
+        "line": 2
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-a083dc9d9c028aea14063662822aa9a21a6d8116295f4de748a4fc5b968155c8",
       "imports": [],
       "kind": "native",
       "markdown": "向所有玩家的聊天栏输出 value 的运行期值。",
       "name": "print",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1558,13 +2739,13 @@
     },
     {
       "access": "public",
-      "id": "s-78f5f7dfba2cc2a5de82b55488dcc7b970d8ef77411417ddae4c479df2977fc5",
+      "id": "s-96c2bc0c3b90f606eb39e8a9a349057170051f93f7092a69a8236ec5570e6c86",
       "imports": [],
       "kind": "native",
       "markdown": "向所有玩家的聊天栏输出布尔值。true 显示为 1，false 显示为 0。",
       "name": "print",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1585,13 +2766,13 @@
     },
     {
       "access": "public",
-      "id": "s-be4f50ebe1d76f3d113c5fb9adf7326241857fe81de95e9243ded62588f20ce7",
+      "id": "s-51e200108216670594bef3a27b190557eaa0250daa0fa88a5e032ddeab2af2a0",
       "imports": [],
       "kind": "native",
       "markdown": "向所有玩家的聊天栏输出 value 的运行期值。",
       "name": "print",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1612,13 +2793,13 @@
     },
     {
       "access": "public",
-      "id": "s-8f64d7c4a72ef135efecf37a280a7f72091f8429d85d5c15fc03cb7ea914fabc",
+      "id": "s-0602b85fb34d9c70372d243e153e824e55e565ab62a0a127853c17d5e450dd65",
       "imports": [],
       "kind": "native",
       "markdown": "向所有玩家的聊天栏输出 value 的运行期值。",
       "name": "print",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1639,13 +2820,13 @@
     },
     {
       "access": "public",
-      "id": "s-7dde377e9766a646efcb44fc178853491cb48e86c00fcbd2b6bb297bdf278f83",
+      "id": "s-10dee8b022debd544957d74c6da517707354d7b40710412aacba672598eac4bd",
       "imports": [],
       "kind": "native",
       "markdown": "向所有玩家的聊天栏输出 value 的运行期值。",
       "name": "print",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1666,13 +2847,13 @@
     },
     {
       "access": "public",
-      "id": "s-64533a2390715a0bf0420504b056c9f1097f2bb7d26e0731842c0044cd8b665a",
+      "id": "s-9f3b5b3243c6c92492cd1938ecc830d44b556725004aa198f4a883cde931f0ae",
       "imports": [],
       "kind": "native",
       "markdown": "向所有玩家的聊天栏输出 value 的运行期值。",
       "name": "print",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1693,13 +2874,13 @@
     },
     {
       "access": "public",
-      "id": "s-a088f090bd6641277b99259de58551537f1f422110d7731ee0d747ddce953932",
+      "id": "s-95df2d611d1ff7d48f1c89ab344eec215a9d2e3597a879c5a20db7f08e9303e6",
       "imports": [],
       "kind": "native",
       "markdown": "向所有玩家的聊天栏输出格式化文本，保留文本组件的样式。",
       "name": "print",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1720,13 +2901,13 @@
     },
     {
       "access": "public",
-      "id": "s-2cf70ff01de626fef7b85ea8cf07f96221f64de508c7eced348450ca2ffc6f52",
+      "id": "s-685722e33f67c809b7687cf9bc460fcb8a62f4265b15363e7eeee162f24dea3c",
       "imports": [],
       "kind": "native",
       "markdown": "提供编译器调试断点位置。调试编译器时可在对应 JVM 实现中设置断点。",
       "name": "debug",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [],
       "parents": [],
       "readonlyParameters": [],
@@ -1742,13 +2923,13 @@
     },
     {
       "access": "public",
-      "id": "s-17a6c44a21bad30b98409bb7733a0d8ac05dd6b11d5fea9a7fb256ee3a755c00",
+      "id": "s-7bfcbf9d68a1adad22c6374351f7918ed50cdd9b15cb27c314bc8b40cb2e8f26",
       "imports": [],
       "kind": "native",
       "markdown": "在编译期间记录信息。已知字符串显示其内容，运行期字符串显示编译器中的值描述。",
       "name": "info",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1769,13 +2950,13 @@
     },
     {
       "access": "public",
-      "id": "s-7900499cbb4835d1f088ed3e9ded341240ff5823f136a706f58781a3d739d227",
+      "id": "s-495dee4649d694b7be0f8d743381597b8d6113356c43029b6c95ca5c4b1ef490",
       "imports": [],
       "kind": "native",
       "markdown": "在编译期间记录警告。已知字符串显示其内容，运行期字符串显示编译器中的值描述。",
       "name": "warn",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1796,13 +2977,13 @@
     },
     {
       "access": "public",
-      "id": "s-75189741cc287b22a283451a115b639f4c36f92576b769271f09668463b9f8bb",
+      "id": "s-eacb4dadbdde367034af6a875091e183aff69aef51e1879cb3b9b7d490506c9f",
       "imports": [],
       "kind": "native",
       "markdown": "在编译期间记录错误。已知字符串显示其内容，运行期字符串显示编译器中的值描述。",
       "name": "error",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "value",
@@ -1823,13 +3004,13 @@
     },
     {
       "access": "public",
-      "id": "s-be06acd30b22cae2031659afbf62a6cc2feba6a128f76cd723dc0c726a48b295",
+      "id": "s-dfe6076e361c2b917d3961da76ccf6023357eba80c36ac6637eac76b81f075c8",
       "imports": [],
       "kind": "native",
       "markdown": "将目标实体传送到给定坐标。返回命令的数值结果和成功状态。",
       "name": "tp",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "target",
@@ -1854,13 +3035,13 @@
     },
     {
       "access": "public",
-      "id": "s-b8ef9c719bc9c7c715642097221f352fc55289b3bbcaeab28eb1bb176f6e38ee",
+      "id": "s-d933515d49f8d1ec825c6a1730e70af76b1f1e45b9393cea8fb419b39dd46282",
       "imports": [],
       "kind": "native",
       "markdown": "将目标实体传送到上下文位置，使用该位置保存的维度。返回命令的数值结果和成功状态。",
       "name": "tp",
       "namespace": "mcfpp.lang",
-      "packageId": "top.mcfpp:stdlib@0.1.0",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
       "parameters": [
         {
           "name": "target",
@@ -1882,6 +3063,112 @@
         "line": 7
       },
       "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-d194aa000d7f674ec4c2e2bf10c4240c334cc822de9294dbdffa40a539946449",
+      "imports": [],
+      "kind": "object",
+      "markdown": "构造 Minecraft 文本组件。文本可以携带样式、交互、翻译键和游戏数据查询。\n\n`Text.of` 保存调用时的值。`Text.score`、`Text.selector` 和 `Text.nbtStorage` 保存查询信息，\nMinecraft 在显示时读取结果。`Text.translatable` 和 `Text.keybind` 按接收玩家的设置显示。\n\n用 `left + right` 或 `left.append(right)` 拼接，保留各段已有样式。链式样式方法返回新值。\n`color`、`font`、`insertion`、`bold`、`italic`、`underlined`、`strikethrough` 和 `obfuscated`\n也可作为属性写入当前变量。属性读取首个根组件的显式设置，缺省时颜色为 `white`，\n字体为 `minecraft:default`，插入文字为空串，布尔样式为 `false`。\n\n`print(value)` 向所有玩家发送文本。直接显示运行时构造的结构化文本要求 Minecraft 1.21.5 或更新版本。\n\n```mcfpp\nvar label = Text.of(\"领取奖励\").color(\"gold\").bold()\n    .hover(Text.of(\"点击后填写命令\")).suggestCommand(\"/trigger reward\")\nprint(label)\n```",
+      "name": "Text",
+      "namespace": "mcfpp.lang",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "signature": "object data Text",
+      "source": {
+        "column": 1,
+        "file": "src/main/mcfpp/lang/Text.mcfpp",
+        "line": 19
+      },
+      "tags": []
+    },
+    {
+      "access": "public",
+      "id": "s-140bbfe15b93c03b39d977fc7e3a3b1e7810eb2cbf9c72c48bd7309dea40a24f",
+      "imports": [],
+      "kind": "function",
+      "markdown": "按列表顺序拼接各项，只在相邻两项之间插入分隔文本。各项和分隔符保留自己的样式与交互。",
+      "name": "join",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "parts",
+          "type": "list<text>"
+        },
+        {
+          "name": "separator",
+          "type": "text"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "text",
+      "signature": "func join(parts: list<text>, separator: text): text",
+      "source": {
+        "column": 5,
+        "file": "src/main/mcfpp/lang/Text.mcfpp",
+        "line": 24
+      },
+      "tags": [
+        {
+          "content": "要连接的文本列表。",
+          "name": "param",
+          "subject": "parts"
+        },
+        {
+          "content": "插入相邻项之间的文本。",
+          "name": "param",
+          "subject": "separator"
+        },
+        {
+          "content": "拼接后的文本。空列表返回 `Text.empty()`。",
+          "name": "return"
+        }
+      ]
+    },
+    {
+      "access": "public",
+      "id": "s-473151104c5161eb45086fdfcd5f7f807e5e0646aeed813471a571a2e19b5c2a",
+      "imports": [],
+      "kind": "function",
+      "markdown": "按列表顺序直接拼接各项，保留每一项的样式与交互。",
+      "name": "join",
+      "namespace": "mcfpp.lang",
+      "owner": "Text",
+      "packageId": "top.mcfpp:stdlib@0.2.0",
+      "parameters": [
+        {
+          "name": "parts",
+          "type": "list<text>"
+        }
+      ],
+      "parents": [],
+      "readonlyParameters": [],
+      "references": [],
+      "returnType": "text",
+      "signature": "func join(parts: list<text>): text",
+      "source": {
+        "column": 5,
+        "file": "src/main/mcfpp/lang/Text.mcfpp",
+        "line": 37
+      },
+      "tags": [
+        {
+          "content": "要连接的文本列表。",
+          "name": "param",
+          "subject": "parts"
+        },
+        {
+          "content": "拼接后的文本。空列表返回 `Text.empty()`。",
+          "name": "return"
+        }
+      ]
     }
   ],
   "title": "MCFPP core API",

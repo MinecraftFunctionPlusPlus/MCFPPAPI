@@ -17,6 +17,7 @@ func points(player: Player): int {
     return player.reward?.amount ?: 7
 }
 
+@Run
 func main() {
     var missing: Player = {}
     var zero: Player = { reward: { amount: 0 } }
@@ -36,6 +37,7 @@ data DisplayValue {
     var value: (int | string) = 0
 }
 
+@Run
 func main() {
     var numeric = DisplayValue()
     numeric.value = 10

@@ -1,6 +1,6 @@
 # MCFPP 示例
 
-每个编号目录都是一个可独立打开的工程。先装好支持 Minecraft Java 26.3 的 MCFPP 开发版和 JDK 25，再从第一个工程开始。
+每个编号目录都是一个可独立打开的工程。使用 MCFPP 0.2.0、Minecraft Java 26.3 和 JDK 25。示例仓库链接保留原始版本。用新版编译时，检查手动入口和 `handleUse` 上方有 `@Run`，实体模板用 `summon({})` 传入空的额外 NBT。下文按 0.2.0 展示调用。
 
 ```sh
 git clone https://github.com/MinecraftFunctionPlusPlus/MCFPP_Example.git
@@ -24,6 +24,10 @@ mcfpp test --dsb-jar /path/to/datapack-sandbox-cli.jar
 - [05 · 复制 NBT 地址](./05-score-nbt)
 
 ## 实体与游戏资源
+
+- [用向量计算两点的距离，用四元数插值](../quickstart/minecraft/vectors)
+- [让每个实体运行自己的倒计时](../quickstart/minecraft/entity-pools)
+- [读写带点号的 NBT 键并备份记录](../quickstart/minecraft/projections)
 
 - [06 · 分别修改两个展示实体](./06-entities-context)
 - [07 · 逐 tick 播放弹跳动画](./07-display-animation)

@@ -24,6 +24,7 @@ data Counter {
     }
 }
 
+@Run
 func main() {
     var counter = Counter()
     counter.value = -5
@@ -47,6 +48,7 @@ data Points {
     }
 }
 
+@Run
 func main() {
     var points = Points()
     print(points.plus(5))

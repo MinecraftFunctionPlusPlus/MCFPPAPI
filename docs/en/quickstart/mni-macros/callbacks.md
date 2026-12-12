@@ -35,6 +35,7 @@ Declare the macro before calling it:
 ```mcfpp
 func repeat(times: int, body: (int)->void): void = example.macros.RepeatMacros.repeat
 
+@Run
 func main() {
     repeat(3) { index ->
         if (index == 1) { return; }
@@ -60,6 +61,7 @@ Free locals are captured by value when the lambda is created and remain readonly
 // This overload uses the complete example provider linked below.
 func repeat(times: int, initial: int, body: (int,int)->int): int = example.mnirepeat.KotlinRepeatMacro.repeatFold
 
+@Run
 func main() {
     var total = repeat(3, 0) { sum, index -> sum + index }
     print(total)

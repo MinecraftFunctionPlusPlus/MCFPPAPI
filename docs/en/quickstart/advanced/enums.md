@@ -14,6 +14,7 @@ func nextRound(state: RoundState): RoundState {
     return RoundState.finished
 }
 
+@Run
 func main() {
     var state: RoundState = RoundState.waiting
     state = nextRound(state)
@@ -41,6 +42,7 @@ Omitting `=` binds the member to its name, so `RoundState.waiting.data` is the s
 ```mcfpp
 enum RoundState { waiting, running=5b, finished }
 
+@Run
 func main() {
     /data modify storage showcase:references roundInput set value 5
     var input = nbtStorageRef<RoundState>("showcase:references", "roundInput")

@@ -7,6 +7,7 @@ lastUpdated: true
 `list<T>` stores elements of one type. Indices start at `0`.
 
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib symbols=mcfpp.lang:print,mcfpp.lang:list.add,mcfpp.lang:list.removeAt,mcfpp.lang:list.size,mcfpp.lang:list.indexOf
+@Run
 func main() {
     var rewards: list<int> = [10, 20]
     rewards.add(30)

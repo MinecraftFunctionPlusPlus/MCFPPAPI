@@ -23,7 +23,7 @@ build/
 
 The compiler starts with project functions, load and tick tags, and explicit resources. It retains library functions and resources used by those references. Dynamic function targets retain the families they can select.
 
-Resources from `dataPath` remain part of the user's declared output. The link report explains where files came from and why they remain.
+Use `03-linked.ir` to trace the origin, references and retention of files from `dataPath`. Development builds also support [optimization of handwritten functions and profiling](./optimization).
 
 ## Export readable compiler records
 
@@ -35,7 +35,7 @@ Select **MCFPP → Dump IR** in IDEA, or run:
 mcfpp build --dump-ir
 ```
 
-The command creates three files:
+Inspect these three IR files.
 
 | File | Content |
 | --- | --- |
@@ -60,6 +60,7 @@ func add(a: int, b: int): int {
     return a + b
 }
 
+@Run
 func main() {
     external count: int = 2
     print(add(count, 3))

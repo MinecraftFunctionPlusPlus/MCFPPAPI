@@ -11,7 +11,7 @@ const quickstart = computed(() => withBase(`/${locale.value}/quickstart/`));
 const playground = computed(() => withBase(`/${locale.value}/playground${site.value.cleanUrls ? "" : ".html"}`));
 const logo = withBase("/logo-dark.svg");
 const repository = "https://github.com/MinecraftFunctionPlusPlus/MCFPP";
-const command = "mcfpp init demo && cd demo && mcfpp build -O 2";
+const command = "mcfpp init hello && cd hello && mcfpp build";
 const notice = ref("");
 let noticeTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -24,7 +24,7 @@ function announce(message: string) {
 async function copy() {
   try {
     await navigator.clipboard.writeText(command);
-    announce(chinese.value ? "已复制安装命令" : "Setup command copied");
+    announce(chinese.value ? "已复制建项目和构建命令" : "Project commands copied");
   } catch {
     announce(chinese.value ? "复制失败，请选择命令手动复制" : "Copy failed. Select the command to copy it.");
   }
@@ -42,17 +42,17 @@ onBeforeUnmount(() => clearTimeout(noticeTimer));
             <div class="hero-base nv-panel">
               <span class="nv-slot"><img :src="logo" alt="MCFPP" width="44" height="44"></span>
             </div>
-            <span class="hero-version">0.1.0-BETA // MINECRAFT JAVA EDITION</span>
+            <span class="hero-version">MCFPP 0.2.0 // MINECRAFT JAVA EDITION</span>
           </div>
-          <h1 id="workbench-title">Typed. Cross-Version.<br>Pure Vanilla.</h1>
+          <h1 id="workbench-title">{{ chinese ? "用 MCFPP 开发" : "Build Minecraft" }}<br>{{ chinese ? "Minecraft 数据包" : "datapacks with MCFPP" }}</h1>
           <p>{{ chinese
-            ? "面向 Minecraft 数据包的现代静态类型编译器。把抽象留在编译期，把零冗余的原版命令留给游戏。"
-            : "A modern statically typed compiler for Minecraft datapacks. Keep abstractions at compile time and send optimized vanilla commands to the game." }}</p>
+            ? "用有类型的函数和数据模板编写游戏逻辑，编译成原版命令。试着切换下方的优化等级，看看一次计算会生成哪些命令。"
+            : "Write game logic with typed functions and data templates. Switch optimization levels below to see the vanilla commands generated for one calculation." }}</p>
           <div class="hero-actions">
-            <a class="nv-btn nv-btn-impulse" :href="quickstart">Get Started
+            <a class="nv-btn nv-btn-impulse" :href="quickstart">{{ chinese ? "开始学习" : "Get started" }}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
-            <a class="nv-btn" href="#focus">Explore Architecture</a>
+            <a class="nv-btn" href="#focus">{{ chinese ? "查看代码示例" : "Explore examples" }}</a>
           </div>
         </div>
         <HomeSmithing id="smithing-stage" :chinese="chinese" :playground-link="playground" />
@@ -62,12 +62,12 @@ onBeforeUnmount(() => clearTimeout(noticeTimer));
 
       <section id="install" class="prototype-install" aria-labelledby="install-title">
         <div>
-          <h2 id="install-title">{{ chinese ? "数秒上手，零模组运行" : "Start in seconds. Run without mods." }}</h2>
-          <p v-if="chinese">使用 <a :href="quickstart">CLI 初始化项目</a>，或在浏览器 <a :href="playground">Playground</a> 中零配置体验 WasmGC 实时编译。</p>
-          <p v-else><a :href="quickstart">Create a project with the CLI</a>, or try WasmGC compilation in the browser <a :href="playground">Playground</a>.</p>
+          <h2 id="install-title">{{ chinese ? "创建第一个数据包" : "Create your first datapack" }}</h2>
+          <p v-if="chinese">按<a :href="quickstart">开发指南</a>安装 JDK 25 和 MCFPP 0.2.0，运行下方命令，数据包会生成在 <code>hello/build/hello</code>。浏览器里的 <a :href="playground">Playground</a> 使用 0.1.0，游戏目标为 26.3。</p>
+          <p v-else>Install JDK 25 and MCFPP 0.2.0 using the <a :href="quickstart">guide</a>. The command below creates <code>hello/build/hello</code>. The browser <a :href="playground">Playground</a> runs 0.1.0 targeting Minecraft 26.3.</p>
           <div class="install-command nv-panel">
             <div class="nv-slot"><span aria-hidden="true">$</span> <code>{{ command }}</code></div>
-            <button type="button" class="nv-btn" @click="copy">Copy</button>
+            <button type="button" class="nv-btn" @click="copy">{{ chinese ? "复制" : "Copy" }}</button>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@
 Set a breakpoint on `var result = recurse(3)` and choose **Debug** beside `main`. Add `payload.values[1]` to Watches to see `9`. Step into `recurse`, switch stack frames to inspect each frame’s `depth` and `saved`, then step out to return to `main`.
 
 ```mcfpp
+@Run
 func main() {
     var count = 1
     count = increment(count)

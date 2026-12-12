@@ -1,32 +1,55 @@
----
-lastUpdated: true
----
+# File order, initialization and entry points
 
-# Top-level statements and initialization
-
-Write top-level statements before function and template declarations. The compiler places them in a generated function registered in `minecraft:load`.
+Decide when code should run. `/reload` runs initialization again. Tick logic keeps running. Players, command blocks or other functions can call a manual entry point.
 
 ```mcfpp
-var message = "Datapack loaded"
-print(message)
+namespace hello
 
+var message = "Ready"
+
+@Load
+func setup() {
+    /scoreboard objectives add clock_demo dummy
+    /scoreboard players set #time clock_demo 0
+}
+
+@Tick
+func advance() {
+    /scoreboard players add #time clock_demo 1
+}
+
+@Run
 func main() {
     print(message)
+    /scoreboard players get #time clock_demo
 }
 ```
 
-Loading the datapack or running `/reload` prints the top-level message once. Calling `main` reads the same file's top-level variable again.
+Install the pack, run `/reload` and call `/function hello:main` twice. Each call displays `Ready`. Inspect the growing count with `/scoreboard players get #time clock_demo`. Reloading runs `setup` and resets the counter. To keep progress across reloads, avoid resetting it every time.
 
-File order is namespace, imports, type aliases, top-level statements, then function and template declarations. Top-level statements can call functions declared later in the file.
+| Location or annotation | When it runs |
+| --- | --- |
+| Top level statement | Runs during load. Useful for initializing variables shared within the file |
+| `@Load` | Calls a named function through `minecraft:load` |
+| `@Tick` | Calls a function each game tick through `minecraft:tick` |
+| `@Run` | Keeps a manual entry. Naming a function `main` alone does not register it |
+| `@Test` | Discovered and executed by [source tests](../01project/07source-tests) |
 
-Use top-level statements to initialize a scoreboard objective:
+## Order within a file
+
+Write `namespace`, `import`, `typealias`, top level statements and finally functions or templates. Each part is optional. Statements can call functions declared later. Separate statements by newlines or use a semicolon between statements on the same line.
 
 ```mcfpp
-/scoreboard objectives add rewards dummy
+namespace hello
+import mcfpp.lang:*
+typealias int as Points
 
-func main() {
-    /scoreboard players add @s rewards 1
+var initial: Points = 3
+announce(initial)
+
+func announce(value: Points) {
+    print(value)
 }
 ```
 
-Named functions run through explicit calls. To schedule work every tick, add its function to the `minecraft:tick` [tag resource](../01project/04build-and-ir).
+Load calls `announce` and prints `3`. The linker follows entry points and references from vanilla resources to retain required functions. Use [`entrypoints`](../01project/06vanilla-resources) for stable IDs called by advancements, tags or `schedule`. See [`tick`, `loop` and `schedule`](../minecraft/displays) for temporary tasks.

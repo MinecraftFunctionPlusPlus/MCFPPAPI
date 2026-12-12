@@ -1,67 +1,57 @@
----
-lastUpdated: true
----
+# Native MNI arguments and results
 
-# Native MNI: parameters and results
+Add a native function to a [Kotlin MNI project](./01mni-framework). It selects one of two numbers. The caller chooses the branch at compile time and may supply numbers known only at runtime.
 
-`@MNIFunction` uses compiler value classes and result wrappers for native interfaces. See [MNI projects](./01mni-framework) and [macros](../mni-macros/overview) for the default macro entry and structured DSL.
+## Implement the provider
 
-## Write a native entry in Kotlin
-
-`src/main/kotlin/example/mni/Arithmetic.kt`:
+`src/main/kotlin/example/mni/Numbers.kt`
 
 ```kotlin api=kotlin-mni
 package example.mni
 
 import top.mcfpp.annotations.MNIFunction
-import top.mcfpp.core.lang.MCInt
-import top.mcfpp.util.ValueWrapper
+import top.mcfpp.mni.NativeCallContext
 
-object Arithmetic {
+object Numbers {
     @JvmStatic
-    @MNIFunction(normalParams = ["int", "int"], returnType = "int")
-    fun add(left: MCInt, right: MCInt, result: ValueWrapper<MCInt>) {
-        result.set(left.plus(right) as MCInt)
-    }
-
-    @JvmStatic
-    @MNIFunction(readOnlyParams = ["int"], normalParams = ["int"], returnType = "int")
-    fun addBonus(bonus: MCInt, score: MCInt, result: ValueWrapper<MCInt>) {
-        result.set(score.plus(bonus) as MCInt)
+    @MNIFunction(normalParams = ["int"], parameterNames = ["value"], returnType = "int")
+    fun keep(context: NativeCallContext) {
+        context.publishResult(context.argument(0))
     }
 }
 ```
 
-`src/main/mcfpp/main.mcfpp`:
+Start with `keep` to verify the argument and return path. The JVM method takes one `NativeCallContext`. `normalParams` describes the MCFPP inputs. `parameterNames` follows the same order. `publishResult` passes a value back to the compiler without requiring Kotlin to read a runtime integer.
+
+## Bind and call it
+
+`src/main/mcfpp/main.mcfpp`
 
 ```mcfpp
-func add(left: int, right: int): int = example.mni.Arithmetic.add
-func addBonus<bonus: int>(score: int): int = example.mni.Arithmetic.addBonus
+func keep(value: int): int = example.mni.Numbers.keep
 
+func choose<first: bool>(a: int, b: int): int {
+    if first { return keep(a) }
+    return keep(b)
+}
+
+@Run
 func main() {
-    external count: int = 2
-    print(add(count, 3))
-    print(addBonus<5>(count))
+    external current: int = 12
+    print(choose<true>(current, 7))
+    print(choose<false>(current, 7))
 }
 ```
 
-The expected results are `5` and `7`. `MCInt` can represent a known value or runtime data; `plus` requests MCFPP addition from the compiler.
+Build with `mcfpp build` and invoke the entry. Expect `12` followed by `7`. `choose` handles the fixed condition in MCFPP. Both branches call the same native entry. Match the package and method name to the right hand side of the binding.
 
-## Align the signatures
+## Match signatures
 
-| MCFPP | Kotlin annotation | Kotlin parameter |
+| Source language | Annotation | Kotlin access |
 | --- | --- | --- |
-| `left: int, right: int` | `normalParams = ["int", "int"]` | `left: MCInt, right: MCInt` |
-| `<bonus: int>` | `readOnlyParams = ["int"]` | `bonus: MCInt` |
-| `: int` | `returnType = "int"` | `result: ValueWrapper<MCInt>` |
+| `func keep(value: int)` | `normalParams = ["int"]` | `context.argument(0)` |
+| `func f<N: int>(x: int)` | `readOnlyParams = ["int"], normalParams = ["int"]` | `N` → `argument(0)` · `x` → `argument(1)` |
+| `: int` | `returnType = "int"` | `context.publishResult(value)` |
+| `func ready()` | `@MNIFunction` | Still takes a context and returns Unit |
 
-Wrapper ABI order is readonly parameters, ordinary parameters, optional receiver, then the non-void result wrapper. The Kotlin method returns Unit, emitted as JVM void. It supplies the MCFPP result through `result.set(...)`. Kotlin defaults do not become MCFPP default arguments.
-
-| MCFPP | Host type |
-| --- | --- |
-| `int` | `top.mcfpp.core.lang.MCInt` |
-| `float` | `top.mcfpp.core.lang.MCFloat` |
-| `bool` | `top.mcfpp.core.lang.bool.ScoreBool` |
-| `string` | `top.mcfpp.core.lang.nbt.MCString` |
-
-An alternative entry accepts only `NativeCallContext`, which supplies arguments and publishes results. See the [MNIFunction API](/en/api/annotation/mnifunction).
+Indices start at zero with readonly arguments before ordinary ones. Use `@JvmStatic` on public Kotlin object methods returning JVM `void`. For generated expressions and user callbacks see [structured macros](../mni-macros/overview). For vanilla commands see [command generation](./05access).

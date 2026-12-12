@@ -16,6 +16,7 @@ func add(left: int, right: int): int {
     return left + right
 }
 
+@Run
 func main() {
     print(add(2, 3))
 }

@@ -1,74 +1,55 @@
----
-lastUpdated: true
----
+# Your first datapack
 
-# Create a project
+Build a datapack named `hello` and run `/function hello:main` to display a chat message. Create the project once with the CLI or an editor, then open its entry point.
 
-An MCFPP project contains configuration, source code, and resources. The IDEA wizard and CLI use the same templates. An MNI project also contains Kotlin source code and JUnit tests.
+## Install the CLI and create a project
 
-## Create a project in IDEA
-
-1. Install the MCFPP plugin.
-2. Select **File → New → Project → MCFPP**.
-3. Enter the name and directory.
-4. Select JDK 25.
-5. Wait for synchronization.
-6. Open `src/main/mcfpp/main.mcfpp`.
-7. Select **MCFPP → Build** in the right tool window.
-
-Select **MCFPP MNI** for a project with Kotlin extensions. See [MNI introduction](../11mni/01mni-framework) for the generated example.
-
-The plugin includes matching CLI, standard library, language server, and formatting tools. JDK 25 runs the compiler and MNI build. Node.js 20 or later runs the formatting service. Configure paths in **Settings → Tools → MCFPP**.
-
-## Create a project with the CLI
+Install JDK 25 and download [MCFPP 0.2.0](https://github.com/MinecraftFunctionPlusPlus/MCFPP/releases/tag/v0.2.0). Choose `mcfpp-0.2.0.zip` on Windows or `mcfpp-0.2.0.tar.xz` on Linux and macOS. Extract the entire archive, keeping `bin` next to `lib`. Set `JAVA_HOME` to your JDK directory, add both `bin` directories to `PATH` and reopen the terminal.
 
 ```sh
+java -version
+mcfpp --version
 mcfpp init hello
 cd hello
 mcfpp build
 ```
 
-For a JAR distribution, use this form. Substitute the path to your CLI JAR:
+The second command should print `MCFPP 0.2.0 (toolchain java25-v1)`. If you downloaded the standalone JAR, replace `mcfpp` with `java --sun-misc-unsafe-memory-access=allow -jar /path/to/MCFPP-0.2.0.jar`. New projects target Minecraft Java 26.3. For another version, first [set the target in `mcfpp.toml`](../minecraft-versions).
 
-```sh
-java -jar /path/to/mcfpp-cli.jar init hello
-cd hello
-java -jar /path/to/mcfpp-cli.jar build
-```
+## Create a project in an editor
 
-The project contains these files:
+**IntelliJ IDEA**　Install the [MCFPP plugin](https://github.com/Alumopper/mcfpp-language-support/releases/tag/v0.7.0). Choose **File → New → Project → MCFPP**, enter `hello`, pick a folder and select JDK 25. After synchronization, choose **MCFPP → Build**. For Kotlin extensions choose [MCFPP MNI](../11mni/01mni-framework).
 
-```text
-hello/
-├── mcfpp.toml
-├── mcfpp-packages.json
-├── src/main/mcfpp/main.mcfpp
-├── src/main/resources/data/
-└── src/test/mcfpp/
-```
 
-`mcfpp.toml` stores project configuration. `mcfpp-packages.json` stores dependency declarations. Builds use `.mcfpp/` for generated files and write output to `build/`.
+**VS Code**　Install the [MCFPP extension](https://marketplace.visualstudio.com/items?itemName=MangoFanFanw.mcfpp) and run **MCFPP: New Project** from the Command Palette. After synchronization, choose **Build** in **MCFPP Projects → Tasks**. For an existing project, open the folder containing `mcfpp.toml`.
 
-## Write your first function
 
-`src/main/mcfpp/main.mcfpp`:
+## Read the generated entry point
+
+Open `src/main/mcfpp/main.mcfpp`.
 
 ```mcfpp
+@Run
 func main() {
     print("Hello MCFPP!")
 }
 ```
 
-Hover over `print` to read its API card, or click to keep it open. MCFPP code blocks include standard-library documentation in the page's language.
+`@Run` marks an entry point you can call manually. `func` declares the function and the empty parentheses mean it takes no arguments. `print` sends the message to chat. Hover over the function name here to read its API card. Use [`@Load`](../02base/04top-statements) for code that runs when the pack loads.
 
-`mcfpp init hello` sets the default namespace to `hello`. The generated datapack directory is `build/hello/`.
+| Path | What goes here |
+| --- | --- |
+| `mcfpp.toml` | Target, default namespace and directories |
+| `mcfpp-packages.json` | Library and JVM dependencies |
+| `src/main/mcfpp/` | Production code |
+| `src/main/resources/data/` · `assets/` | Vanilla data and client assets |
+| `src/test/mcfpp/` | Tests for the sandbox |
+| `.mcfpp/` · `build/` | Tool cache and build output |
 
-1. Copy `build/hello/` into the world's `datapacks/` directory.
-2. Run `/reload` in the game.
-3. Run `/function hello:main`.
+## Run it in a world
 
-The chat displays `Hello MCFPP!`. `main` is a callable function. Use [top-level statements](../02base/04top-statements) for initialization when the datapack loads.
+1. Copy `build/hello/` into the world's `datapacks/` directory. Check that `datapacks/hello/pack.mcmeta` exists.
+2. Run `/reload` and then `/function hello:main` in game. `hello` comes from the default namespace and `main` from the function name.
+3. After seeing `Hello MCFPP!`, replace the body with `print(6 * 7)`. Rebuild, refresh the pack in the world and repeat step 2. Expect `42`.
 
-Continue with [Develop in IDEA](./03idea), [Project configuration](./02config-file), and [Build output and IR](./04build-and-ir).
-
-See [Resolve build problems](./05troubleshooting) for tool and runtime issues.
+You can also run the function in Datapack Sandbox from the [editor](./03idea) or inspect commands in the [REPL](./cli). If the entry is missing, check the [build output](./04build-and-ir) and [troubleshooting guide](./05troubleshooting).

@@ -8,18 +8,26 @@ const sections: Section[] = [
     { text: ["开发流程", "Development workflow"], collapsed: false, items: [
         ["文档导航", "Documentation map", "quickstart/index"],
         ["创建工程", "Create a project", "quickstart/01project/01create-project"],
+        ["命令行与 REPL", "Command line and REPL", "quickstart/01project/cli"],
         ["IDEA 开发", "Develop in IDEA", "quickstart/01project/03idea"],
         ["工程配置", "Project configuration", "quickstart/01project/02config-file"],
         ["构建、产物与 IR", "Build, output, and IR", "quickstart/01project/04build-and-ir"],
-        ["原版资源与入口", "Vanilla resources and entry points", "quickstart/01project/06vanilla-resources"],
-        ["源码测试", "Source tests", "quickstart/01project/07source-tests"],
+        ["原版文件、外部包与入口", "Files, packs and entry points", "quickstart/01project/06vanilla-resources"],
+        ["函数优化与性能分析", "Function optimization and profiling", "quickstart/01project/optimization"],
+        ["源码测试与世界配置", "Source tests and worlds", "quickstart/01project/07source-tests"],
+        ["调试与渲染预览", "Debugging and previews", "quickstart/01project/debugging"],
         ["Minecraft 版本", "Minecraft versions", "quickstart/minecraft-versions"],
         ["常见问题", "Troubleshooting", "quickstart/01project/05troubleshooting"],
     ] },
     { text: ["语言基础", "Language basics"], collapsed: true, items: [
+        ["语法总览", "Syntax overview", "overview"],
         ["变量与类型", "Variables and types", "quickstart/02base/01variables"],
+        ["名称、表达式与运算符", "Names, expressions and operators", "quickstart/02base/expressions"],
+        ["字符串处理", "Working with strings", "quickstart/02base/strings"],
+        ["可空变量、参数与字段", "Nullable values", "quickstart/advanced/nullable"],
         ["数值转换与类型视图", "Number conversion and type views", "quickstart/advanced/conversions"],
         ["地址引用：ScoreRef 与 NBTRef", "Addresses: ScoreRef and NBTRef", "quickstart/02base/06references"],
+        ["计分板运算与 NBT 视图", "Score operations and NBT views", "quickstart/minecraft/projections"],
         ["条件与循环", "Conditions and loops", "quickstart/02base/03logic-statements"],
         ["注释", "Comments", "quickstart/02base/02comments"],
         ["顶层语句", "Top-level statements", "quickstart/02base/04top-statements"],
@@ -32,6 +40,7 @@ const sections: Section[] = [
         ["扩展函数与默认参数", "Extension functions and default arguments", "quickstart/advanced/functions"],
         ["参数传递", "Pass arguments", "quickstart/04function/02static-params"],
         ["内联函数", "Inline functions", "quickstart/04function/03inline-function"],
+        ["编译期函数", "Compile time functions", "quickstart/04function/04compiletime-function"],
     ] },
     { text: ["泛型", "Generics"], collapsed: true, items: [
         ["泛型函数与类型参数", "Generic functions and type parameters", "quickstart/07generic/02generic_function"],
@@ -57,17 +66,21 @@ const sections: Section[] = [
         ["单例与伴随对象", "Singletons and companion objects", ["quickstart/06template/06object","quickstart/09template/05object"]],
         ["字段继承", "Field inheritance", ["quickstart/06template/07inheritance","quickstart/09template/06inheritance"]],
         ["结构类型", "Structural types", "quickstart/advanced/structural-types"],
+        ["字面量与类型守卫", "Literals and type guards", "quickstart/advanced/guards"],
     ] },
     { text: ["实体与 Minecraft", "Entities and Minecraft"], collapsed: true, items: [
         ["实体与执行上下文", "Entities and execution contexts", "quickstart/minecraft/entities"],
         ["实体模板", "Entity templates", "quickstart/minecraft/entity-templates"],
+        ["实体任务池", "Entity task pools", "quickstart/minecraft/entity-pools"],
         ["数学函数", "Math functions", "quickstart/minecraft/math"],
+        ["向量与四元数", "Vectors and quaternions", "quickstart/minecraft/vectors"],
+        ["标准库命令与资源 ID", "Commands and resource IDs", "quickstart/minecraft/commands"],
         ["读取分数、NBT 与命令结果", "Read scores, NBT, and command results", "quickstart/minecraft/read-results"],
         ["展示实体与调度", "Displays and scheduling", "quickstart/minecraft/displays"],
     ] },
     { text: ["依赖与库", "Dependencies and libraries"], collapsed: true, items: [
         ["添加与管理依赖", "Add and manage dependencies", ["quickstart/08library/01import-and-use","quickstart/10library/01import-and-use"]],
-        ["导出库", "Export a library", ["quickstart/08library/02export-library","quickstart/10library/02export-library"]],
+        ["导出库与提交审核", "Library export and review", ["quickstart/08library/02export-library","quickstart/10library/02export-library"]],
     ] },
     { text: ["Kotlin MNI 工程", "Kotlin MNI projects"], collapsed: true, items: [
         ["创建 Kotlin MNI 工程", "Create a Kotlin MNI project", ["quickstart/09mni/01mni-framework","quickstart/11mni/01mni-framework"]],
@@ -75,7 +88,7 @@ const sections: Section[] = [
         ["生成 Minecraft 命令", "Generate Minecraft commands", ["quickstart/09mni/05access","quickstart/11mni/05access"]],
         ["Gradle 与 Kotlin 测试", "Gradle and Kotlin tests", ["quickstart/10gradle/01gradle-configuration","quickstart/12gradle/01gradle-configuration"]],
     ] },
-    { text: ["MNI 宏框架", "MNI macro framework"], collapsed: false, items: [
+    { text: ["MNI 宏框架", "MNI macro framework"], collapsed: true, items: [
         ["宏入门与调用准备", "Macro introduction and setup", "quickstart/mni-macros/overview"],
         ["宏参数与生成变量", "Macro inputs and generated variables", "quickstart/mni-macros/parameters"],
         ["循环与回调", "Loops and callbacks", "quickstart/mni-macros/callbacks"],
@@ -133,6 +146,8 @@ const zh = navigation('zh');
 const en = navigation('en');
 
 export const sidebar: DefaultTheme.Sidebar = {
+    '/zh/overview': zh,
+    '/en/overview': en,
     '/zh/quickstart/': zh,
     '/zh/api/': zh,
     '/zh/examples/': navigation('zh', examples),

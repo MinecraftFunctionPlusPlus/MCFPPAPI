@@ -16,6 +16,7 @@ Lists provide `map`, `filter`, `fold`, and `foreach`. These methods accept funct
 ## Calculate rewards
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     var scores = [1, 2, 3, 4]
     var bonus = 10
@@ -37,6 +38,7 @@ func doubled(value: int): int {
     return value * 2
 }
 
+@Run
 func main() {
     var prices = [5, 10, 15]
     var saleValues = prices.map(doubled)
@@ -49,6 +51,7 @@ The callback determines the result type of `map`. For example, `scores.map { it 
 ## Skip one callback invocation
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     var values = [1, 2, 3]
     values.foreach {
@@ -68,6 +71,7 @@ This example prints `1`, `3`, and `Finished`. A `return` inside the callback end
 ## Find matches and aggregate values
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     var values = [1, 2, 3, 4]
     var rewards = values.filter { it % 2 == 0 }.sumOf { it * 5 }

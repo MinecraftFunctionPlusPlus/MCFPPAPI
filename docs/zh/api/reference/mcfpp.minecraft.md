@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft
 
-[所有命名空间](./)
+[所有命名空间](./) · [类型、字段与枚举](./mcfpp.minecraft.types.md) · [管理记分项、队伍与时间](../stdlib/game)
 
 用 `import mcfpp.minecraft:*` 导入这个命名空间。
 
@@ -28,7 +28,7 @@
 
 保存游戏规则 ID。T 选择该规则使用的值类型，通常为 bool 或 int。
 
-源码 `src/main/mcfpp/minecraft/GameRule.mcfpp:7`
+源码 `src/main/mcfpp/minecraft/GameRule.mcfpp:6`
 
 ## GameRule&lt;T&gt;
 
@@ -148,13 +148,13 @@
 
 按指定的 Minecraft 计分准则创建计分项。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:26`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:28`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func addObjective(p0: string): CommandResult</code></pre>
 
 创建 `dummy` 计分项，由命令或代码管理分数。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:15`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:16`
 
 <a id="api-a215c77de871d9b5"></a>
 
@@ -164,7 +164,7 @@
 
 清除指定位置显示的计分项。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:32`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:34`
 
 <a id="api-e45d7c5532f74e56"></a>
 
@@ -174,7 +174,7 @@
 
 删除指定计分项及其中的分数。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:28`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:30`
 
 <a id="api-3ce8b67fc51caa49"></a>
 
@@ -184,7 +184,7 @@
 
 删除目标在指定计分项里的分数。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:34`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:36`
 
 <a id="api-a73df4bc18b2eda8"></a>
 
@@ -194,7 +194,7 @@
 
 删除目标在所有计分项里的分数。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:36`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:38`
 
 <a id="api-afd30ba8bcc5843f"></a>
 
@@ -204,7 +204,7 @@
 
 把计分项显示在指定位置，例如 `sidebar`。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:30`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/ScoreboardData.kt:32`
 
 ## Team
 

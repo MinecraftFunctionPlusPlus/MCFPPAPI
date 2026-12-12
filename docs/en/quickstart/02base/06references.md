@@ -15,6 +15,7 @@ func increase(counter: ScoreRef) {
     }
 }
 
+@Run
 func main() {
     /scoreboard objectives add points dummy
     /scoreboard players set counter points 0
@@ -30,6 +31,7 @@ func main() {
 ## Read and update NBT
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     /data modify storage demo:state counter set value 5
 
@@ -54,11 +56,12 @@ The callback receives the value that was read. Write changes to the target with 
 | `nbtEntityRef<T>(target, path)` | Entity NBT path |
 | `nbtBlockRef<T>(dimension, x, y, z, path)` | Block NBT at an explicit dimension and absolute coordinates |
 | `target.score[objective]` | Entity score |
-| `target.dat.field` | Field in an entity structure |
+| `target.dat().Air` | The entity’s Air field, preserving the NBT key’s case |
 
 ## Copy and reassign references
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     /scoreboard objectives add points dummy
 
@@ -78,4 +81,4 @@ References can appear in ordinary parameters, results, template fields, and list
 Address arguments and indices evaluate once during reference creation. A selector selects entities at access time. References from `ctx.executor` stay within active synchronous execution scopes. Use explicit score, storage, entity, or block addresses for references that must remain independently usable.
 
 
-For Kotlin reflection dependencies in a single JAR, see [Resolve build problems](../01project/05troubleshooting).
+See [Score operations and NBT views](../minecraft/projections) to distinguish a score of zero from a missing score, update a score in place and access custom NBT fields.

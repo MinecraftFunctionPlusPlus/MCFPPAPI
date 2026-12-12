@@ -60,6 +60,7 @@ object Example {
 ```mcfpp
 func answer(): int = example.mni.Example.answer
 
+@Run
 func main() {
     print(answer())
 }

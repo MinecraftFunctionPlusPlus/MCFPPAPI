@@ -16,6 +16,7 @@ lastUpdated: true
 ## 计算奖励
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     var scores = [1, 2, 3, 4]
     var bonus = 10
@@ -37,6 +38,7 @@ func doubled(value: int): int {
     return value * 2
 }
 
+@Run
 func main() {
     var prices = [5, 10, 15]
     var saleValues = prices.map(doubled)
@@ -49,6 +51,7 @@ func main() {
 ## 跳过本次回调
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     var values = [1, 2, 3]
     values.foreach {
@@ -68,6 +71,7 @@ func main() {
 ## 取出匹配元素并汇总
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     var values = [1, 2, 3, 4]
     var rewards = values.filter { it % 2 == 0 }.sumOf { it * 5 }

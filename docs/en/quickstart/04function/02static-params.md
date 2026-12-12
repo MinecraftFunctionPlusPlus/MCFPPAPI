@@ -11,6 +11,7 @@ func increase(value: int): int {
     return value + 1
 }
 
+@Run
 func main() {
     var count = 2
     count = increase(count)

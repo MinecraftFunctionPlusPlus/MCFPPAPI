@@ -6,6 +6,7 @@ The two `func` declarations bind static methods on Kotlin’s `ShowcaseMacros`. 
 func answer(): int = showcase.mni.ShowcaseMacros.answer
 func repeatFold(times: int, initial: int, body: (int, int) -> int): int = showcase.mni.ShowcaseMacros.repeatFold
 
+@Run
 func main() {
     var total = repeatFold(4, 0) { accumulator, index -> accumulator + index }
     var value = answer()
@@ -24,7 +25,7 @@ Sync the MNI dependencies and navigate from the `repeatFold` binding to its Kotl
 From the example repository root, run both checks with the paths to your local JARs.
 
 ```sh
-node tools/verify.mjs --example 10 --mode test --compiler /path/to/MCFPP-0.1.0.jar --dsb /path/to/datapack-sandbox-cli.jar
+node tools/verify.mjs --example 10 --mode test --compiler /path/to/MCFPP-0.2.0.jar --dsb /path/to/datapack-sandbox-cli.jar
 ```
 
 The in-game entry point is `/function showcase.mni:main`.

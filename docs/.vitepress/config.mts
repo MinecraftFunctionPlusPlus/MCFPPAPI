@@ -14,8 +14,8 @@ const navigation = (locale: 'zh' | 'en') => {
   const home = `/${locale}/`
   const chinese = locale === 'zh'
   return [
-    { text: 'Home', link: home },
-    { text: chinese ? '快速开始' : 'QuickStart', link: `${home}quickstart/`, activeMatch: `^${home}quickstart/` },
+    { text: chinese ? '首页' : 'Home', link: home },
+    { text: chinese ? '开发指南' : 'Guide', link: `${home}quickstart/`, activeMatch: `^${home}(quickstart/|overview)` },
     { text: chinese ? '示例' : 'Examples', link: `${home}examples/`, activeMatch: `^${home}examples/` },
     { text: chinese ? 'API 参考' : 'API', link: `${home}api/`, activeMatch: `^${home}api/` },
     { text: 'Playground', link: `${home}playground` },
@@ -49,7 +49,19 @@ export default defineConfig({
     nav: navigation('en'),
 
     search: {
-        provider: 'local',
+      provider: 'local',
+      options: {
+        locales: {
+          zh: { translations: {
+            button: { buttonText: '搜索', buttonAriaLabel: '搜索文档' },
+            modal: {
+              noResultsText: '没有匹配的文档',
+              resetButtonTitle: '清空搜索',
+              footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' }
+            }
+          } }
+        }
+      }
     },
 
     i18nRouting:true,
@@ -66,7 +78,15 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh',
       link: '/zh/',
-      themeConfig: { nav: navigation('zh') }
+      themeConfig: {
+        nav: navigation('zh'),
+        outline: { label: '本页目录' },
+        sidebarMenuLabel: '文档目录',
+        returnToTopLabel: '返回顶部',
+        langMenuLabel: '切换语言',
+        skipToContentLabel: '跳到正文',
+        docFooter: { prev: '上一篇', next: '下一篇' }
+      }
     },
     en : {
       label: 'English',

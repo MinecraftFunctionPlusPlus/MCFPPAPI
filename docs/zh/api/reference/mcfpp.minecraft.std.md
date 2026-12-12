@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft.std
 
-[所有命名空间](./)
+[所有命名空间](./) · [类型、字段与枚举](./mcfpp.minecraft.std.types.md) · [读取命令结果](../../quickstart/minecraft/commands)
 
 用 `import mcfpp.minecraft.std:*` 导入这个命名空间。
 
@@ -22,7 +22,7 @@
 
 用给定的筛选条件和重叠规则，把源区域复制到目标位置。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:103`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:105`
 
 <a id="api-595892fe3e63b214"></a>
 
@@ -32,13 +32,13 @@
 
 按给定的筛选和重叠规则复制区域，返回复制命令的结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:44`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:48`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func cloneResult(p0: Area, p1: pos3): CommandResult</code></pre>
 
 把源区域复制到目标位置。替换目标方块，使用 normal 重叠规则。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:23`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:27`
 
 <a id="api-534e0113b36525a0"></a>
 
@@ -48,13 +48,13 @@
 
 用严格模式复制源区域中符合条件的方块。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:124`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:123`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func cloneStrict(p0: Area, p1: pos3, p2: CloneMaskMode, p3: CloneOperation): void</code></pre>
 
 用严格模式把源区域复制到目标位置。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:110`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:111`
 
 <a id="api-8a5607b5a3d78661"></a>
 
@@ -64,19 +64,19 @@
 
 对目标造成指定数值和类型的伤害。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:133`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:131`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damage(p0: entity, p1: float, p2: entity, p3: DamageType): void</code></pre>
 
 对目标造成伤害，并记录造成伤害的实体。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:147`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:143`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damage(p0: entity, p1: float, p2: entity, p3: entity, p4: DamageType): void</code></pre>
 
 对目标造成伤害，同时记录直接伤害实体和来源实体。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:154`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:149`
 
 <a id="api-34bf31ca102460c0"></a>
 
@@ -86,7 +86,7 @@
 
 对目标造成伤害，并记录来源坐标。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:140`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:137`
 
 <a id="api-300a2d3e561d1787"></a>
 
@@ -96,13 +96,13 @@
 
 对目标造成伤害，使用指定坐标作为伤害位置。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:38`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:42`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damageAtResult(p0: entity, p1: float, p2: pos3): CommandResult</code></pre>
 
 对目标造成通用伤害，使用指定坐标作为伤害位置。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:14`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:18`
 
 <a id="api-053379456d075900"></a>
 
@@ -112,13 +112,13 @@
 
 对目标造成伤害，并记录造成伤害的实体。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:32`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:36`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damageByResult(p0: entity, p1: float, p2: entity): CommandResult</code></pre>
 
 对目标造成通用伤害，把第三个参数指定为伤害实体。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:17`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:21`
 
 <a id="api-e4a383b74c2e342e"></a>
 
@@ -128,13 +128,13 @@
 
 对目标造成伤害，同时记录直接伤害实体和来源实体。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:35`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:39`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damageFromResult(p0: entity, p1: float, p2: entity, p3: entity): CommandResult</code></pre>
 
 对目标造成通用伤害，分别指定直接造成伤害的实体和伤害来源。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:20`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:24`
 
 <a id="api-156242ba9f26e00e"></a>
 
@@ -144,13 +144,13 @@
 
 对目标造成指定类型的伤害，返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:29`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:33`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damageResult(p0: entity, p1: float): CommandResult</code></pre>
 
 用通用伤害类型对目标造成指定伤害，返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:11`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:15`
 
 <a id="api-a9dfb521eee7c992"></a>
 
@@ -160,7 +160,7 @@
 
 为目标的装备添加指定种类和等级的附魔。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:164`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:158`
 
 <a id="api-3a3863bda0da5778"></a>
 
@@ -170,13 +170,13 @@
 
 给目标的手持物品添加指定种类和等级的附魔。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:47`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:51`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func enchantResult(p0: entity, p1: Enchant): CommandResult</code></pre>
 
 给目标的手持物品添加一级附魔。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:26`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:30`
 
 <a id="api-e2a87a09833630c5"></a>
 
@@ -186,13 +186,13 @@
 
 把给定区域内指定的生物群系替换为另一种。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:222`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:210`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func fillBiome(p0: Area, p1: Biome): CommandResult</code></pre>
 
 设置给定区域的生物群系。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:212`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:201`
 
 <a id="api-54bb3f1cd7260a34"></a>
 
@@ -202,7 +202,7 @@
 
 用指定方块填充给定区域中的空气。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:173`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:166`
 
 <a id="api-97c2731eee9a28f8"></a>
 
@@ -212,7 +212,7 @@
 
 用指定方块填充区域的外层。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:50`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:54`
 
 <a id="api-c4a539801a2eb60f"></a>
 
@@ -222,19 +222,19 @@
 
 按指定填充模式替换匹配的方块。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:203`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:193`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func fillReplace(p0: Area, p1: BlockState, p2: BlockPredicate): CommandResult</code></pre>
 
 替换给定区域内符合方块谓词的方块。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:193`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:184`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func fillReplace(p0: Area, p1: BlockState): CommandResult</code></pre>
 
 用指定方块状态填充给定区域。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:183`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:175`
 
 <a id="api-31c36c038959a5d6"></a>
 
@@ -244,7 +244,7 @@
 
 标记两个位置覆盖的区块，使它们保持加载。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:234`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:221`
 
 <a id="api-3c0f16c134d7eafb"></a>
 
@@ -254,7 +254,7 @@
 
 查询指定位置的区块是否设置为强制加载。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:264`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:248`
 
 <a id="api-ffbbe30fcb4be548"></a>
 
@@ -264,7 +264,7 @@
 
 列出当前维度中被强制加载的区块。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:274`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:257`
 
 <a id="api-57b6c63fc9c80d1e"></a>
 
@@ -274,7 +274,7 @@
 
 取消两个位置覆盖的区块的强制加载。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:244`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:230`
 
 <a id="api-fc07c0f4aa54c385"></a>
 
@@ -284,7 +284,7 @@
 
 取消当前维度中所有区块的强制加载。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:254`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:239`
 
 <a id="api-660cd285d04700ea"></a>
 
@@ -294,13 +294,13 @@
 
 向目标玩家发放指定数量的物品。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:296`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:277`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func give(p0: entity, p1: Item): CommandResult</code></pre>
 
 向目标玩家发放指定物品。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:286`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:268`
 
 <a id="api-7d323c9109f64692"></a>
 
@@ -310,13 +310,13 @@
 
 显示命令帮助。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:305`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:285`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func help(p0: string): CommandResult</code></pre>
 
 显示指定命令的帮助。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:312`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:291`
 
 <a id="api-31ca231901c04bfa"></a>
 
@@ -326,13 +326,13 @@
 
 对指定物品栏槽位应用物品修饰器。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:77`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:81`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemModify(p0: pos3, p1: Slot, p2: ItemModifier): CommandResult</code></pre>
 
 对指定物品栏槽位应用物品修饰器。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:80`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:84`
 
 <a id="api-ccf3766c2a91e9df"></a>
 
@@ -342,25 +342,25 @@
 
 把目标实体的一个物品栏槽位替换为指定数量的物品。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:59`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:63`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplace(p0: entity, p1: Slot, p2: Item): CommandResult</code></pre>
 
 替换指定物品栏槽位中的物品。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:53`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:57`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplace(p0: pos3, p1: Slot, p2: Item, p3: int): CommandResult</code></pre>
 
 替换指定物品栏槽位中的物品。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:62`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:66`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplace(p0: pos3, p1: Slot, p2: Item): CommandResult</code></pre>
 
 把指定方块的一个物品栏槽位替换为一件物品。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:56`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:60`
 
 <a id="api-1b6f08088e319a31"></a>
 
@@ -370,25 +370,25 @@
 
 将物品从来源槽位复制到目标槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:65`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:69`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplaceFrom(p0: entity, p1: Slot, p2: pos3, p3: Slot): CommandResult</code></pre>
 
 将物品从来源槽位复制到目标槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:68`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:72`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplaceFrom(p0: pos3, p1: Slot, p2: entity, p3: Slot): CommandResult</code></pre>
 
 将物品从来源槽位复制到目标槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:71`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:75`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplaceFrom(p0: pos3, p1: Slot, p2: pos3, p3: Slot): CommandResult</code></pre>
 
 将物品从来源槽位复制到目标槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:74`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:78`
 
 <a id="api-cb19a0f85b590e09"></a>
 
@@ -398,7 +398,7 @@
 
 开始记录服务器的 Java Flight Recorder 数据。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:324`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:302`
 
 <a id="api-a899213895447171"></a>
 
@@ -408,7 +408,7 @@
 
 停止记录服务器的 Java Flight Recorder 数据。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:334`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:311`
 
 <a id="api-6e67107142f1e613"></a>
 
@@ -418,7 +418,7 @@
 
 将目标玩家踢出服务器，并显示指定原因。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:346`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:322`
 
 <a id="api-2511fd1d3f55f3e9"></a>
 
@@ -428,13 +428,13 @@
 
 杀死当前命令执行者。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:355`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:330`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func kill(p0: entity): CommandResult</code></pre>
 
 杀死指定目标实体。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:362`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:336`
 
 <a id="api-bfe5da9900c68f46"></a>
 
@@ -444,7 +444,7 @@
 
 杀死指定目标实体，返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:41`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:45`
 
 <a id="api-14867b4b417fbfee"></a>
 
@@ -454,7 +454,7 @@
 
 列出在线玩家。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:371`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:344`
 
 <a id="api-053b6b33640b0cd2"></a>
 
@@ -464,19 +464,19 @@
 
 查找指定生物群系。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:387`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:358`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func locate(p0: Poi): CommandResult</code></pre>
 
 查找指定兴趣点。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:397`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:367`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func locate(p0: Structure): CommandResult</code></pre>
 
 查找指定结构。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:380`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:352`
 
 <a id="api-6f107dec38b45741"></a>
 
@@ -486,7 +486,7 @@
 
 从指定战利品表生成物品，交给目标玩家。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:409`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:16`
 
 <a id="api-5d6e26b4f2e61f07"></a>
 
@@ -496,7 +496,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，交给目标玩家。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:481`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:81`
 
 <a id="api-229dfd9a562f1e7b"></a>
 
@@ -506,7 +506,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，交给目标玩家。使用指定物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:491`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:90`
 
 <a id="api-235c39834ed07b23"></a>
 
@@ -516,7 +516,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，交给目标玩家。使用执行者主手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:501`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:99`
 
 <a id="api-5207a05323e6fcc7"></a>
 
@@ -526,7 +526,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，交给目标玩家。使用执行者副手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:512`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:109`
 
 <a id="api-c5d553427e9ffcbc"></a>
 
@@ -536,7 +536,7 @@
 
 生成指定实体的掉落物，交给目标玩家。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:649`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:233`
 
 <a id="api-bcc0dcfa7bffeec7"></a>
 
@@ -546,7 +546,7 @@
 
 生成指定位置方块的掉落物，交给目标玩家。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:721`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:298`
 
 <a id="api-c31c9c0c07fe39c0"></a>
 
@@ -556,7 +556,7 @@
 
 生成指定位置方块的掉落物，交给目标玩家。使用指定物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:731`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:307`
 
 <a id="api-800e0dcf9ad11f3d"></a>
 
@@ -566,7 +566,7 @@
 
 生成指定位置方块的掉落物，交给目标玩家。使用执行者主手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:741`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:316`
 
 <a id="api-84c20dc5bdb373ee"></a>
 
@@ -576,7 +576,7 @@
 
 生成指定位置方块的掉落物，交给目标玩家。使用执行者副手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:751`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:325`
 
 <a id="api-f5a85368b9deac33"></a>
 
@@ -586,13 +586,13 @@
 
 生成指定实体的掉落物，放入目标方块的容器。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:659`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:242`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootInsert(p0: pos3, p1: LootTable): CommandResult</code></pre>
 
 从指定战利品表生成物品，放入目标方块的容器。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:419`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:25`
 
 <a id="api-c6924cf68bc374a2"></a>
 
@@ -602,7 +602,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，放入目标方块的容器。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:522`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:118`
 
 <a id="api-770a68b1bcb0658e"></a>
 
@@ -612,7 +612,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，放入目标方块的容器。使用指定物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:533`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:128`
 
 <a id="api-8280525a2f89f92c"></a>
 
@@ -622,7 +622,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，放入目标方块的容器。使用执行者主手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:544`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:138`
 
 <a id="api-fe7c883399ce113c"></a>
 
@@ -632,7 +632,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，放入目标方块的容器。使用执行者副手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:555`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:148`
 
 <a id="api-f3b46d28b313b370"></a>
 
@@ -642,7 +642,7 @@
 
 生成指定位置方块的掉落物，放入目标方块的容器。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:761`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:334`
 
 <a id="api-ede77935067eed71"></a>
 
@@ -652,7 +652,7 @@
 
 生成指定位置方块的掉落物，放入目标方块的容器。使用指定物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:771`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:343`
 
 <a id="api-ec082d57eb4d4790"></a>
 
@@ -662,7 +662,7 @@
 
 生成指定位置方块的掉落物，放入目标方块的容器。使用执行者主手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:782`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:353`
 
 <a id="api-c2648c8873cef95d"></a>
 
@@ -672,7 +672,7 @@
 
 生成指定位置方块的掉落物，放入目标方块的容器。使用执行者副手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:793`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:363`
 
 <a id="api-a32176b007402c59"></a>
 
@@ -682,49 +682,49 @@
 
 生成指定实体的掉落物，写入目标实体的物品栏槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:689`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:269`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: entity, p1: Slot, p2: int, p3: entity): CommandResult</code></pre>
 
 生成指定实体的掉落物，写入目标实体的物品栏槽位。最多写入指定数量的槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:711`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:289`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: entity, p1: Slot, p2: LootTable, p3: int): CommandResult</code></pre>
 
 从指定战利品表生成物品，写入目标实体的物品栏槽位。最多写入指定数量的槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:471`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:72`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: entity, p1: Slot, p2: LootTable): CommandResult</code></pre>
 
 从指定战利品表生成物品，写入目标实体的物品栏槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:449`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:52`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: pos3, p1: Slot, p2: entity): CommandResult</code></pre>
 
 生成指定实体的掉落物，写入目标方块的物品栏槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:679`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:260`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: pos3, p1: Slot, p2: int, p3: entity): CommandResult</code></pre>
 
 生成指定实体的掉落物，写入目标方块的物品栏槽位。最多写入指定数量的槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:700`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:279`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: pos3, p1: Slot, p2: LootTable, p3: int): CommandResult</code></pre>
 
 从指定战利品表生成物品，写入目标方块的物品栏槽位。最多写入指定数量的槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:460`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:62`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: pos3, p1: Slot, p2: LootTable): CommandResult</code></pre>
 
 从指定战利品表生成物品，写入目标方块的物品栏槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:439`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:43`
 
 <a id="api-0fca58a25e70ce90"></a>
 
@@ -734,25 +734,25 @@
 
 按指定战利品表和钓鱼位置生成掉落物，写入目标实体的物品栏槽位。最多写入指定数量的槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:639`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:224`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceFish(p0: entity, p1: Slot, p2: LootTable, p3: pos3): CommandResult</code></pre>
 
 按指定战利品表和钓鱼位置生成掉落物，写入目标实体的物品栏槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:617`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:204`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceFish(p0: pos3, p1: Slot, p2: int, p3: LootTable, p4: pos3): CommandResult</code></pre>
 
 按指定战利品表和钓鱼位置生成掉落物，写入目标方块的物品栏槽位。最多写入指定数量的槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:628`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:214`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceFish(p0: pos3, p1: Slot, p2: LootTable, p3: pos3): CommandResult</code></pre>
 
 按指定战利品表和钓鱼位置生成掉落物，写入目标方块的物品栏槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:607`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:195`
 
 <a id="api-788e06485c461122"></a>
 
@@ -762,25 +762,25 @@
 
 生成指定位置方块的掉落物，写入目标实体的物品栏槽位。最多写入指定数量的槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:875`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:437`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceMine(p0: entity, p1: Slot, p2: pos3): CommandResult</code></pre>
 
 生成指定位置方块的掉落物，写入目标实体的物品栏槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:853`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:417`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceMine(p0: pos3, p1: Slot, p2: int, p3: pos3): CommandResult</code></pre>
 
 生成指定位置方块的掉落物，写入目标方块的物品栏槽位。最多写入指定数量的槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:864`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:427`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceMine(p0: pos3, p1: Slot, p2: pos3): CommandResult</code></pre>
 
 生成指定位置方块的掉落物，写入目标方块的物品栏槽位。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:843`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:408`
 
 <a id="api-658814bce822aa89"></a>
 
@@ -790,13 +790,13 @@
 
 生成指定实体的掉落物，放到目标位置。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:669`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:251`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootSpawn(p0: pos3, p1: LootTable): CommandResult</code></pre>
 
 从指定战利品表生成物品，放到目标位置。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:429`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:34`
 
 <a id="api-7540152b687ff694"></a>
 
@@ -806,7 +806,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，放到目标位置。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:565`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:157`
 
 <a id="api-073aa76f4e1f80d1"></a>
 
@@ -816,7 +816,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，放到目标位置。使用指定物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:575`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:166`
 
 <a id="api-ae262841aaa053bb"></a>
 
@@ -826,7 +826,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，放到目标位置。使用执行者主手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:586`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:176`
 
 <a id="api-9041a6f3458757ff"></a>
 
@@ -836,7 +836,7 @@
 
 按指定战利品表和钓鱼位置生成掉落物，放到目标位置。使用执行者副手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:597`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:186`
 
 <a id="api-4dbcd584f624a52b"></a>
 
@@ -846,7 +846,7 @@
 
 生成指定位置方块的掉落物，放到目标位置。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:803`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:372`
 
 <a id="api-bf4703368ed24481"></a>
 
@@ -856,7 +856,7 @@
 
 生成指定位置方块的掉落物，放到目标位置。使用指定物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:813`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:381`
 
 <a id="api-849bbd182c163240"></a>
 
@@ -866,7 +866,7 @@
 
 生成指定位置方块的掉落物，放到目标位置。使用执行者主手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:823`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:390`
 
 <a id="api-1742afe9411e1902"></a>
 
@@ -876,7 +876,7 @@
 
 生成指定位置方块的掉落物，放到目标位置。使用执行者副手的物品作为工具。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:833`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:399`
 
 <a id="api-eb86e0437b45a16e"></a>
 
@@ -886,7 +886,7 @@
 
 以命令执行者的身份广播一条动作消息。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:887`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:16`
 
 <a id="api-b5bb51bc2fe49a93"></a>
 
@@ -896,7 +896,7 @@
 
 解除指定玩家的服务器封禁。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:899`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:27`
 
 <a id="api-b3bcaa636cbc758f"></a>
 
@@ -906,7 +906,7 @@
 
 解除对指定 IP 地址的服务器封禁。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:911`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:38`
 
 <a id="api-4f9225e0e0833615"></a>
 
@@ -916,25 +916,25 @@
 
 为指定玩家显示粒子。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:963`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:85`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func particle(p0: Particle, p1: pos3, p2: pos3, p3: float, p4: int): CommandResult</code></pre>
 
 按给定的扩散范围、速度和数量生成粒子。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:943`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:67`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func particle(p0: Particle, p1: pos3): CommandResult</code></pre>
 
 在指定位置生成粒子。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:933`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:58`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func particle(p0: Particle): CommandResult</code></pre>
 
 在当前执行位置生成粒子。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:923`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:49`
 
 <a id="api-d9cfc2faf4edfcab"></a>
 
@@ -944,13 +944,13 @@
 
 用强制可见模式为指定玩家显示粒子。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:973`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:94`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func particleForce(p0: Particle, p1: pos3, p2: pos3, p3: float, p4: int): CommandResult</code></pre>
 
 用强制可见模式生成粒子。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:953`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:76`
 
 <a id="api-d00411e80b2267b0"></a>
 
@@ -960,7 +960,7 @@
 
 开始记录服务器性能数据。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:984`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:104`
 
 <a id="api-cdcc3c798aa16b86"></a>
 
@@ -970,7 +970,7 @@
 
 停止记录服务器性能数据。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:991`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:110`
 
 <a id="api-50b8ffec322e7036"></a>
 
@@ -980,43 +980,43 @@
 
 在指定位置放置已配置的地物。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1007`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:124`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: ConfiguredFeature): void</code></pre>
 
 在当前执行位置放置已配置的地物。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1000`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:118`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: string, p1: pos3, p2: PlaceRotation, p3: PlaceMirror, p4: float, p5: int): void</code></pre>
 
 按给定旋转、镜像、完整度和种子放置结构模板。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1042`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:154`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: Structure, p1: pos3): void</code></pre>
 
 在指定位置放置指定结构。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1035`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:148`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: Structure): void</code></pre>
 
 在当前执行位置放置指定结构。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1028`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:142`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: TemplatePool, p1: string, p2: int, p3: pos3): void</code></pre>
 
 在指定位置放置模板池中的结构。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1021`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:136`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: TemplatePool, p1: string, p2: int): void</code></pre>
 
 从模板池中放置结构，使用给定的目标名称和深度。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1014`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:130`
 
 <a id="api-3acc672374ea9ff4"></a>
 
@@ -1026,7 +1026,7 @@
 
 用严格模式放置结构模板。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1049`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:160`
 
 <a id="api-159d53205b0b8cd4"></a>
 
@@ -1036,7 +1036,7 @@
 
 按指定声音类别、目标、位置、音量、音调和最小音量播放声音。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1058`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:168`
 
 <a id="api-3f0b0b0df30127bc"></a>
 
@@ -1046,7 +1046,7 @@
 
 按指定权限、游戏模式和端口向局域网玩家开放世界。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1070`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:179`
 
 <a id="api-8ec0d3d2dedfff20"></a>
 
@@ -1056,7 +1056,7 @@
 
 重新加载已启用的数据包。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1079`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:187`
 
 <a id="api-6e353cc2c123318a"></a>
 
@@ -1066,7 +1066,7 @@
 
 保存世界数据。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1088`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:195`
 
 <a id="api-6cf9563091291757"></a>
 
@@ -1076,7 +1076,7 @@
 
 保存世界数据并写入磁盘。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1097`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:203`
 
 <a id="api-fd6a35c175415f15"></a>
 
@@ -1086,7 +1086,7 @@
 
 关闭自动保存。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1104`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:209`
 
 <a id="api-af2576c39fe96c09"></a>
 
@@ -1096,7 +1096,7 @@
 
 开启自动保存。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1111`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:215`
 
 <a id="api-dacdd77e708e628d"></a>
 
@@ -1106,7 +1106,7 @@
 
 在聊天栏广播消息。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1120`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:223`
 
 <a id="api-ae64dc8ab9043daa"></a>
 
@@ -1116,7 +1116,7 @@
 
 显示世界种子。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1131`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:233`
 
 <a id="api-1410d9c0b7df563d"></a>
 
@@ -1126,7 +1126,7 @@
 
 用指定替换模式在给定位置放置方块。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1143`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:244`
 
 <a id="api-a93bd563342edc96"></a>
 
@@ -1136,7 +1136,7 @@
 
 以分钟为单位设置玩家闲置超时。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1155`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:255`
 
 <a id="api-2888de2bf32dd46c"></a>
 
@@ -1146,7 +1146,7 @@
 
 设置世界出生点和朝向角度。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1166`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:265`
 
 <a id="api-1a6c032c3103ed26"></a>
 
@@ -1156,13 +1156,13 @@
 
 按指定间距和范围把目标实体分散到中心周围。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1178`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:276`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func spreadplayers(p0: pos2, p1: float, p2: float, p3: int, p4: bool, p5: entity): CommandResult</code></pre>
 
 把目标实体分散到给定最高高度以下。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1188`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:285`
 
 <a id="api-dc3b71f41b2d5e49"></a>
 
@@ -1172,7 +1172,7 @@
 
 停止服务器。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1197`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:293`
 
 <a id="api-3d0480c313600a70"></a>
 
@@ -1182,7 +1182,7 @@
 
 停止目标玩家正在听到的所有声音。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1208`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:303`
 
 <a id="api-ababff262bebdff4"></a>
 
@@ -1192,19 +1192,19 @@
 
 停止目标玩家正在听到的指定声音。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1228`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:321`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func stopSound(p0: entity, p1: SoundType, p2: Sound): CommandResult</code></pre>
 
 按声音名称和类别停止目标玩家正在听到的声音。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1238`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:330`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func stopSound(p0: entity, p1: SoundType): CommandResult</code></pre>
 
 停止目标玩家正在听到的指定类别的声音。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1218`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:312`
 
 <a id="api-f3a6135aca156f72"></a>
 
@@ -1214,25 +1214,25 @@
 
 在保存的位置和维度生成指定实体，用 NBT 对象指定初始数据。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1272`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:360`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func summon(p0: EntityType, p1: ContextPosition): CommandResult</code></pre>
 
 在保存的位置和维度生成指定实体，使用原版默认数据。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1267`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:356`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func summon(p0: EntityType, p1: pos3, p2: nbt): CommandResult</code></pre>
 
 在指定位置用给定 NBT 数据生成实体。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1260`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:350`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func summon(p0: EntityType, p1: pos3): CommandResult</code></pre>
 
 在指定位置生成实体。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1250`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:341`
 
 <a id="api-6b7800499d2580ea"></a>
 
@@ -1242,7 +1242,7 @@
 
 给命令执行者所在队伍发送消息。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1282`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:369`
 
 <a id="api-65a299c7427e13c9"></a>
 
@@ -1252,7 +1252,7 @@
 
 给目标玩家发送带格式的文本。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1294`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:380`
 
 <a id="api-cde67a826a439807"></a>
 
@@ -1262,7 +1262,7 @@
 
 清除目标玩家当前显示的标题。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1308`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:393`
 
 <a id="api-c784f23672f374e1"></a>
 
@@ -1272,7 +1272,7 @@
 
 重置目标玩家的标题及其显示时间。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1318`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:402`
 
 <a id="api-18868f4eeb97d1a6"></a>
 
@@ -1282,7 +1282,7 @@
 
 设置标题淡入、停留和淡出的时间。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1332`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:414`
 
 <a id="api-cec0b37593adc335"></a>
 
@@ -1292,7 +1292,7 @@
 
 用游戏刻设置标题的淡入、停留和淡出时间。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:83`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:87`
 
 <a id="api-120f41d8c3ae6f41"></a>
 
@@ -1302,7 +1302,7 @@
 
 在指定标题区域显示带格式的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1325`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:408`
 
 <a id="api-db274bd74ec95a59"></a>
 
@@ -1312,7 +1312,7 @@
 
 用原版 `tm` 命令给执行者所在队伍发送消息。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1344`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:425`
 
 <a id="api-b834a91abe4157ad"></a>
 
@@ -1322,7 +1322,7 @@
 
 把目标玩家转移到指定地址和端口的服务器。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1356`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:436`
 
 ## CommandResult
 

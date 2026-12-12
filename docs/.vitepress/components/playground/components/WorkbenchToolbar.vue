@@ -43,7 +43,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", shortcuts));
         :aria-pressed="optimization === 2"
         aria-controls="smithing-output"
         @click="emit('toggleOptimization')"
-      ><i class="cb-pip" :class="{ chain: optimization === 2 }" aria-hidden="true"></i>O2 Pipeline</button>
+      ><i class="cb-pip" :class="{ chain: optimization === 2 }" aria-hidden="true"></i>{{ chinese ? "优化" : "Optimization" }} O{{ optimization }}</button>
       <span v-else class="workbench-slot nv-slot"><i class="cb-pip chain"></i>O2 Pipeline</span>
       <span class="workbench-slot nv-slot">MC {{ minecraftTarget }}</span>
       <svg class="flow-symbol flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>

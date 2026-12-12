@@ -17,6 +17,7 @@ MNI 工程同步后，Kotlin 源码可以导航到编译器 API 和 Maven 依赖
 ```mcfpp
 func add(left: int, right: int): int = example.mni.Arithmetic.add
 
+@Run
 func main() {
     print(add(20, 22))
 }

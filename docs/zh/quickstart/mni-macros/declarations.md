@@ -32,6 +32,7 @@ class AnswerProcessor : TemplateProcessor {
 @Answer
 data Reward {}
 
+@Run
 func main() {
     var reward = Reward()
     print(reward.answer())

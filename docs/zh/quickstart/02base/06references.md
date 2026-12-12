@@ -15,6 +15,7 @@ func increase(counter: ScoreRef) {
     }
 }
 
+@Run
 func main() {
     /scoreboard objectives add points dummy
     /scoreboard players set counter points 0
@@ -30,6 +31,7 @@ func main() {
 ## 读取和更新 NBT
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     /data modify storage demo:state counter set value 5
 
@@ -54,11 +56,12 @@ func main() {
 | `nbtEntityRef<T>(target, path)` | 实体 NBT 路径 |
 | `nbtBlockRef<T>(dimension, x, y, z, path)` | 指定维度和绝对坐标的方块 NBT |
 | `target.score[objective]` | 实体分数 |
-| `target.dat.field` | 实体结构中的字段 |
+| `target.dat().Air` | 按原始大小写选择实体的 Air 字段 |
 
 ## 复制与改指向
 
 ```mcfpp api=mcfpp-reference
+@Run
 func main() {
     /scoreboard objectives add points dummy
 
@@ -78,4 +81,4 @@ func main() {
 创建引用时，编译器安排代码计算一次地址参数和索引。地址如果包含选择器，读写时才查找实体。用 `ctx.executor` 创建的地址应在当前回调或它直接调用的函数中使用。需要留到之后再读写时，可以用固定的分数持有者、存储 ID、实体 UUID 或方块位置创建地址。
 
 
-旧发行包的反射依赖错误和源码查看方法见[构建问题处理](../01project/05troubleshooting)。
+要区分零分与缺失的分数、在同一地址上运算，或通过字段访问自定义 NBT，请继续阅读[计分板运算与 NBT 视图](../minecraft/projections)。

@@ -11,6 +11,7 @@ Number conversion changes the representation of a value. For example, convert a 
 `toInt`, `toFloat`, `toByte`, `toShort`, `toLong`, and `toDouble` return a value of the specified type.
 
 ```mcfpp
+@Run
 func main() {
     var speed = 3.75
     var whole = toInt(speed)
@@ -33,6 +34,7 @@ Conversions between `long` or `double` and runtime floating-point values use Min
 Here, `view` and `source` access the same list. A write through `view` changes the value visible through `source`.
 
 ```mcfpp
+@Run
 func main() {
     var source = [1, 2, 3]
     var view = source as list<int>
@@ -44,6 +46,7 @@ func main() {
 Ordinary assignment copies the value. Compare `copy` in this example:
 
 ```mcfpp
+@Run
 func main() {
     var source = [1, 2, 3]
     var copy = source

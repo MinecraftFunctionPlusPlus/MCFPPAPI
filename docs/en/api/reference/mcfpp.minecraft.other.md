@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft.other
 
-[All namespaces](./)
+[All namespaces](./) · [Types, fields and enums](./mcfpp.minecraft.other.types.md) · [Choose block states and region commands](../../quickstart/minecraft/commands)
 
 Import this namespace with `import mcfpp.minecraft.other:*`.
 

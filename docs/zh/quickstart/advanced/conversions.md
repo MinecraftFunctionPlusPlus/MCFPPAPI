@@ -11,6 +11,7 @@ lastUpdated: true
 `toInt`、`toFloat`、`toByte`、`toShort`、`toLong` 和 `toDouble` 接收数值，返回指定类型。
 
 ```mcfpp
+@Run
 func main() {
     var speed = 3.75
     var whole = toInt(speed)
@@ -33,6 +34,7 @@ func main() {
 下面的 `view` 与 `source` 指向同一列表。通过 `view` 写入的值也能从 `source` 读到。
 
 ```mcfpp
+@Run
 func main() {
     var source = [1, 2, 3]
     var view = source as list<int>
@@ -44,6 +46,7 @@ func main() {
 普通赋值遵循值复制规则。比较下面的 `copy`：
 
 ```mcfpp
+@Run
 func main() {
     var source = [1, 2, 3]
     var copy = source

@@ -9,6 +9,7 @@ import showcase.editor.services:*
 typealias Task as Mission
 
 /// 在 Mission 上执行跳转定义、重命名、悬停、参数提示和 Find Usages。
+@Run
 func main() {
     var mission: Mission = {name: "探索遗迹", points: 15}
     var result = reward(mission)

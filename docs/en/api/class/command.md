@@ -11,12 +11,13 @@ package example.mni
 
 import top.mcfpp.annotations.MNIFunction
 import top.mcfpp.command.Command
+import top.mcfpp.mni.NativeCallContext
 import top.mcfpp.model.function.Function
 
 object CommandMessages {
     @JvmStatic
     @MNIFunction
-    fun ready() {
+    fun ready(context: NativeCallContext) {
         val command = Command("say").build("Ready")
         Function.addCommand(command)
     }

@@ -19,6 +19,7 @@ func classify(score: int) {
     }
 }
 
+@Run
 func main() {
     external score: int = 7
     classify(score)
@@ -32,6 +33,7 @@ func main() {
 `while` 在执行循环体前检查条件。`do while` 先执行一次循环体，再检查条件。
 
 ```mcfpp
+@Run
 func main() {
     external count: int = 0
     while count < 3 {
@@ -50,6 +52,7 @@ func main() {
 ## 遍历列表
 
 ```mcfpp
+@Run
 func main() {
     var rewards: list<int> = [10, 20, 30]
     for (reward: rewards) {

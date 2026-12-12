@@ -2,11 +2,27 @@
 
 # mcfpp.lang
 
-[All namespaces](./)
+[All namespaces](./) · [Types, fields and enums](./mcfpp.lang.types.md) · [Calculate rewards with list callbacks](../../quickstart/advanced/collections)
 
 Import this namespace with `import mcfpp.lang:*`.
 
 ## Namespace functions
+
+<a id="api-60cdd6f4c8e7e4ad"></a>
+
+### blockAt
+
+<pre class="mcfpp-reference-signature" v-pre><code>func blockAt(dimension: string, position: pos3): BlockRef</code></pre>
+
+Uses an absolute `pos3` and rounds each axis down.
+
+Source `src/main/mcfpp/lang/reference.mcfpp:14`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func blockAt(dimension: string, x: int, y: int, z: int): BlockRef</code></pre>
+
+Captures a dimension and absolute block coordinates. Use `dat()` to access NBT there.
+
+Source `src/main/mcfpp/lang/reference.mcfpp:12`
 
 <a id="api-16cd94b5246bf310"></a>
 
@@ -94,7 +110,7 @@ Source `src/main/mcfpp/lang/sys.mcfpp:21`
 
 Runs after `interval` ticks and repeats at that interval. Returning `false` stops the loop.
 
-Source `src/main/mcfpp/lang/scheduler.mcfpp:4`
+Source `src/main/mcfpp/lang/scheduler.mcfpp:6`
 
 <a id="api-9aaebe6a5e93f62c"></a>
 
@@ -210,7 +226,7 @@ Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
 
 Runs the callback once after `delay` ticks. A zero delay runs it immediately.
 
-Source `src/main/mcfpp/lang/scheduler.mcfpp:6`
+Source `src/main/mcfpp/lang/scheduler.mcfpp:8`
 
 <a id="api-33b4ffff66f00741"></a>
 
@@ -271,6 +287,12 @@ Source `src/main/mcfpp/lang/entity.mcfpp:32`
 Starts on the next tick. The callback receives a zero-based execution index. Returning `false` stops the loop.
 
 Source `src/main/mcfpp/lang/scheduler.mcfpp:2`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func tick(delay: int, callback: (int) -&gt; bool)</code></pre>
+
+Runs every tick after waiting `delay` ticks. A zero delay starts on the next tick.
+
+Source `src/main/mcfpp/lang/scheduler.mcfpp:4`
 
 <a id="api-a9d35bcf910909dc"></a>
 
@@ -1236,6 +1258,42 @@ Runs as the executor’s vehicle and keeps the caller’s position. Requires Min
 
 Source `src/main/kotlin/top/mcfpp/core/lang/context/ContextCallbacks.kt`
 
+## fvec2
+
+<a id="api-9fc0040393cf4d02"></a>
+
+### fvec2.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+Returns the Euclidean length as a float. Requires Minecraft 26.3 or later.
+
+Source `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
+
+## fvec3
+
+<a id="api-c88d5db63c319356"></a>
+
+### fvec3.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+Returns the Euclidean length as a float. Requires Minecraft 26.3 or later.
+
+Source `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
+
+## fvec4
+
+<a id="api-3f1b114d8b4ba486"></a>
+
+### fvec4.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+Returns the Euclidean length as a float. Requires Minecraft 26.3 or later.
+
+Source `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
+
 ## ImmutableList
 
 <a id="api-b7ccd532d1e87c70"></a>
@@ -1331,6 +1389,42 @@ Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
 Limits the value to the inclusive interval.
 
 Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
+
+## ivec2
+
+<a id="api-eefb80bdfab62b39"></a>
+
+### ivec2.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+Returns the Euclidean length as a float. Requires Minecraft 26.3 or later.
+
+Source `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
+
+## ivec3
+
+<a id="api-157f372f6c36c394"></a>
+
+### ivec3.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+Returns the Euclidean length as a float. Requires Minecraft 26.3 or later.
+
+Source `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
+
+## ivec4
+
+<a id="api-1932db11d520a957"></a>
+
+### ivec4.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+Returns the Euclidean length as a float. Requires Minecraft 26.3 or later.
+
+Source `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
 
 ## list
 
@@ -1542,11 +1636,11 @@ Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
 
 ### list&lt;E&gt; / ImmutableList&lt;E&gt;.filter
 
-<pre class="mcfpp-reference-signature" v-pre><code>func filter(predicate: (E) -&gt; bool): list&lt;E&gt;</code></pre>
+<pre class="mcfpp-reference-signature" v-pre><code>func filter(predicate: (T0) -&gt; bool): list&lt;T0&gt;</code></pre>
 
-Keeps elements that satisfy the predicate in their original order.
+Keeps the elements for which the predicate returns true, in their original order.
 
-Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
+Source `src/main/kotlin/top/mcfpp/mni/CollectionMacros.kt:20`
 
 <a id="api-a5463a7a12f66f93"></a>
 
@@ -1588,11 +1682,11 @@ Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
 
 ### list&lt;E&gt; / ImmutableList&lt;E&gt;.fold
 
-<pre class="mcfpp-reference-signature" v-pre><code>func fold(initial: R, combine: (R, E) -&gt; R): R</code></pre>
+<pre class="mcfpp-reference-signature" v-pre><code>func fold(initial: T1, operation: (T1, T0) -&gt; T1): T1</code></pre>
 
-Starts with the initial value and combines the current result with each element. An empty list returns the initial value.
+Combines the initial value with each element in order. An empty list returns the initial value.
 
-Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
+Source `src/main/kotlin/top/mcfpp/mni/CollectionMacros.kt:30`
 
 <a id="api-2db86dfb02168a5b"></a>
 
@@ -1668,11 +1762,11 @@ Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
 
 ### list&lt;E&gt; / ImmutableList&lt;E&gt;.map
 
-<pre class="mcfpp-reference-signature" v-pre><code>func map(transform: (E) -&gt; R): list&lt;R&gt;</code></pre>
+<pre class="mcfpp-reference-signature" v-pre><code>func map(transform: (T0) -&gt; T1): list&lt;T1&gt;</code></pre>
 
-Transforms every element and collects the results in order.
+Transforms each element in order and returns a new list of the results.
 
-Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
+Source `src/main/kotlin/top/mcfpp/mni/CollectionMacros.kt:10`
 
 <a id="api-3aaabab97ce70891"></a>
 
@@ -1936,7 +2030,7 @@ Source `src/main/mcfpp/lang/MapEntry.mcfpp:6`
 
 Returns a merged copy of two NBT compounds. Keys from `other` take precedence. If both values are compounds, the merge also combines their fields.
 
-Source `src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt:12`
+Source `src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt:14`
 
 <a id="api-3a775752798db191"></a>
 
@@ -1946,9 +2040,39 @@ Source `src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt:12`
 
 Creates a text component that displays the receiver value.
 
-Source `src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt:34`
+Source `src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt:37`
 
 ## NBTRef
+
+<a id="api-6490da18d30468a3"></a>
+
+### NBTRef.copyFrom
+
+<pre class="mcfpp-reference-signature" v-pre><code>func copyFrom(source: NBTRef&lt;T&gt;): void</code></pre>
+
+Copies a readable value from another NBT reference of the same target type. A missing source leaves the destination intact.
+
+Source `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:124`
+
+<a id="api-5564b41b48f80371"></a>
+
+### NBTRef.path
+
+<pre class="mcfpp-reference-signature" v-pre><code>func path&lt;U&gt;(path: string): NBTRef&lt;U&gt;</code></pre>
+
+Appends a path to this address and returns a reference to the child.
+
+Source `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:61`
+
+<a id="api-46bb164db42838ce"></a>
+
+### NBTRef.remove
+
+<pre class="mcfpp-reference-signature" v-pre><code>func remove(): void</code></pre>
+
+Removes data at this NBT address. A missing path has no effect.
+
+Source `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:130`
 
 <a id="api-2bbeebf742245176"></a>
 
@@ -1956,19 +2080,29 @@ Source `src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt:34`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func set(value: T): void</code></pre>
 
-Writes the supplied value through the receiver Minecraft address.
+Writes a value of the referenced type at this NBT address.
 
-Source `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:31`
+Source `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:112`
 
 <a id="api-de8f2716a1cd649d"></a>
 
 ### NBTRef.tryRead
 
-<pre class="mcfpp-reference-signature" v-pre><code>func tryRead(action: (T) -&gt; void): bool</code></pre>
+<pre class="mcfpp-reference-signature" v-pre><code>func tryRead(callback: (T) -&gt; void): bool</code></pre>
 
-Reads the addressed NBT. It calls the callback immediately and returns `true` when the value exists.
+Reads once. On success, calls the callback in the current execution context with a snapshot and returns true.
 
-Source `src/main/kotlin/top/mcfpp/core/lang/ref/ReferenceReadCallbacks.kt`
+Source `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:92`
+
+<a id="api-3ceb280ba9414098"></a>
+
+### NBTRef.view
+
+<pre class="mcfpp-reference-signature" v-pre><code>func view&lt;S&gt;(): NBTView&lt;S&gt;</code></pre>
+
+Keeps the address and selects the field layout of S.
+
+Source `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:71`
 
 ## Rotation
 
@@ -1982,25 +2116,185 @@ Creates a `Rotation` value from its field defaults. Call it as `Rotation()`.
 
 ## ScoreRef
 
+<a id="api-fdbf8a1347b365b4"></a>
+
+### ScoreRef.add
+
+<pre class="mcfpp-reference-signature" v-pre><code>func add(amount: int): void</code></pre>
+
+Adds the integer or source score to this score.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#addInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func add(source: ScoreRef): void</code></pre>
+
+Adds the integer or source score to this score.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#addRef`
+
+<a id="api-f02c6a9cab144ca8"></a>
+
+### ScoreRef.decrease
+
+<pre class="mcfpp-reference-signature" v-pre><code>func decrease(): void</code></pre>
+
+Decreases this score by the amount, defaulting to one.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#decreaseOne`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func decrease(i: int): void</code></pre>
+
+Decreases this score by the amount, defaulting to one.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#decreaseBy`
+
+<a id="api-0475bb5bda12b0e0"></a>
+
+### ScoreRef.divide
+
+<pre class="mcfpp-reference-signature" v-pre><code>func divide(divisor: int): void</code></pre>
+
+Divides this score by the operand and rounds down. Zero divisors fail the command.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#divideInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func divide(source: ScoreRef): void</code></pre>
+
+Divides this score by the operand and rounds down. Zero divisors fail the command.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#divideRef`
+
+<a id="api-5399a0315109e932"></a>
+
+### ScoreRef.increase
+
+<pre class="mcfpp-reference-signature" v-pre><code>func increase(): void</code></pre>
+
+Increases this score by the amount, defaulting to one.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#increaseOne`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func increase(i: int): void</code></pre>
+
+Increases this score by the amount, defaulting to one.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#increaseBy`
+
+<a id="api-a8015636bc01851b"></a>
+
+### ScoreRef.max
+
+<pre class="mcfpp-reference-signature" v-pre><code>func max(limit: int): void</code></pre>
+
+Raises this score to at least the supplied value.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#maxInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func max(source: ScoreRef): void</code></pre>
+
+Raises this score to at least the supplied value.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#maxRef`
+
+<a id="api-c909fcfb1d32b2d0"></a>
+
+### ScoreRef.min
+
+<pre class="mcfpp-reference-signature" v-pre><code>func min(limit: int): void</code></pre>
+
+Caps this score at the supplied value.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#minInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func min(source: ScoreRef): void</code></pre>
+
+Caps this score at the supplied value.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#minRef`
+
+<a id="api-cdfe96a83f7409d7"></a>
+
+### ScoreRef.modulo
+
+<pre class="mcfpp-reference-signature" v-pre><code>func modulo(divisor: int): void</code></pre>
+
+Stores the remainder using scoreboard modulo rules.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#moduloInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func modulo(source: ScoreRef): void</code></pre>
+
+Stores the remainder using scoreboard modulo rules.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#moduloRef`
+
+<a id="api-b6e760a48e19ac56"></a>
+
+### ScoreRef.multiply
+
+<pre class="mcfpp-reference-signature" v-pre><code>func multiply(factor: int): void</code></pre>
+
+Multiplies this score by the operand and stores the product.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#multiplyInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func multiply(source: ScoreRef): void</code></pre>
+
+Multiplies this score by the operand and stores the product.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#multiplyRef`
+
 <a id="api-09b26a3c404c12b2"></a>
 
 ### ScoreRef.set
 
+<pre class="mcfpp-reference-signature" v-pre><code>func set(source: ScoreRef): void</code></pre>
+
+Copies the source score to the destination.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#setScoreRef`
+
 <pre class="mcfpp-reference-signature" v-pre><code>func set(value: int): void</code></pre>
 
-Writes the supplied value through the receiver Minecraft address.
+Writes the integer to this score.
 
-Source `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:31`
+Source `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:118`
+
+<a id="api-20b946dd83fa401f"></a>
+
+### ScoreRef.subtract
+
+<pre class="mcfpp-reference-signature" v-pre><code>func subtract(amount: int): void</code></pre>
+
+Subtracts the integer or source score from this score.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#subtractInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func subtract(source: ScoreRef): void</code></pre>
+
+Subtracts the integer or source score from this score.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#subtractRef`
+
+<a id="api-54297adba25cd501"></a>
+
+### ScoreRef.swap
+
+<pre class="mcfpp-reference-signature" v-pre><code>func swap(other: ScoreRef): void</code></pre>
+
+Exchanges the scores at the two addresses.
+
+Implementation `top.mcfpp.mni.ScoreReferenceData#swapRef`
 
 <a id="api-d739a367c58cb773"></a>
 
 ### ScoreRef.tryRead
 
-<pre class="mcfpp-reference-signature" v-pre><code>func tryRead(action: (int) -&gt; void): bool</code></pre>
+<pre class="mcfpp-reference-signature" v-pre><code>func tryRead(callback: (int) -&gt; void): bool</code></pre>
 
-Reads the score. On success it calls the callback immediately and returns `true`. A score of zero counts as success.
+Reads once. If a score exists, calls the callback with its integer value in the current context and returns true. A score of zero counts as success.
 
-Source `src/main/kotlin/top/mcfpp/core/lang/ref/ReferenceReadCallbacks.kt`
+Source `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:98`
 
 ## string
 
@@ -2012,7 +2306,7 @@ Source `src/main/kotlin/top/mcfpp/core/lang/ref/ReferenceReadCallbacks.kt`
 
 Concatenates strings and preserves UTF-16 units and escape characters.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:10`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:11`
 
 <a id="api-ffa245a0a6e2d82f"></a>
 
@@ -2022,7 +2316,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:10`
 
 Tests whether a string contains the substring. Both strings must be known at compile time.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:13`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:14`
 
 <a id="api-e4ab9d68af5fecb7"></a>
 
@@ -2032,7 +2326,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:13`
 
 Tests whether a string ends with the suffix. Both strings must be known at compile time.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:19`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:20`
 
 <a id="api-73e3ac7bdec8f7ed"></a>
 
@@ -2042,7 +2336,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:19`
 
 Returns the zero-based index of the first substring match, or `-1`. Both strings must be known at compile time.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:22`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:23`
 
 <a id="api-9ba6ef355eee546a"></a>
 
@@ -2052,7 +2346,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:22`
 
 Returns `true` if the string length is zero.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:43`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:44`
 
 <a id="api-70a277f17a23275f"></a>
 
@@ -2062,7 +2356,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:43`
 
 Returns `true` if the string contains at least one character.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:46`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:47`
 
 <a id="api-d93e026e7ce83573"></a>
 
@@ -2072,7 +2366,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:46`
 
 Returns the length in UTF-16 units.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:40`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:41`
 
 <a id="api-3e5ebe203e6de411"></a>
 
@@ -2082,7 +2376,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:40`
 
 Converts ASCII uppercase letters to lowercase. The string must be known at compile time.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:34`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:35`
 
 <a id="api-1d18c88fe3ee61fa"></a>
 
@@ -2092,7 +2386,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:34`
 
 Replaces all occurrences of the first argument with the second. The compiler must know the string and both arguments.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:25`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:26`
 
 <a id="api-399983e78d573663"></a>
 
@@ -2102,7 +2396,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:25`
 
 Splits the string by a literal separator. The compiler must know both strings.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:28`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:29`
 
 <a id="api-d2fcc688ae41bcb5"></a>
 
@@ -2112,7 +2406,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:28`
 
 Tests whether a string starts with the prefix. Both strings must be known at compile time.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:16`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:17`
 
 <a id="api-974756f527d1ed40"></a>
 
@@ -2122,7 +2416,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:16`
 
 Returns the substring from the start index inclusive to the end index exclusive. It limits out-of-range indices to the string boundaries.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:49`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:50`
 
 <a id="api-09aa5335ec20bb92"></a>
 
@@ -2142,7 +2436,7 @@ Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
 
 Creates a text component that displays the receiver value.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:58`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:61`
 
 <a id="api-d092d951d05ecf5a"></a>
 
@@ -2152,7 +2446,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:58`
 
 Removes leading and trailing whitespace. The string must be known at compile time.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:31`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:32`
 
 <a id="api-e3b42fd71ab4651d"></a>
 
@@ -2162,7 +2456,7 @@ Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:31`
 
 Converts ASCII lowercase letters to uppercase. The string must be known at compile time.
 
-Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:37`
+Source `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:38`
 
 ## T
 
@@ -2196,13 +2490,13 @@ Source `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
 
 Returns the result of appending a string.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:56`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:86`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func append(p0: text): text</code></pre>
 
 Returns the result of appending a text component.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:54`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:83`
 
 <a id="api-7c81357e64df6ebf"></a>
 
@@ -2212,13 +2506,13 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:54`
 
 Returns text with bold enabled.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:22`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:35`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func bold(p0: bool): text</code></pre>
 
 Returns text with the bold setting applied. Pass `false` to turn it off.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:24`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:38`
 
 <a id="api-734ac9ead612c12c"></a>
 
@@ -2228,7 +2522,7 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:24`
 
 Clicking the text in a book changes to the specified page.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:52`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:80`
 
 <a id="api-d64a52eaaa90015c"></a>
 
@@ -2238,13 +2532,13 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:52`
 
 Returns text in the given RGB color. For example, `16755200` represents `#FFAA00`.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:16`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:26`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func color(p0: string): text</code></pre>
 
 Returns text in a named color or a hex color, such as `"gold"` or `"#FFAA00"`.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:14`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:23`
 
 <a id="api-9510da7e41f007fa"></a>
 
@@ -2254,7 +2548,7 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:14`
 
 Clicking the text copies `value` to the clipboard.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:50`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:77`
 
 <a id="api-528a22c1d9431796"></a>
 
@@ -2264,7 +2558,7 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:50`
 
 Returns text that uses the given font resource.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:18`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:29`
 
 <a id="api-da3d436c1bafaa50"></a>
 
@@ -2274,7 +2568,7 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:18`
 
 Returns text that displays `value` when the player hovers over it.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:42`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:65`
 
 <a id="api-642317e223004364"></a>
 
@@ -2284,7 +2578,7 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:42`
 
 Shift-clicking the text inserts `value` into the chat input.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:20`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:32`
 
 <a id="api-5fdd9d58e49873bd"></a>
 
@@ -2294,13 +2588,13 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:20`
 
 Returns text with italic enabled.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:26`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:41`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func italic(p0: bool): text</code></pre>
 
 Returns text with the italic setting applied. Pass `false` to turn it off.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:28`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:44`
 
 <a id="api-26df2925f81c0000"></a>
 
@@ -2310,13 +2604,13 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:28`
 
 Returns text with obfuscation enabled.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:38`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:59`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func obfuscated(p0: bool): text</code></pre>
 
 Returns text with the obfuscation setting applied. Pass `false` to turn it off.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:40`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:62`
 
 <a id="api-537f7897622f7473"></a>
 
@@ -2326,7 +2620,7 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:40`
 
 Returns text with a clickable web link.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:48`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:74`
 
 <a id="api-eaf0b680753a1655"></a>
 
@@ -2336,7 +2630,7 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:48`
 
 Returns clickable text that runs the command as the player.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:44`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:68`
 
 <a id="api-497fd2379bc7374f"></a>
 
@@ -2346,13 +2640,13 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:44`
 
 Returns text with strikethrough enabled.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:34`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:53`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func strikethrough(p0: bool): text</code></pre>
 
 Returns text with the strikethrough setting applied. Pass `false` to turn it off.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:36`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:56`
 
 <a id="api-9254ef4ccbf0b2ea"></a>
 
@@ -2362,7 +2656,7 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:36`
 
 Returns clickable text that fills the chat input with the command.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:46`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:71`
 
 <a id="api-261bb15964871ff2"></a>
 
@@ -2372,7 +2666,17 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:46`
 
 Returns the text component as a JSON string.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:12`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:20`
+
+<a id="api-98f25fdd95e9b712"></a>
+
+### text.toText
+
+<pre class="mcfpp-reference-signature" v-pre><code>func toText(): text</code></pre>
+
+Returns the existing text component with its styles and interactions. Text interpolation calls this method.
+
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:14`
 
 <a id="api-6c67514b60fc18c1"></a>
 
@@ -2382,13 +2686,13 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:12`
 
 Returns text with underline enabled.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:30`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:47`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func underlined(p0: bool): text</code></pre>
 
 Returns text with the underline setting applied. Pass `false` to turn it off.
 
-Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:32`
+Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:50`
 
 ## Text
 
@@ -2400,7 +2704,7 @@ Source `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:32`
 
 Creates empty text.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:11`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:13`
 
 <a id="api-e72cd036c56c3ec4"></a>
 
@@ -2410,7 +2714,7 @@ Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:11`
 
 Creates `text` from a JSON text component such as `{"text":"Hello"}`.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:19`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:25`
 
 <a id="api-f962ef3a98f86b0d"></a>
 
@@ -2420,13 +2724,20 @@ Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:19`
 
 Joins the text in the list with a separator between adjacent entries.
 
-Source `src/main/mcfpp/lang/Text.mcfpp:5`
+- `parts` — Text components to join.
+- `separator` — Text to insert between adjacent parts.
+- Returns — Joined text. An empty list yields `Text.empty()`.
+
+Source `src/main/mcfpp/lang/Text.mcfpp:24`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func join(parts: list&lt;text&gt;): text</code></pre>
 
 Joins the text in the list in order.
 
-Source `src/main/mcfpp/lang/Text.mcfpp:15`
+- `parts` — Text components to join.
+- Returns — Joined text. An empty list yields `Text.empty()`.
+
+Source `src/main/mcfpp/lang/Text.mcfpp:37`
 
 <a id="api-959b0c706ce35cf7"></a>
 
@@ -2436,7 +2747,7 @@ Source `src/main/mcfpp/lang/Text.mcfpp:15`
 
 Displays the key the player assigned to a binding, such as `key.jump`.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:21`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:28`
 
 <a id="api-80655a42d873b463"></a>
 
@@ -2446,7 +2757,7 @@ Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:21`
 
 Displays NBT from command storage. When `interpret` is `true`, Minecraft reads the content as a text component.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:35`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:49`
 
 <a id="api-97677641197b1cbd"></a>
 
@@ -2456,19 +2767,19 @@ Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:35`
 
 Creates display text from the literal value.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:17`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:22`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func of(p0: int): text</code></pre>
 
 Creates display text from the literal value.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:15`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:19`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func of(p0: string): text</code></pre>
 
 Creates display text from the literal value.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:13`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:16`
 
 <a id="api-11a508d66425c26e"></a>
 
@@ -2478,7 +2789,7 @@ Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:13`
 
 Displays the score of `holder` in the specified objective.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:33`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:46`
 
 <a id="api-1adad0981ef22104"></a>
 
@@ -2488,13 +2799,13 @@ Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:33`
 
 Displays the names of matching entities with `separator` between them.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:31`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:43`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func selector(p0: string): text</code></pre>
 
 Displays the names of the entities that match the selector.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:29`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:40`
 
 <a id="api-cafe3f0a97fdc005"></a>
 
@@ -2504,16 +2815,16 @@ Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:29`
 
 Fills the translation with `args`. The client uses `fallback` if it lacks the translation key.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:27`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:37`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func translatable(p0: string, p1: list&lt;text&gt;): text</code></pre>
 
 Fills the placeholders in the translation with the text in `args`.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:25`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:34`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func translatable(p0: string): text</code></pre>
 
 Displays the translation for the key in the player's client language.
 
-Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:23`
+Source `src/main/kotlin/top/mcfpp/mni/TextData.kt:31`

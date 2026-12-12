@@ -9,6 +9,7 @@ lastUpdated: true
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib
 import mcfpp.math:*
 
+@Run
 func main() {
     print(isqrt(26))
     print(floorMod(-1, 4))
@@ -23,6 +24,7 @@ func main() {
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib symbols=mcfpp.math:clamp,mcfpp.math:sinCos,mcfpp.lang:print
 import mcfpp.math:*
 
+@Run
 func main() {
     print(clamp(120, 0, 100))
     var direction = sinCos(0.0)

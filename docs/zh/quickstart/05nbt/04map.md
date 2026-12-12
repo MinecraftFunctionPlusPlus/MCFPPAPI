@@ -7,6 +7,7 @@ lastUpdated: true
 `map<T>` 使用字符串键保存值，并提供 `keys` 供遍历。
 
 ```mcfpp
+@Run
 func main() {
     var rewards: map<int> = {entries: [
         {key: "daily", value: 10},
@@ -28,6 +29,7 @@ func main() {
 Map 使用 `entries` 列表，每个元素包含 `key` 和 `value`。空 Map 写作：
 
 ```mcfpp
+@Run
 func main() {
     var rewards: map<int> = {entries: []} as map<int>
     rewards["daily"] = 10

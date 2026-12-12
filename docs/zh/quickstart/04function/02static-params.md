@@ -11,6 +11,7 @@ func increase(value: int): int {
     return value + 1
 }
 
+@Run
 func main() {
     var count = 2
     count = increase(count)
@@ -29,6 +30,7 @@ func setStartingPoints(points: ScoreRef) {
     points.set(5)
 }
 
+@Run
 func main() {
     /scoreboard objectives add quest_points dummy
     setStartingPoints(scoreRef("#total", "quest_points"))

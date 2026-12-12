@@ -2,9 +2,21 @@
 
 # mcfpp.minecraft.entity
 
-[所有命名空间](./)
+[所有命名空间](./) · [类型、字段与枚举](./mcfpp.minecraft.entity.types.md) · [生成实体与保存状态](../../quickstart/minecraft/entity-templates)
 
 用 `import mcfpp.minecraft.entity:*` 导入这个命名空间。
+
+## 命名空间函数
+
+<a id="api-e3a674241be7ac86"></a>
+
+### entityPool
+
+<pre class="mcfpp-reference-signature" v-pre><code>func entityPool&lt;T, S&gt;(id: string): EntityPool&lt;T, S&gt;</code></pre>
+
+用固定 ID 声明实体任务池。在加载函数中初始化载体位置。
+
+源码 `src/main/mcfpp/minecraft/entity/EntityPool.mcfpp:32`
 
 ## AcaciaBoat
 
@@ -16,7 +28,7 @@
 
 准备 `AcaciaBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:542`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:569`
 
 ## AcaciaChestBoat
 
@@ -28,7 +40,7 @@
 
 准备 `AcaciaChestBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:546`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:573`
 
 ## Allay
 
@@ -40,7 +52,7 @@
 
 准备 `Allay` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:14`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:30`
 
 ## AreaEffectCloud
 
@@ -52,7 +64,7 @@
 
 准备 `AreaEffectCloud` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:18`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:34`
 
 ## Armadillo
 
@@ -64,7 +76,7 @@
 
 准备 `Armadillo` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:22`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:38`
 
 ## ArmorStand
 
@@ -76,7 +88,7 @@
 
 准备 `ArmorStand` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:26`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:42`
 
 ## Arrow
 
@@ -88,7 +100,7 @@
 
 准备 `Arrow` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:30`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:46`
 
 ## Axolotl
 
@@ -100,7 +112,7 @@
 
 准备 `Axolotl` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:34`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:50`
 
 ## BambooChestRaft
 
@@ -112,7 +124,7 @@
 
 准备 `BambooChestRaft` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:554`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:581`
 
 ## BambooRaft
 
@@ -124,7 +136,7 @@
 
 准备 `BambooRaft` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:550`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:577`
 
 ## Bat
 
@@ -136,7 +148,7 @@
 
 准备 `Bat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:38`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:54`
 
 ## Bee
 
@@ -148,7 +160,7 @@
 
 准备 `Bee` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:42`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:58`
 
 ## BirchBoat
 
@@ -160,7 +172,7 @@
 
 准备 `BirchBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:558`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:585`
 
 ## BirchChestBoat
 
@@ -172,7 +184,7 @@
 
 准备 `BirchChestBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:562`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:589`
 
 ## Blaze
 
@@ -184,7 +196,7 @@
 
 准备 `Blaze` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:46`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:62`
 
 ## BlockDisplay
 
@@ -196,7 +208,7 @@
 
 准备 `BlockDisplay` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:50`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:67`
 
 ## Boat
 
@@ -208,7 +220,7 @@
 
 准备 `Boat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:54`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:71`
 
 ## Bogged
 
@@ -220,7 +232,7 @@
 
 准备 `Bogged` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:58`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:75`
 
 ## Breeze
 
@@ -232,7 +244,7 @@
 
 准备 `Breeze` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:62`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:79`
 
 ## BreezeWindCharge
 
@@ -244,7 +256,7 @@
 
 准备 `BreezeWindCharge` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:66`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:83`
 
 ## Camel
 
@@ -256,7 +268,7 @@
 
 准备 `Camel` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:70`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:87`
 
 ## Cat
 
@@ -268,7 +280,7 @@
 
 准备 `Cat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:74`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:91`
 
 ## CaveSpider
 
@@ -280,7 +292,7 @@
 
 准备 `CaveSpider` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:78`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:95`
 
 ## CherryBoat
 
@@ -292,7 +304,7 @@
 
 准备 `CherryBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:566`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:593`
 
 ## CherryChestBoat
 
@@ -304,7 +316,7 @@
 
 准备 `CherryChestBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:570`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:597`
 
 ## ChestBoat
 
@@ -316,7 +328,7 @@
 
 准备 `ChestBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:82`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:99`
 
 ## ChestMinecart
 
@@ -328,7 +340,7 @@
 
 准备 `ChestMinecart` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:86`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:103`
 
 ## Chicken
 
@@ -340,7 +352,7 @@
 
 准备 `Chicken` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:90`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:107`
 
 ## Cod
 
@@ -352,7 +364,7 @@
 
 准备 `Cod` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:94`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:111`
 
 ## Cow
 
@@ -364,7 +376,7 @@
 
 准备 `Cow` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:98`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:115`
 
 ## Creaking
 
@@ -376,7 +388,7 @@
 
 准备 `Creaking` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:102`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:119`
 
 ## Creeper
 
@@ -388,7 +400,7 @@
 
 准备 `Creeper` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:106`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:123`
 
 ## DarkOakBoat
 
@@ -400,7 +412,7 @@
 
 准备 `DarkOakBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:574`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:601`
 
 ## DarkOakChestBoat
 
@@ -412,7 +424,7 @@
 
 准备 `DarkOakChestBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:578`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:605`
 
 ## DisplayBrightness
 
@@ -454,7 +466,7 @@
 
 准备 `Dolphin` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:110`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:127`
 
 ## Donkey
 
@@ -466,7 +478,7 @@
 
 准备 `Donkey` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:114`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:131`
 
 ## DragonFireball
 
@@ -478,7 +490,7 @@
 
 准备 `DragonFireball` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:118`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:135`
 
 ## Drowned
 
@@ -490,7 +502,7 @@
 
 准备 `Drowned` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:122`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:139`
 
 ## Egg
 
@@ -502,7 +514,7 @@
 
 准备 `Egg` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:126`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:143`
 
 ## ElderGuardian
 
@@ -514,7 +526,7 @@
 
 准备 `ElderGuardian` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:130`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:147`
 
 ## EndCrystal
 
@@ -526,7 +538,7 @@
 
 准备 `EndCrystal` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:134`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:151`
 
 ## EnderDragon
 
@@ -538,7 +550,7 @@
 
 准备 `EnderDragon` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:138`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:155`
 
 ## Enderman
 
@@ -550,7 +562,7 @@
 
 准备 `Enderman` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:146`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:163`
 
 ## Endermite
 
@@ -562,7 +574,7 @@
 
 准备 `Endermite` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:150`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:167`
 
 ## EnderPearl
 
@@ -574,7 +586,7 @@
 
 准备 `EnderPearl` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:142`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:159`
 
 ## EntityData
 
@@ -612,7 +624,7 @@
 
 给匹配的实体添加标签。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:12`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:13`
 
 <a id="api-10811aafac8519dd"></a>
 
@@ -642,7 +654,7 @@
 
 检查目标是否属于给定实体种类或模板。目标须至多匹配一个实体。
 
-源码 `src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt:47`
+源码 `src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt:53`
 
 <a id="api-9a018898bc48e969"></a>
 
@@ -734,7 +746,7 @@
 
 目标匹配到至少一个实体时返回 true。
 
-源码 `src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt:42`
+源码 `src/main/kotlin/top/mcfpp/mni/EntityInspectionData.kt:48`
 
 <a id="api-bb92ba43ec988422"></a>
 
@@ -864,7 +876,7 @@
 
 列出匹配实体的标签。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:31`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:32`
 
 <a id="api-dc3b96a22899abdb"></a>
 
@@ -904,7 +916,7 @@
 
 移除匹配实体的指定标签。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:22`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/EntityTagData.kt:23`
 
 <a id="api-4ab8850577db1e2f"></a>
 
@@ -964,7 +976,7 @@
 
 让目标骑上指定实体。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/EntityRideData.kt:15`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/EntityRideData.kt:16`
 
 <a id="api-7b139b43fb7dff3c"></a>
 
@@ -1014,7 +1026,7 @@
 
 让目标离开它骑乘的实体。返回命令结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/minecraft/EntityRideData.kt:24`
+源码 `src/main/kotlin/top/mcfpp/mni/minecraft/EntityRideData.kt:25`
 
 <a id="api-28b5277bda9f7608"></a>
 
@@ -1124,6 +1136,64 @@
 
 源码 `src/main/kotlin/top/mcfpp/mni/minecraft/PlayerMessageData.kt:25`
 
+## EntityPool
+
+<a id="api-2425d4d9e6536a06"></a>
+
+### EntityPool.add
+
+<pre class="mcfpp-reference-signature" v-pre><code>func add(target: EntityContext, initialState: S): PoolRegistration</code></pre>
+
+为当前执行实体登记任务。失败时没有 `handle`。
+
+源码 `src/main/kotlin/top/mcfpp/mni/EntityPoolData.kt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func add(target: EntityRef&lt;T&gt;, initialState: S): PoolRegistration</code></pre>
+
+为目标登记一项任务。成功时读取 `handle`。
+
+源码 `src/main/kotlin/top/mcfpp/mni/EntityPoolData.kt`
+
+<a id="api-e56273b2f9983184"></a>
+
+### EntityPool.forEach
+
+<pre class="mcfpp-reference-signature" v-pre><code>func forEach(callback: (PoolEntry&lt;T, S&gt;) -&gt; void): bool</code></pre>
+
+激活暂存任务并遍历活动槽位。回调内新增的任务从下一轮参与。
+
+源码 `src/main/kotlin/top/mcfpp/core/lang/pool/PoolCallbacks.kt`
+
+<a id="api-614409e34b50487c"></a>
+
+### EntityPool.init
+
+<pre class="mcfpp-reference-signature" v-pre><code>func init(dimension: Dimension, position: pos3): bool</code></pre>
+
+在常加载区块的绝对坐标创建或重新打开任务池。
+
+源码 `src/main/kotlin/top/mcfpp/mni/EntityPoolData.kt`
+
+<a id="api-e18ea25e9a7c11b6"></a>
+
+### EntityPool.remove
+
+<pre class="mcfpp-reference-signature" v-pre><code>func remove(handle: PoolHandle): bool</code></pre>
+
+按句柄回收槽位，保留目标实体。
+
+源码 `src/main/kotlin/top/mcfpp/mni/EntityPoolData.kt`
+
+<a id="api-9079af3d3f4ab3f2"></a>
+
+### EntityPool.withEntry
+
+<pre class="mcfpp-reference-signature" v-pre><code>func withEntry(handle: PoolHandle, callback: (PoolEntry&lt;T, S&gt;) -&gt; void): bool</code></pre>
+
+在当前槽位执行回调。槽位复用后句柄指向新任务。
+
+源码 `src/main/kotlin/top/mcfpp/core/lang/pool/PoolCallbacks.kt`
+
 ## Evoker
 
 <a id="api-3cc2e77c4cb91614"></a>
@@ -1134,7 +1204,7 @@
 
 准备 `Evoker` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:154`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:171`
 
 ## EvokerFangs
 
@@ -1146,7 +1216,7 @@
 
 准备 `EvokerFangs` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:158`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:175`
 
 ## ExperienceBottle
 
@@ -1158,7 +1228,7 @@
 
 准备 `ExperienceBottle` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:162`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:179`
 
 ## ExperienceOrb
 
@@ -1170,7 +1240,7 @@
 
 准备 `ExperienceOrb` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:166`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:183`
 
 ## EyeOfEnder
 
@@ -1182,7 +1252,7 @@
 
 准备 `EyeOfEnder` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:170`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:187`
 
 ## FallingBlock
 
@@ -1194,7 +1264,7 @@
 
 准备 `FallingBlock` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:174`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:191`
 
 ## Fireball
 
@@ -1206,7 +1276,7 @@
 
 准备 `Fireball` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:178`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:195`
 
 ## FireworkRocket
 
@@ -1218,7 +1288,7 @@
 
 准备 `FireworkRocket` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:182`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:199`
 
 ## FishingBobber
 
@@ -1230,7 +1300,7 @@
 
 准备 `FishingBobber` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:186`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:203`
 
 ## Fox
 
@@ -1242,7 +1312,7 @@
 
 准备 `Fox` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:190`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:207`
 
 ## Frog
 
@@ -1254,7 +1324,7 @@
 
 准备 `Frog` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:194`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:211`
 
 ## FurnaceMinecart
 
@@ -1266,7 +1336,7 @@
 
 准备 `FurnaceMinecart` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:198`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:215`
 
 ## Ghast
 
@@ -1278,7 +1348,7 @@
 
 准备 `Ghast` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:202`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:219`
 
 ## Giant
 
@@ -1290,7 +1360,7 @@
 
 准备 `Giant` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:206`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:223`
 
 ## GlowItemFrame
 
@@ -1302,7 +1372,7 @@
 
 准备 `GlowItemFrame` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:210`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:227`
 
 ## GlowSquid
 
@@ -1314,7 +1384,7 @@
 
 准备 `GlowSquid` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:214`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:231`
 
 ## Goat
 
@@ -1326,7 +1396,7 @@
 
 准备 `Goat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:218`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:235`
 
 ## Guardian
 
@@ -1338,7 +1408,7 @@
 
 准备 `Guardian` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:222`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:239`
 
 ## HappyGhast
 
@@ -1350,7 +1420,7 @@
 
 准备 `HappyGhast` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:226`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:243`
 
 ## Hoglin
 
@@ -1362,7 +1432,7 @@
 
 准备 `Hoglin` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:230`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:247`
 
 ## HopperMinecart
 
@@ -1374,7 +1444,7 @@
 
 准备 `HopperMinecart` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:234`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:251`
 
 ## Horse
 
@@ -1386,7 +1456,7 @@
 
 准备 `Horse` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:238`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:255`
 
 ## Husk
 
@@ -1398,7 +1468,7 @@
 
 准备 `Husk` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:242`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:259`
 
 ## Illusioner
 
@@ -1410,7 +1480,7 @@
 
 准备 `Illusioner` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:246`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:263`
 
 ## Interaction
 
@@ -1422,7 +1492,7 @@
 
 准备 `Interaction` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:250`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:267`
 
 ## IronGolem
 
@@ -1434,7 +1504,7 @@
 
 准备 `IronGolem` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:254`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:271`
 
 ## Item
 
@@ -1446,7 +1516,7 @@
 
 准备 `Item` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:258`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:275`
 
 ## ItemDisplay
 
@@ -1458,7 +1528,7 @@
 
 准备 `ItemDisplay` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:262`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:281`
 
 ## ItemFrame
 
@@ -1470,7 +1540,7 @@
 
 准备 `ItemFrame` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:266`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:285`
 
 ## JungleBoat
 
@@ -1482,7 +1552,7 @@
 
 准备 `JungleBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:582`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:609`
 
 ## JungleChestBoat
 
@@ -1494,7 +1564,7 @@
 
 准备 `JungleChestBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:586`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:613`
 
 ## LeashKnot
 
@@ -1506,7 +1576,7 @@
 
 准备 `LeashKnot` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:270`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:289`
 
 ## LightningBolt
 
@@ -1518,7 +1588,7 @@
 
 准备 `LightningBolt` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:274`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:293`
 
 ## LingeringPotion
 
@@ -1530,7 +1600,7 @@
 
 准备 `LingeringPotion` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:538`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:565`
 
 ## Llama
 
@@ -1542,7 +1612,7 @@
 
 准备 `Llama` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:278`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:297`
 
 ## LlamaSpit
 
@@ -1554,7 +1624,7 @@
 
 准备 `LlamaSpit` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:282`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:301`
 
 ## MagmaCube
 
@@ -1566,7 +1636,7 @@
 
 准备 `MagmaCube` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:286`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:305`
 
 ## MangroveBoat
 
@@ -1578,7 +1648,7 @@
 
 准备 `MangroveBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:590`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:617`
 
 ## MangroveChestBoat
 
@@ -1590,7 +1660,7 @@
 
 准备 `MangroveChestBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:594`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:621`
 
 ## Marker
 
@@ -1602,7 +1672,7 @@
 
 准备 `Marker` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:290`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:309`
 
 ## Minecart
 
@@ -1614,7 +1684,7 @@
 
 准备 `Minecart` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:294`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:313`
 
 ## Mooshroom
 
@@ -1626,7 +1696,7 @@
 
 准备 `Mooshroom` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:298`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:317`
 
 ## Mule
 
@@ -1638,7 +1708,7 @@
 
 准备 `Mule` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:302`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:321`
 
 ## OakBoat
 
@@ -1650,7 +1720,7 @@
 
 准备 `OakBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:598`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:625`
 
 ## OakChestBoat
 
@@ -1662,7 +1732,7 @@
 
 准备 `OakChestBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:602`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:629`
 
 ## Ocelot
 
@@ -1674,7 +1744,7 @@
 
 准备 `Ocelot` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:306`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:325`
 
 ## OminousItemSpawner
 
@@ -1686,7 +1756,7 @@
 
 准备 `OminousItemSpawner` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:310`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:329`
 
 ## Painting
 
@@ -1698,7 +1768,7 @@
 
 准备 `Painting` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:314`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:333`
 
 ## PaleOakBoat
 
@@ -1710,7 +1780,7 @@
 
 准备 `PaleOakBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:606`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:633`
 
 ## PaleOakChestBoat
 
@@ -1722,7 +1792,7 @@
 
 准备 `PaleOakChestBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:610`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:637`
 
 ## Panda
 
@@ -1734,7 +1804,7 @@
 
 准备 `Panda` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:318`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:337`
 
 ## Parrot
 
@@ -1746,7 +1816,7 @@
 
 准备 `Parrot` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:322`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:341`
 
 ## Phantom
 
@@ -1758,7 +1828,7 @@
 
 准备 `Phantom` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:326`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:345`
 
 ## Pig
 
@@ -1770,7 +1840,7 @@
 
 准备 `Pig` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:330`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:349`
 
 ## Piglin
 
@@ -1782,7 +1852,7 @@
 
 准备 `Piglin` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:334`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:353`
 
 ## PiglinBrute
 
@@ -1794,7 +1864,7 @@
 
 准备 `PiglinBrute` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:338`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:357`
 
 ## Pillager
 
@@ -1806,7 +1876,7 @@
 
 准备 `Pillager` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:342`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:361`
 
 ## Player
 
@@ -1818,7 +1888,7 @@
 
 准备 `Player` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:346`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:365`
 
 ## PolarBear
 
@@ -1830,7 +1900,59 @@
 
 准备 `PolarBear` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:350`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:369`
+
+## PoolEntry
+
+<a id="api-cddfb98d88d66301"></a>
+
+### PoolEntry.queryTarget
+
+<pre class="mcfpp-reference-signature" v-pre><code>func queryTarget(callback: (EntityRef&lt;T&gt;) -&gt; R): PoolQuery&lt;R&gt;</code></pre>
+
+把回调结果放入 `value` 字段。目标不可用时省略该字段。
+
+源码 `src/main/kotlin/top/mcfpp/core/lang/pool/PoolCallbacks.kt`
+
+<a id="api-efbde2bea73d79b2"></a>
+
+### PoolEntry.remove
+
+<pre class="mcfpp-reference-signature" v-pre><code>func remove(): void</code></pre>
+
+回收当前任务的槽位。
+
+源码 `src/main/kotlin/top/mcfpp/mni/EntityPoolData.kt`
+
+<a id="api-63639d8747ffd5cf"></a>
+
+### PoolEntry.withTarget
+
+<pre class="mcfpp-reference-signature" v-pre><code>func withTarget(callback: (EntityRef&lt;T&gt;) -&gt; void): bool</code></pre>
+
+以目标为执行者，沿用调用处的位置。目标不可用时返回 false。
+
+源码 `src/main/kotlin/top/mcfpp/core/lang/pool/PoolCallbacks.kt`
+
+## PoolQuery
+
+<a id="api-c05367d7bce673e4"></a>
+
+### PoolQuery.new
+
+<pre class="mcfpp-reference-signature" v-pre><code>new()</code></pre>
+
+用字段的初始值创建一个 `PoolQuery` 对象。可用 `PoolQuery()` 调用。
+
+## PoolRegistration
+
+<a id="api-e905b5106dfdb86e"></a>
+
+### PoolRegistration.new
+
+<pre class="mcfpp-reference-signature" v-pre><code>new()</code></pre>
+
+用字段的初始值创建一个 `PoolRegistration` 对象。可用 `PoolRegistration()` 调用。
 
 ## Potion
 
@@ -1842,7 +1964,7 @@
 
 准备 `Potion` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:354`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:373`
 
 ## Pufferfish
 
@@ -1854,7 +1976,7 @@
 
 准备 `Pufferfish` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:358`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:377`
 
 ## Rabbit
 
@@ -1866,7 +1988,7 @@
 
 准备 `Rabbit` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:362`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:381`
 
 ## Ravager
 
@@ -1878,7 +2000,7 @@
 
 准备 `Ravager` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:366`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:385`
 
 ## Salmon
 
@@ -1890,7 +2012,7 @@
 
 准备 `Salmon` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:370`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:389`
 
 ## Sheep
 
@@ -1902,7 +2024,7 @@
 
 准备 `Sheep` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:374`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:393`
 
 ## Shulker
 
@@ -1914,7 +2036,7 @@
 
 准备 `Shulker` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:378`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:397`
 
 ## ShulkerBullet
 
@@ -1926,7 +2048,7 @@
 
 准备 `ShulkerBullet` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:382`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:401`
 
 ## Silverfish
 
@@ -1938,7 +2060,7 @@
 
 准备 `Silverfish` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:386`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:405`
 
 ## Skeleton
 
@@ -1950,7 +2072,7 @@
 
 准备 `Skeleton` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:390`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:409`
 
 ## SkeletonHorse
 
@@ -1962,7 +2084,7 @@
 
 准备 `SkeletonHorse` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:394`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:413`
 
 ## Slime
 
@@ -1974,7 +2096,7 @@
 
 准备 `Slime` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:398`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:417`
 
 ## SmallFireball
 
@@ -1986,7 +2108,7 @@
 
 准备 `SmallFireball` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:402`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:421`
 
 ## Sniffer
 
@@ -1998,7 +2120,7 @@
 
 准备 `Sniffer` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:406`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:425`
 
 ## Snowball
 
@@ -2010,7 +2132,7 @@
 
 准备 `Snowball` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:414`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:433`
 
 ## SnowGolem
 
@@ -2022,7 +2144,7 @@
 
 准备 `SnowGolem` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:410`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:429`
 
 ## SpawnerMinecart
 
@@ -2034,7 +2156,7 @@
 
 准备 `SpawnerMinecart` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:418`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:437`
 
 ## SpectralArrow
 
@@ -2046,7 +2168,7 @@
 
 准备 `SpectralArrow` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:422`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:441`
 
 ## Spider
 
@@ -2058,7 +2180,7 @@
 
 准备 `Spider` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:426`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:445`
 
 ## SplashPotion
 
@@ -2070,7 +2192,7 @@
 
 准备 `SplashPotion` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:534`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:561`
 
 ## SpruceBoat
 
@@ -2082,7 +2204,7 @@
 
 准备 `SpruceBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:614`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:641`
 
 ## SpruceChestBoat
 
@@ -2094,7 +2216,7 @@
 
 准备 `SpruceChestBoat` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:618`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:645`
 
 ## Squid
 
@@ -2106,7 +2228,7 @@
 
 准备 `Squid` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:430`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:449`
 
 ## Stray
 
@@ -2118,7 +2240,7 @@
 
 准备 `Stray` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:434`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:453`
 
 ## Strider
 
@@ -2130,7 +2252,7 @@
 
 准备 `Strider` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:438`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:457`
 
 ## Tadpole
 
@@ -2142,7 +2264,7 @@
 
 准备 `Tadpole` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:442`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:461`
 
 ## TextDisplay
 
@@ -2154,7 +2276,7 @@
 
 准备 `TextDisplay` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:446`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:473`
 
 ## Tnt
 
@@ -2166,7 +2288,7 @@
 
 准备 `Tnt` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:450`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:477`
 
 ## TntMinecart
 
@@ -2178,7 +2300,7 @@
 
 准备 `TntMinecart` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:454`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:481`
 
 ## TraderLlama
 
@@ -2190,7 +2312,7 @@
 
 准备 `TraderLlama` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:458`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:485`
 
 ## Trident
 
@@ -2202,7 +2324,7 @@
 
 准备 `Trident` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:462`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:489`
 
 ## TropicalFish
 
@@ -2214,7 +2336,7 @@
 
 准备 `TropicalFish` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:466`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:493`
 
 ## Turtle
 
@@ -2226,7 +2348,7 @@
 
 准备 `Turtle` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:470`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:497`
 
 ## Vex
 
@@ -2238,7 +2360,7 @@
 
 准备 `Vex` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:474`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:501`
 
 ## Villager
 
@@ -2250,7 +2372,7 @@
 
 准备 `Villager` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:478`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:505`
 
 ## Vindicator
 
@@ -2262,7 +2384,7 @@
 
 准备 `Vindicator` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:482`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:509`
 
 ## WanderingTrader
 
@@ -2274,7 +2396,7 @@
 
 准备 `WanderingTrader` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:486`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:513`
 
 ## Warden
 
@@ -2286,7 +2408,7 @@
 
 准备 `Warden` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:490`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:517`
 
 ## WindCharge
 
@@ -2298,7 +2420,7 @@
 
 准备 `WindCharge` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:494`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:521`
 
 ## Witch
 
@@ -2310,7 +2432,7 @@
 
 准备 `Witch` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:498`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:525`
 
 ## Wither
 
@@ -2322,7 +2444,7 @@
 
 准备 `Wither` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:502`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:529`
 
 ## WitherSkeleton
 
@@ -2334,7 +2456,7 @@
 
 准备 `WitherSkeleton` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:506`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:533`
 
 ## WitherSkull
 
@@ -2346,7 +2468,7 @@
 
 准备 `WitherSkull` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:510`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:537`
 
 ## Wolf
 
@@ -2358,7 +2480,7 @@
 
 准备 `Wolf` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:514`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:541`
 
 ## Zoglin
 
@@ -2370,7 +2492,7 @@
 
 准备 `Zoglin` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:518`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:545`
 
 ## Zombie
 
@@ -2382,7 +2504,7 @@
 
 准备 `Zombie` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:522`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:549`
 
 ## ZombieHorse
 
@@ -2394,7 +2516,7 @@
 
 准备 `ZombieHorse` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:526`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:553`
 
 ## ZombieVillager
 
@@ -2406,23 +2528,17 @@
 
 准备 `ZombieVillager` 的生成配置。传给构造函数的 NBT 会保存到模板中。用 `summon` 生成实体。
 
-源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:530`
+源码 `src/main/mcfpp/minecraft/entity/Templates.mcfpp:557`
 
-## 实体模板 / Entity template
+## 实体模板
 
 <a id="api-8951046dccd3d008"></a>
 
-### 实体模板 / Entity template.summon
-
-<pre class="mcfpp-reference-signature" v-pre><code>func summon(): EntityRef&lt;T&gt;</code></pre>
-
-按模板保存的配置，在当前位置生成实体。返回的引用保存新实体的 UUID。
-
-源码 `src/main/kotlin/top/mcfpp/core/lang/entity/EntityTemplates.kt`
+### 实体模板.summon
 
 <pre class="mcfpp-reference-signature" v-pre><code>func summon(data: nbt): EntityRef&lt;T&gt;</code></pre>
 
-在当前位置生成实体。把调用提供的 NBT 合并进模板生成配置，同名字段以调用提供的值为准。
+在当前位置生成实体，返回保存新实体 UUID 的引用。用 `template.summon({})` 沿用模板配置。传入 NBT 时同名字段以调用提供的值为准。
 
 源码 `src/main/kotlin/top/mcfpp/core/lang/entity/EntityTemplates.kt`
 

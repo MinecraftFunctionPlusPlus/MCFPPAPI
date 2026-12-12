@@ -19,6 +19,7 @@ The plugin provides completion, parameter hints, documentation, navigation, refe
 ```mcfpp
 func add(left: int, right: int): int = example.mni.Arithmetic.add
 
+@Run
 func main() {
     print(add(20, 22))
 }

@@ -1,6 +1,8 @@
 # MCFPP Examples
 
-Each numbered directory is a standalone project. Start with a 26.3-capable MCFPP development build and JDK 25.
+Each numbered directory is a standalone project. Use MCFPP 0.2.0, Minecraft Java 26.3 and JDK 25. Repository links point to the original revision. When adapting it for 0.2.0, check for `@Run` above manual entries and `handleUse`. Pass an empty NBT override to entity templates with `summon({})`. Examples here show the updated calls.
+
+Try the new examples for [vectors and rotations](../quickstart/minecraft/vectors), [individual entity timers](../quickstart/minecraft/entity-pools) and [NBT keys and record backups](../quickstart/minecraft/projections).
 
 ```sh
 git clone https://github.com/MinecraftFunctionPlusPlus/MCFPP_Example.git

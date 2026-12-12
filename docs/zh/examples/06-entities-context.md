@@ -8,7 +8,7 @@ func spawnFromTemplate() {
     cleanup()
     var template = StoneMarker({})
     template.initialCount = 20
-    var first = template.summon()
+    var first = template.summon({})
     var second = template.summon({block_state: {Name: "minecraft:granite"}})
     consumeAndReport(first, second)
 }

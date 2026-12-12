@@ -7,6 +7,7 @@ lastUpdated: true
 在一行的开头写 `/`，可以直接插入 Minecraft 命令。
 
 ```mcfpp
+@Run
 func main() {
     /say Hello from MCFPP
     /give @s minecraft:stone 1
@@ -20,6 +21,7 @@ func main() {
 `${expression}` 将表达式的结果放到命令中。下面的例子将脚下的方块改成金块：
 
 ```mcfpp
+@Run
 func main() {
     const block = "minecraft:gold_block"
     /setblock ~ ~-1 ~ ${block}
@@ -37,6 +39,7 @@ func announce() {
     /say Ready
 }
 
+@Run
 func main() {
     announce()
 }
@@ -47,6 +50,7 @@ func main() {
 在 `/{` 和独占一行的 `}` 之间，可以在每行直接写一条 Minecraft 命令，省略行首 `/`。`${points}` 在命令中读取外层 MCFPP 变量。
 
 ```mcfpp
+@Run
 func main() {
     var points = 25
     /{

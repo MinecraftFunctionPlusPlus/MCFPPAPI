@@ -7,6 +7,7 @@ lastUpdated: true
 NBT 是 Minecraft 保存数据的树状格式。NBT 对象按名称保存数据，列表按顺序保存元素。MCFPP 根据字面量推断对象、列表和数组等类型。
 
 ```mcfpp
+@Run
 func main() {
     var position = {x: 5, z: 8}
     var rewards = [10, 20, 30]
@@ -21,6 +22,7 @@ func main() {
 整数数组采用 SNBT 写法：
 
 ```mcfpp
+@Run
 func main() {
     var values = [I; 1, 2, 3]
     print(values)
@@ -36,6 +38,7 @@ func main() {
 `merge` 返回合并后的副本。同名字段以右侧为准。如果两边都是 NBT 对象，`merge` 会继续合并其中的字段。
 
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib symbols=mcfpp.lang:nbt.merge,mcfpp.lang:print
+@Run
 func main() {
     var base: nbt = {pos: {x: 5, z: 8}}
     var changes: nbt = {pos: {z: 12}}

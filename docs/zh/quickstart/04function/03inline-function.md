@@ -11,6 +11,7 @@ inline func announceReady() {
     /say Ready
 }
 
+@Run
 func main() {
     announceReady()
 }

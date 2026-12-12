@@ -62,6 +62,28 @@ mcfpp --project ./hello build
 
 `--dump-ir=inspect` writes IR to `build/inspect/`. See [Build output and IR](./04build-and-ir).
 
+## Select output and runtime checks
+
+By default a build produces a datapack and a library. For a datapack alone with both checks enabled, put the first two lines before the first table in `mcfpp.toml` and append `[behavior]` at the end. If the table already exists, add its keys there.
+
+```toml
+noDatapack = false
+noMcLib = true
+
+[behavior]
+checkedNbtPath = true
+checkedMath = true
+```
+
+To [export only a library](../10library/02export-library), set `noDatapack = true` and `noMcLib = false`. Entry checks apply when building a datapack.
+
+| Option, off by default | When to enable it | CLI override |
+| --- | --- | --- |
+| `checkedNbtPath` | A dynamic string appended to an address may start with `[` or `{`. The runtime chooses the separator and rejects an empty fragment. For known indices, use [typed access](../minecraft/projections) | `--checked-nbt-path` |
+| `checkedMath` | Check dynamic integer division by zero on older targets or the domain of roots and floating point powers on 26.3 | `--checked-math` |
+
+Use `mcfpp build --no-checked-math` to disable math checks for a single build. The compiler still validates known NBT paths.
+
 ## Dependencies and MNI
 
 Declare MCFPP libraries and JVM dependencies in `mcfpp-packages.json`. The CLI updates `mcfpp.lock` and the MNI project's `mcfpp-mni.lock`. Commit configuration, dependency declarations, and lockfiles.

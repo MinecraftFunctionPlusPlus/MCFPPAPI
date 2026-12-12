@@ -3,6 +3,7 @@
 `use_spyglass.json` names `showcase.resources:on_use` as its reward function. The `[entrypoints]` table in `mcfpp.toml` maps that stable ID to `showcase.resources:handleUse`. The handler increments the use count, prints translated text, calls the handwritten `effects.mcfunction` and revokes the advancement so it can trigger again.
 
 ```mcfpp
+@Run
 func handleUse() {
     /scoreboard players add #uses showcase_resources 1
     print(Text.translatable("showcase.wand_used", [], "Spyglass callback received"))

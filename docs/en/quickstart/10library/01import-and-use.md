@@ -58,6 +58,7 @@ Installation obtains a library. `import` selects its namespace. The library decl
 ```text
 import example.utils:*
 
+@Run
 func main() {
     print(formatScore(10))
 }

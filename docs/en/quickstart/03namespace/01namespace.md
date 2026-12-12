@@ -49,6 +49,7 @@ func amount(): int {
 ```mcfpp
 import demo.rewards:*
 
+@Run
 func main() {
     print(amount())
 }

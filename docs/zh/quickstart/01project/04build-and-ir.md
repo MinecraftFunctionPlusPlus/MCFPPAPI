@@ -23,12 +23,9 @@ build/
 
 `assetsPath` 中有文件时，同时生成 `hello-resources/` 资源包。
 
-`dataPath` 中的资源按实际是否声明使用保留。
+在 `03-linked.ir` 中查看 `dataPath` 中的资源来自哪个包、有哪些引用和保留理由。开发版还支持[优化手写函数与采集运行记录](./optimization)。
 
 ## 导出可读的编译记录
-
->[!TIP]
-> 你可以跳过这一部分，这不是教程的一部分
 
 IR 是编译器处理中间结果的文本表示。它帮助你比较源码、生成命令和最终输出。
 
@@ -38,7 +35,7 @@ IR 是编译器处理中间结果的文本表示。它帮助你比较源码、�
 mcfpp build --dump-ir
 ```
 
-默认生成三个文件：
+查看这三份 IR 文件。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -63,6 +60,7 @@ func add(a: int, b: int): int {
     return a + b
 }
 
+@Run
 func main() {
     external count: int = 2
     print(add(count, 3))

@@ -17,6 +17,7 @@ func identity<T>(value: T): T {
     return value
 }
 
+@Run
 func main() {
     var score = identity<int>(42)
     var message = identity<string>("Ready")
@@ -57,6 +58,7 @@ func choose<T>(first: T, second: T, useFirst: bool): T {
     return second
 }
 
+@Run
 func main() {
     external useFirst: bool = true
     print(choose<int>(10, 20, useFirst))

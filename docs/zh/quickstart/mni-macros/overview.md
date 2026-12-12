@@ -63,6 +63,7 @@ func addOne(value: int): int = example.macros.ScoreMacros.addOne
 CLI 构建的 provider 会自动加入类加载器；独立 JAR 使用 `mcfpp.toml` 中的 `jars`。`@MNIMacro` 只描述 JVM 实现；每个可调用的宏都需要源码声明，`injectedBy` 不会自动暴露宏。
 
 ```mcfpp
+@Run
 func main() {
     external score: int = 10
     print(addOne(score))

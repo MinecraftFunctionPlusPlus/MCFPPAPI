@@ -19,6 +19,7 @@ func classify(score: int) {
     }
 }
 
+@Run
 func main() {
     external score: int = 7
     classify(score)
@@ -32,6 +33,7 @@ Comparison operators include `==`, `!=`, `<`, `<=`, `>`, and `>=`. Combine condi
 `while` checks the condition before each iteration. `do while` executes the body once before checking the condition.
 
 ```mcfpp
+@Run
 func main() {
     external count: int = 0
     while count < 3 {
@@ -50,6 +52,7 @@ Use `break` to end a loop. Use `continue` to start the next iteration. Update co
 ## Iterate over a list
 
 ```mcfpp
+@Run
 func main() {
     var rewards: list<int> = [10, 20, 30]
     for (reward: rewards) {

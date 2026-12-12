@@ -6,7 +6,9 @@ lastUpdated: true
 
 ## MCFPP 标准库
 
-[浏览标准库参考](./reference/)可以按命名空间查找函数和重载。下面的指南提供完整调用示例。
+在[标准库参考](./reference/)按命名空间查找函数、重载和类型。每个命名空间都有一张声明表，可以查阅字段的大小写和可选性。例如，从 [`give` 的签名](./reference/mcfpp.minecraft.std#give) 查到 `Item`，再查[资源类型的声明](./reference/mcfpp.minecraft.resource.types#item)。[命令示例](../quickstart/minecraft/commands)展示如何给所有玩家发两个苹果。
+
+使用 [`ScoreRef` 和 `NBTView`](../quickstart/minecraft/projections) 读写游戏状态。用[向量和四元数](../quickstart/minecraft/vectors)计算位移与旋转，用[实体任务池](../quickstart/minecraft/entity-pools)管理独立的倒计时。
 
 | API | 用途 |
 | --- | --- |
@@ -29,7 +31,7 @@ lastUpdated: true
 | [MNIMember](./annotation/mnimember) | 成员元数据 |
 | [InsertCommand](./annotation/insertcommand) / [Command](./class/command) | 原生命令构造接口 |
 
-宏通过 `top.mcfpp.mni.api` 中的 `MacroContext`、`Value<T>`、`Expr<T>` 和 `Block` 生成代码。原生函数使用 `Var` 子类、`ValueWrapper` 或 `NativeCallContext` 读写编译器里的值。
+宏通过 `top.mcfpp.mni.api` 中的 `MacroContext`、`Value<T>`、`Expr<T>` 和 `Block` 生成代码。原生函数接收一个 `NativeCallContext`，用 `argument(i)` 读取实参，用 `publishResult` 提供返回值。两者都需要显式的 `func ... = Provider.method` 声明。
 
 当前宏 API 版本为 `ApiVersion.VERSION = "0.2.0-experimental"`，与编译器发行版本独立。provider 可以通过 `ApiVersion.isCompatibleWith("0.2")` 自检。
 

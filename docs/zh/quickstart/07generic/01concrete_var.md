@@ -15,6 +15,7 @@ func addBonus<bonus: int>(score: int): int {
     return score + bonus
 }
 
+@Run
 func main() {
     external score: int = 10
     print(addBonus<5>(score))
@@ -44,13 +45,14 @@ func addBonus<bonus: int>(score: int): int {
     return score + bonus
 }
 
+@Run
 func main() {
-    var extra = 2
+    const extra = 2
     print(addBonus<BASE_BONUS + extra>(10))
 }
 ```
 
-这里 `BASE_BONUS + extra` 在调用处已知为 `7`，所以结果为 `17`。`extra` 用 `var` 声明，编译器仍可以知道它在这个位置的值。
+这里 `BASE_BONUS + extra` 在调用处已知为 `7`，所以结果为 `17`。两项都使用 `const`。若把 `extra` 换成 `var`，这个只读实参会报 `ReadOnly argument should be concrete`。把需要动态改变的奖励放入普通参数。
 
 游戏读取结果、运行时函数参数和 `external` 变量适合放进普通参数。只读参数需要在构建时确定，编译器据此准备对应实现。
 
@@ -75,6 +77,7 @@ data Reward<bonus: int> {
     }
 }
 
+@Run
 func main() {
     var small = Reward<5>()
     var large = Reward<20>()

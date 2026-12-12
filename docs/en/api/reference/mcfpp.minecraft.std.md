@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft.std
 
-[All namespaces](./)
+[All namespaces](./) · [Types, fields and enums](./mcfpp.minecraft.std.types.md) · [Read command results](../../quickstart/minecraft/commands)
 
 Import this namespace with `import mcfpp.minecraft.std:*`.
 
@@ -22,7 +22,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:117`
 
 Copies a source area to the destination using the selected mask and overlap rules.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:103`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:105`
 
 <a id="api-595892fe3e63b214"></a>
 
@@ -32,13 +32,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:103`
 
 Copies the area with the supplied mask and overlap mode, and returns the clone command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:44`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:48`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func cloneResult(p0: Area, p1: pos3): CommandResult</code></pre>
 
 Copies a source area to the destination with the `replace` mask and `normal` overlap mode.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:23`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:27`
 
 <a id="api-534e0113b36525a0"></a>
 
@@ -48,13 +48,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:23`
 
 Copies matching source blocks with the strict clone mode.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:124`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:123`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func cloneStrict(p0: Area, p1: pos3, p2: CloneMaskMode, p3: CloneOperation): void</code></pre>
 
 Copies a source area with the strict clone mode.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:110`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:111`
 
 <a id="api-8a5607b5a3d78661"></a>
 
@@ -64,19 +64,19 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:110`
 
 Deals the supplied amount and type of damage to the target.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:133`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:131`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damage(p0: entity, p1: float, p2: entity, p3: DamageType): void</code></pre>
 
 Deals damage attributed to the supplied source entity.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:147`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:143`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damage(p0: entity, p1: float, p2: entity, p3: entity, p4: DamageType): void</code></pre>
 
 Deals damage with separate direct and responsible source entities.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:154`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:149`
 
 <a id="api-34bf31ca102460c0"></a>
 
@@ -86,7 +86,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:154`
 
 Deals damage with the supplied source position.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:140`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:137`
 
 <a id="api-300a2d3e561d1787"></a>
 
@@ -96,13 +96,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:140`
 
 Deals damage using the supplied coordinates as the damage position, and returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:38`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:42`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damageAtResult(p0: entity, p1: float, p2: pos3): CommandResult</code></pre>
 
 Deals generic damage using the supplied coordinates as the damage position.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:14`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:18`
 
 <a id="api-053379456d075900"></a>
 
@@ -112,13 +112,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:14`
 
 Deals damage attributed to the supplied entity, and returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:32`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:36`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damageByResult(p0: entity, p1: float, p2: entity): CommandResult</code></pre>
 
 Deals generic damage attributed to the entity in the third argument.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:17`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:21`
 
 <a id="api-e4a383b74c2e342e"></a>
 
@@ -128,13 +128,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:17`
 
 Deals damage with separate direct and responsible source entities, and returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:35`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:39`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damageFromResult(p0: entity, p1: float, p2: entity, p3: entity): CommandResult</code></pre>
 
 Deals generic damage with separate direct and responsible source entities.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:20`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:24`
 
 <a id="api-156242ba9f26e00e"></a>
 
@@ -144,13 +144,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:20`
 
 Deals damage of the supplied type and returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:29`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:33`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func damageResult(p0: entity, p1: float): CommandResult</code></pre>
 
 Deals generic damage and returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:11`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:15`
 
 <a id="api-a9dfb521eee7c992"></a>
 
@@ -160,7 +160,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:11`
 
 Applies an enchantment and level to the selected equipment slot.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:164`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:158`
 
 <a id="api-3a3863bda0da5778"></a>
 
@@ -170,13 +170,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:164`
 
 Applies the specified enchantment and level to the target's held item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:47`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:51`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func enchantResult(p0: entity, p1: Enchant): CommandResult</code></pre>
 
 Applies a level-one enchantment to the target's held item.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:26`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:30`
 
 <a id="api-e2a87a09833630c5"></a>
 
@@ -186,13 +186,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:26`
 
 Replaces the selected biome within the supplied area. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:222`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:210`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func fillBiome(p0: Area, p1: Biome): CommandResult</code></pre>
 
 Sets the biome in the supplied area. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:212`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:201`
 
 <a id="api-54bb3f1cd7260a34"></a>
 
@@ -202,7 +202,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:212`
 
 Fills air blocks in the supplied area. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:173`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:166`
 
 <a id="api-97c2731eee9a28f8"></a>
 
@@ -212,7 +212,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:173`
 
 Fills the outer faces of the area with the supplied block. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:50`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:54`
 
 <a id="api-c4a539801a2eb60f"></a>
 
@@ -222,19 +222,19 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:50`
 
 Replaces matching blocks using the supplied fill mode. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:203`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:193`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func fillReplace(p0: Area, p1: BlockState, p2: BlockPredicate): CommandResult</code></pre>
 
 Replaces blocks matching the supplied block predicate. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:193`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:184`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func fillReplace(p0: Area, p1: BlockState): CommandResult</code></pre>
 
 Fills the supplied area with the selected block state. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:183`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:175`
 
 <a id="api-31c36c038959a5d6"></a>
 
@@ -244,7 +244,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:183`
 
 Marks the chunks covered by the two positions for forced loading. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:234`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:221`
 
 <a id="api-3c0f16c134d7eafb"></a>
 
@@ -254,7 +254,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:234`
 
 Queries forced loading for the supplied positions. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:264`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:248`
 
 <a id="api-ffbbe30fcb4be548"></a>
 
@@ -264,7 +264,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:264`
 
 Lists forced chunks in the current dimension. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:274`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:257`
 
 <a id="api-57b6c63fc9c80d1e"></a>
 
@@ -274,7 +274,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:274`
 
 Removes forced loading from the chunks covered by the two positions. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:244`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:230`
 
 <a id="api-fc07c0f4aa54c385"></a>
 
@@ -284,7 +284,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:244`
 
 Removes all forced chunk loading in the current dimension. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:254`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:239`
 
 <a id="api-660cd285d04700ea"></a>
 
@@ -294,13 +294,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:254`
 
 Gives the supplied item count to the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:296`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:277`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func give(p0: entity, p1: Item): CommandResult</code></pre>
 
 Gives the selected item to the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:286`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:268`
 
 <a id="api-7d323c9109f64692"></a>
 
@@ -310,13 +310,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:286`
 
 Displays command help. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:305`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:285`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func help(p0: string): CommandResult</code></pre>
 
 Displays help for the supplied command. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:312`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:291`
 
 <a id="api-31ca231901c04bfa"></a>
 
@@ -326,13 +326,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:312`
 
 Applies the item modifier to the specified inventory slot. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:77`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:81`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemModify(p0: pos3, p1: Slot, p2: ItemModifier): CommandResult</code></pre>
 
 Applies the item modifier to the specified inventory slot. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:80`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:84`
 
 <a id="api-ccf3766c2a91e9df"></a>
 
@@ -342,25 +342,25 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:80`
 
 Replaces an entity inventory slot with the supplied item and count.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:59`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:63`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplace(p0: entity, p1: Slot, p2: Item): CommandResult</code></pre>
 
 Replaces the item in the specified inventory slot. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:53`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:57`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplace(p0: pos3, p1: Slot, p2: Item, p3: int): CommandResult</code></pre>
 
 Replaces the item in the specified inventory slot. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:62`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:66`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplace(p0: pos3, p1: Slot, p2: Item): CommandResult</code></pre>
 
 Replaces a block inventory slot with one of the supplied item.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:56`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:60`
 
 <a id="api-1b6f08088e319a31"></a>
 
@@ -370,25 +370,25 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:56`
 
 Copies the item from a source slot to a destination slot. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:65`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:69`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplaceFrom(p0: entity, p1: Slot, p2: pos3, p3: Slot): CommandResult</code></pre>
 
 Copies the item from a source slot to a destination slot. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:68`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:72`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplaceFrom(p0: pos3, p1: Slot, p2: entity, p3: Slot): CommandResult</code></pre>
 
 Copies the item from a source slot to a destination slot. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:71`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:75`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func itemReplaceFrom(p0: pos3, p1: Slot, p2: pos3, p3: Slot): CommandResult</code></pre>
 
 Copies the item from a source slot to a destination slot. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:74`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:78`
 
 <a id="api-cb19a0f85b590e09"></a>
 
@@ -398,7 +398,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:74`
 
 Starts a Java Flight Recorder recording on the server. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:324`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:302`
 
 <a id="api-a899213895447171"></a>
 
@@ -408,7 +408,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:324`
 
 Stops the server Java Flight Recorder recording. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:334`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:311`
 
 <a id="api-6e67107142f1e613"></a>
 
@@ -418,7 +418,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:334`
 
 Disconnects the target players with the supplied reason. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:346`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:322`
 
 <a id="api-2511fd1d3f55f3e9"></a>
 
@@ -428,13 +428,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:346`
 
 Kills the current command executor. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:355`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:330`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func kill(p0: entity): CommandResult</code></pre>
 
 Kills the supplied target entities. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:362`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:336`
 
 <a id="api-bfe5da9900c68f46"></a>
 
@@ -444,7 +444,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:362`
 
 Runs the kill command for the targets and returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:41`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:45`
 
 <a id="api-14867b4b417fbfee"></a>
 
@@ -454,7 +454,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:41`
 
 Lists connected players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:371`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:344`
 
 <a id="api-053b6b33640b0cd2"></a>
 
@@ -464,19 +464,19 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:371`
 
 Searches for the supplied biome. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:387`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:358`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func locate(p0: Poi): CommandResult</code></pre>
 
 Searches for the supplied point of interest. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:397`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:367`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func locate(p0: Structure): CommandResult</code></pre>
 
 Searches for the supplied structure. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:380`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:352`
 
 <a id="api-6f107dec38b45741"></a>
 
@@ -486,7 +486,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:380`
 
 Generates loot from the supplied table and gives the items to the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:409`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:16`
 
 <a id="api-5d6e26b4f2e61f07"></a>
 
@@ -496,7 +496,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:409`
 
 Generates fishing loot from the supplied table and position and gives the items to the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:481`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:81`
 
 <a id="api-229dfd9a562f1e7b"></a>
 
@@ -507,7 +507,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:481`
 Generates fishing loot from the supplied table and position and gives the items to the target players.
 Uses the supplied item as the tool. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:491`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:90`
 
 <a id="api-235c39834ed07b23"></a>
 
@@ -518,7 +518,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:491`
 Generates fishing loot from the supplied table and position and gives the items to the target players.
 Uses the command executor's main-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:501`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:99`
 
 <a id="api-5207a05323e6fcc7"></a>
 
@@ -529,7 +529,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:501`
 Generates fishing loot from the supplied table and position and gives the items to the target players.
 Uses the command executor's off-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:512`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:109`
 
 <a id="api-c5d553427e9ffcbc"></a>
 
@@ -539,7 +539,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:512`
 
 Generates loot for the supplied entity and gives the items to the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:649`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:233`
 
 <a id="api-bcc0dcfa7bffeec7"></a>
 
@@ -549,7 +549,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:649`
 
 Generates block drops from the supplied position and gives the items to the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:721`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:298`
 
 <a id="api-c31c9c0c07fe39c0"></a>
 
@@ -560,7 +560,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:721`
 Generates block drops from the supplied position and gives the items to the target players. Uses the
 supplied item as the tool. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:731`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:307`
 
 <a id="api-800e0dcf9ad11f3d"></a>
 
@@ -571,7 +571,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:731`
 Generates block drops from the supplied position and gives the items to the target players. Uses the
 command executor's main-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:741`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:316`
 
 <a id="api-84c20dc5bdb373ee"></a>
 
@@ -582,7 +582,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:741`
 Generates block drops from the supplied position and gives the items to the target players. Uses the
 command executor's off-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:751`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:325`
 
 <a id="api-f5a85368b9deac33"></a>
 
@@ -592,13 +592,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:751`
 
 Generates loot for the supplied entity and inserts the items into the target block container. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:659`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:242`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootInsert(p0: pos3, p1: LootTable): CommandResult</code></pre>
 
 Generates loot from the supplied table and inserts the items into the target block container. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:419`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:25`
 
 <a id="api-c6924cf68bc374a2"></a>
 
@@ -609,7 +609,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:419`
 Generates fishing loot from the supplied table and position and inserts the items into the target block
 container. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:522`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:118`
 
 <a id="api-770a68b1bcb0658e"></a>
 
@@ -620,7 +620,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:522`
 Generates fishing loot from the supplied table and position and inserts the items into the target block
 container. Uses the supplied item as the tool. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:533`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:128`
 
 <a id="api-8280525a2f89f92c"></a>
 
@@ -631,7 +631,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:533`
 Generates fishing loot from the supplied table and position and inserts the items into the target block
 container. Uses the command executor's main-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:544`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:138`
 
 <a id="api-fe7c883399ce113c"></a>
 
@@ -642,7 +642,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:544`
 Generates fishing loot from the supplied table and position and inserts the items into the target block
 container. Uses the command executor's off-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:555`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:148`
 
 <a id="api-f3b46d28b313b370"></a>
 
@@ -652,7 +652,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:555`
 
 Generates block drops from the supplied position and inserts the items into the target block container. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:761`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:334`
 
 <a id="api-ede77935067eed71"></a>
 
@@ -663,7 +663,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:761`
 Generates block drops from the supplied position and inserts the items into the target block container.
 Uses the supplied item as the tool. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:771`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:343`
 
 <a id="api-ec082d57eb4d4790"></a>
 
@@ -674,7 +674,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:771`
 Generates block drops from the supplied position and inserts the items into the target block container.
 Uses the command executor's main-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:782`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:353`
 
 <a id="api-c2648c8873cef95d"></a>
 
@@ -685,7 +685,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:782`
 Generates block drops from the supplied position and inserts the items into the target block container.
 Uses the command executor's off-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:793`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:363`
 
 <a id="api-a32176b007402c59"></a>
 
@@ -695,53 +695,53 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:793`
 
 Generates loot for the supplied entity and writes the items to the target entity slots. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:689`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:269`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: entity, p1: Slot, p2: int, p3: entity): CommandResult</code></pre>
 
 Generates loot for the supplied entity and writes the items to the target entity slots. Limits the number
 of destination slots to the supplied count. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:711`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:289`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: entity, p1: Slot, p2: LootTable, p3: int): CommandResult</code></pre>
 
 Generates loot from the supplied table and writes the items to the target entity slots. Limits the number
 of destination slots to the supplied count. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:471`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:72`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: entity, p1: Slot, p2: LootTable): CommandResult</code></pre>
 
 Generates loot from the supplied table and writes the items to the target entity slots. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:449`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:52`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: pos3, p1: Slot, p2: entity): CommandResult</code></pre>
 
 Generates loot for the supplied entity and writes the items to the target block slots. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:679`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:260`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: pos3, p1: Slot, p2: int, p3: entity): CommandResult</code></pre>
 
 Generates loot for the supplied entity and writes the items to the target block slots. Limits the number
 of destination slots to the supplied count. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:700`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:279`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: pos3, p1: Slot, p2: LootTable, p3: int): CommandResult</code></pre>
 
 Generates loot from the supplied table and writes the items to the target block slots. Limits the number
 of destination slots to the supplied count. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:460`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:62`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplace(p0: pos3, p1: Slot, p2: LootTable): CommandResult</code></pre>
 
 Generates loot from the supplied table and writes the items to the target block slots. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:439`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:43`
 
 <a id="api-0fca58a25e70ce90"></a>
 
@@ -752,28 +752,28 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:439`
 Generates fishing loot from the supplied table and position and writes the items to the target entity
 slots. Limits the number of destination slots to the supplied count. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:639`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:224`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceFish(p0: entity, p1: Slot, p2: LootTable, p3: pos3): CommandResult</code></pre>
 
 Generates fishing loot from the supplied table and position and writes the items to the target entity
 slots. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:617`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:204`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceFish(p0: pos3, p1: Slot, p2: int, p3: LootTable, p4: pos3): CommandResult</code></pre>
 
 Generates fishing loot from the supplied table and position and writes the items to the target block
 slots. Limits the number of destination slots to the supplied count. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:628`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:214`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceFish(p0: pos3, p1: Slot, p2: LootTable, p3: pos3): CommandResult</code></pre>
 
 Generates fishing loot from the supplied table and position and writes the items to the target block
 slots. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:607`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:195`
 
 <a id="api-788e06485c461122"></a>
 
@@ -784,26 +784,26 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:607`
 Generates block drops from the supplied position and writes the items to the target entity slots. Limits
 the number of destination slots to the supplied count. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:875`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:437`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceMine(p0: entity, p1: Slot, p2: pos3): CommandResult</code></pre>
 
 Generates block drops from the supplied position and writes the items to the target entity slots. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:853`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:417`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceMine(p0: pos3, p1: Slot, p2: int, p3: pos3): CommandResult</code></pre>
 
 Generates block drops from the supplied position and writes the items to the target block slots. Limits
 the number of destination slots to the supplied count. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:864`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:427`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootReplaceMine(p0: pos3, p1: Slot, p2: pos3): CommandResult</code></pre>
 
 Generates block drops from the supplied position and writes the items to the target block slots. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:843`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:408`
 
 <a id="api-658814bce822aa89"></a>
 
@@ -813,13 +813,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:843`
 
 Generates loot for the supplied entity and spawns the items at the target position. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:669`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:251`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func lootSpawn(p0: pos3, p1: LootTable): CommandResult</code></pre>
 
 Generates loot from the supplied table and spawns the items at the target position. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:429`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:34`
 
 <a id="api-7540152b687ff694"></a>
 
@@ -829,7 +829,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:429`
 
 Generates fishing loot from the supplied table and position and spawns the items at the target position. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:565`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:157`
 
 <a id="api-073aa76f4e1f80d1"></a>
 
@@ -840,7 +840,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:565`
 Generates fishing loot from the supplied table and position and spawns the items at the target position.
 Uses the supplied item as the tool. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:575`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:166`
 
 <a id="api-ae262841aaa053bb"></a>
 
@@ -851,7 +851,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:575`
 Generates fishing loot from the supplied table and position and spawns the items at the target position.
 Uses the command executor's main-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:586`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:176`
 
 <a id="api-9041a6f3458757ff"></a>
 
@@ -862,7 +862,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:586`
 Generates fishing loot from the supplied table and position and spawns the items at the target position.
 Uses the command executor's off-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:597`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:186`
 
 <a id="api-4dbcd584f624a52b"></a>
 
@@ -872,7 +872,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:597`
 
 Generates block drops from the supplied position and spawns the items at the target position. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:803`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:372`
 
 <a id="api-bf4703368ed24481"></a>
 
@@ -883,7 +883,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:803`
 Generates block drops from the supplied position and spawns the items at the target position. Uses the
 supplied item as the tool. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:813`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:381`
 
 <a id="api-849bbd182c163240"></a>
 
@@ -894,7 +894,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:813`
 Generates block drops from the supplied position and spawns the items at the target position. Uses the
 command executor's main-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:823`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:390`
 
 <a id="api-1742afe9411e1902"></a>
 
@@ -905,7 +905,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:823`
 Generates block drops from the supplied position and spawns the items at the target position. Uses the
 command executor's off-hand item. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:833`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdLootCommands.kt:399`
 
 <a id="api-eb86e0437b45a16e"></a>
 
@@ -915,7 +915,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:833`
 
 Broadcasts an action message from the command executor. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:887`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:16`
 
 <a id="api-b5bb51bc2fe49a93"></a>
 
@@ -925,7 +925,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:887`
 
 Removes the named player from the server ban list. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:899`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:27`
 
 <a id="api-b3bcaa636cbc758f"></a>
 
@@ -935,7 +935,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:899`
 
 Removes the supplied address from the server IP ban list. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:911`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:38`
 
 <a id="api-4f9225e0e0833615"></a>
 
@@ -945,25 +945,25 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:911`
 
 Creates particles for the selected players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:963`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:85`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func particle(p0: Particle, p1: pos3, p2: pos3, p3: float, p4: int): CommandResult</code></pre>
 
 Creates particles with the supplied spread, speed, and count. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:943`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:67`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func particle(p0: Particle, p1: pos3): CommandResult</code></pre>
 
 Creates particles at the supplied position. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:933`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:58`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func particle(p0: Particle): CommandResult</code></pre>
 
 Creates particles at the current execution position. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:923`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:49`
 
 <a id="api-d9cfc2faf4edfcab"></a>
 
@@ -973,13 +973,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:923`
 
 Creates particles for the selected players using force visibility mode. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:973`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:94`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func particleForce(p0: Particle, p1: pos3, p2: pos3, p3: float, p4: int): CommandResult</code></pre>
 
 Creates particles using force visibility mode. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:953`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:76`
 
 <a id="api-d00411e80b2267b0"></a>
 
@@ -989,7 +989,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:953`
 
 Starts the server performance recording. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:984`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:104`
 
 <a id="api-cdcc3c798aa16b86"></a>
 
@@ -999,7 +999,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:984`
 
 Stops the server performance recording. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:991`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:110`
 
 <a id="api-50b8ffec322e7036"></a>
 
@@ -1009,43 +1009,43 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:991`
 
 Places a configured feature at the supplied position.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1007`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:124`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: ConfiguredFeature): void</code></pre>
 
 Places a configured feature at the current execution position.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1000`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:118`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: string, p1: pos3, p2: PlaceRotation, p3: PlaceMirror, p4: float, p5: int): void</code></pre>
 
 Places a structure template with the supplied rotation, mirror, integrity, and seed.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1042`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:154`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: Structure, p1: pos3): void</code></pre>
 
 Places the selected structure at the supplied position.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1035`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:148`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: Structure): void</code></pre>
 
 Places the selected structure at the current execution position.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1028`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:142`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: TemplatePool, p1: string, p2: int, p3: pos3): void</code></pre>
 
 Places a structure from a template pool at the supplied position.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1021`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:136`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func place(p0: TemplatePool, p1: string, p2: int): void</code></pre>
 
 Places a structure from a template pool with the supplied target and depth.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1014`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:130`
 
 <a id="api-3acc672374ea9ff4"></a>
 
@@ -1055,7 +1055,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1014`
 
 Places a structure template using strict placement mode.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1049`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:160`
 
 <a id="api-159d53205b0b8cd4"></a>
 
@@ -1065,7 +1065,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1049`
 
 Plays a sound with the supplied category, targets, position, volume, pitch, and minimum volume.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1058`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:168`
 
 <a id="api-3f0b0b0df30127bc"></a>
 
@@ -1075,7 +1075,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1058`
 
 Opens the world to LAN players with the supplied permissions, game mode, and port. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1070`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:179`
 
 <a id="api-8ec0d3d2dedfff20"></a>
 
@@ -1085,7 +1085,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1070`
 
 Reloads enabled data packs. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1079`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:187`
 
 <a id="api-6e353cc2c123318a"></a>
 
@@ -1095,7 +1095,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1079`
 
 Saves world data. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1088`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:195`
 
 <a id="api-6cf9563091291757"></a>
 
@@ -1105,7 +1105,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1088`
 
 Saves world data and flushes it to disk. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1097`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:203`
 
 <a id="api-fd6a35c175415f15"></a>
 
@@ -1115,7 +1115,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1097`
 
 Disables automatic world saving. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1104`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:209`
 
 <a id="api-af2576c39fe96c09"></a>
 
@@ -1125,7 +1125,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1104`
 
 Enables automatic world saving. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1111`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:215`
 
 <a id="api-dacdd77e708e628d"></a>
 
@@ -1135,7 +1135,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1111`
 
 Broadcasts a chat message. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1120`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:223`
 
 <a id="api-ae64dc8ab9043daa"></a>
 
@@ -1145,7 +1145,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1120`
 
 Displays the world seed. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1131`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:233`
 
 <a id="api-1410d9c0b7df563d"></a>
 
@@ -1155,7 +1155,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1131`
 
 Places a block at the supplied position using the selected replacement mode. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1143`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:244`
 
 <a id="api-a93bd563342edc96"></a>
 
@@ -1165,7 +1165,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1143`
 
 Sets the player inactivity timeout in minutes. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1155`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:255`
 
 <a id="api-2888de2bf32dd46c"></a>
 
@@ -1175,7 +1175,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1155`
 
 Sets the world spawn position and angle. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1166`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:265`
 
 <a id="api-1a6c032c3103ed26"></a>
 
@@ -1185,13 +1185,13 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1166`
 
 Distributes the target entities around a center with the supplied spacing and range. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1178`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:276`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func spreadplayers(p0: pos2, p1: float, p2: float, p3: int, p4: bool, p5: entity): CommandResult</code></pre>
 
 Distributes target entities below the supplied maximum height. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1188`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:285`
 
 <a id="api-dc3b71f41b2d5e49"></a>
 
@@ -1201,7 +1201,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1188`
 
 Stops the server. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1197`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:293`
 
 <a id="api-3d0480c313600a70"></a>
 
@@ -1211,7 +1211,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1197`
 
 Stops all sounds for the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1208`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:303`
 
 <a id="api-ababff262bebdff4"></a>
 
@@ -1221,19 +1221,19 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1208`
 
 Stops the selected sound for the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1228`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:321`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func stopSound(p0: entity, p1: SoundType, p2: Sound): CommandResult</code></pre>
 
 Stops the selected sound and category for the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1238`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:330`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func stopSound(p0: entity, p1: SoundType): CommandResult</code></pre>
 
 Stops sounds in the selected category for the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1218`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:312`
 
 <a id="api-f3a6135aca156f72"></a>
 
@@ -1243,25 +1243,25 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1218`
 
 Summons the selected entity at the saved position and dimension with the supplied NBT.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1272`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:360`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func summon(p0: EntityType, p1: ContextPosition): CommandResult</code></pre>
 
 Summons the selected entity at the saved position and dimension with vanilla defaults.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1267`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:356`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func summon(p0: EntityType, p1: pos3, p2: nbt): CommandResult</code></pre>
 
 Summons an entity with the supplied position and NBT data. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1260`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:350`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func summon(p0: EntityType, p1: pos3): CommandResult</code></pre>
 
 Summons an entity at the supplied position. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1250`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:341`
 
 <a id="api-6b7800499d2580ea"></a>
 
@@ -1271,7 +1271,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1250`
 
 Sends a message to the command executor's team. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1282`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:369`
 
 <a id="api-65a299c7427e13c9"></a>
 
@@ -1281,7 +1281,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1282`
 
 Sends formatted text to the target players. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1294`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:380`
 
 <a id="api-cde67a826a439807"></a>
 
@@ -1291,7 +1291,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1294`
 
 Clears the target players' current titles. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1308`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:393`
 
 <a id="api-c784f23672f374e1"></a>
 
@@ -1301,7 +1301,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1308`
 
 Resets the target players' titles and timing settings. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1318`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:402`
 
 <a id="api-18868f4eeb97d1a6"></a>
 
@@ -1311,7 +1311,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1318`
 
 Sets title fade-in, display, and fade-out durations.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1332`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:414`
 
 <a id="api-cec0b37593adc335"></a>
 
@@ -1321,7 +1321,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1332`
 
 Sets the title fade-in, display, and fade-out durations in ticks. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:83`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:87`
 
 <a id="api-120f41d8c3ae6f41"></a>
 
@@ -1331,7 +1331,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:83`
 
 Displays formatted text in the selected title position.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1325`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:408`
 
 <a id="api-db274bd74ec95a59"></a>
 
@@ -1341,7 +1341,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1325`
 
 Sends a message to the command executor's team using the tm command. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1344`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:425`
 
 <a id="api-b834a91abe4157ad"></a>
 
@@ -1351,7 +1351,7 @@ Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1344`
 
 Connects the target players to the supplied server address and port. Returns the command result.
 
-Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdCommands.kt:1356`
+Source `src/main/kotlin/top/mcfpp/mni/minecraft/StdServerCommands.kt:436`
 
 ## CommandResult
 

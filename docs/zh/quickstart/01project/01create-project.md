@@ -1,83 +1,57 @@
----
-lastUpdated: true
----
+# 第一个数据包
 
-# 创建第一个工程
+这个练习会生成一个叫 `hello` 的数据包。执行 `/function hello:main`，聊天栏会显示一条消息。先用命令行或编辑器创建一次工程，再看入口代码。
 
-## 在 IDEA 中创建（推荐）
+## 安装并创建工程
 
-![alt text](image-1.png)
-
-1. 安装 [MCFPP 插件](https://github.com/Alumopper/mcfpp-language-support/releases)。
-2. 选择 **File → New → Project → MCFPP**。
-3. 输入名称和目录，选择可用的 JDK 25。
-4. 等待工程同步，打开 `src/main/mcfpp/main.mcfpp`。
-5. 点击右侧 **MCFPP → Build**。
-
->[!NOTE]
-> 需要编写 Kotlin 扩展时，选择 **MCFPP MNI**。详细见 [MNI 入门](../09mni/01mni-framework)。
-
-MCFPP插件内置匹配的 MCFPP CLI、标准库、语言服务和格式化工具。建议使用 JDK 25 及其以上版本运行编译器和 MNI 构建。需要 Node.js 20 或更新版本运行代码格式化服务。若要自定义 MCFPP CLI 等工具路径，可以在 **Settings → Tools → MCFPP** 中设置。
-
-## 在 VSCode 中创建
-
-![alt text](image-2.png)
-
-1. 在插件市场中直接搜索安装 [MCFPP](https://marketplace.visualstudio.com/items?itemName=MangoFanFanw.mcfpp)。
-2. 按下`Ctrl+Shift+P`打开命令面板，执行`MCFPP: New Project`。或者在左侧资源管理器的`MCFPP Projects`栏中点击右上角创建新项目按钮。
-3. 等待工程同步，打开 `src/main/mcfpp/main.mcfpp`。
-4. 点击`main`函数上方的`Run`按钮编译执行。或者在`MCFPP Projects`栏中选择`Tasks -> Build`编译。
-
-## 使用 CLI 创建
-
-根据提示下载并安装[MCFPP CLI](https://github.com/MinecraftFunctionPlusPlus/MCFPP/releases)。根据其中的说明安装MCFPP。
-
-随后在终端执行如下命令。
+安装 JDK 25，下载 [MCFPP 0.2.0](https://github.com/MinecraftFunctionPlusPlus/MCFPP/releases/tag/v0.2.0)。Windows 选 `mcfpp-0.2.0.zip`，Linux 和 macOS 选 `mcfpp-0.2.0.tar.xz`。完整解压，保持 `bin` 和 `lib` 并列。将 `JAVA_HOME` 指向 JDK 目录，将 JDK 和发行包各自的 `bin` 加入 `PATH`，重新打开终端。
 
 ```sh
+java -version
+mcfpp --version
 mcfpp init hello
 cd hello
 mcfpp build
 ```
 
----
+第二条命令应显示 `MCFPP 0.2.0 (toolchain java25-v1)`。只有单独的 JAR 时，用 `java --sun-misc-unsafe-memory-access=allow -jar /path/to/MCFPP-0.2.0.jar` 替换命令中的 `mcfpp`。新工程默认面向 Minecraft Java 26.3。其他版本请先修改 [`mcfpp.toml` 的目标版本](../minecraft-versions)。
 
-对于一个普通的 MCFPP 普通工程，其结构和主要文件如下：
+## 从编辑器创建
 
-```text
-hello/
-├── .mcfpp/
-├── build/ （仅在构建后出现）
-├── mcfpp.toml
-├── mcfpp-packages.json
-├── src/main/mcfpp/main.mcfpp
-├── src/main/resources/data/
-└── src/test/mcfpp/
-```
+**IntelliJ IDEA**　安装 [MCFPP 插件](https://github.com/Alumopper/mcfpp-language-support/releases/tag/v0.7.0)，选择 **File → New → Project → MCFPP**，填写 `hello` 和目录，选择 JDK 25。同步后选择 **MCFPP → Build**。编写 Kotlin 扩展时选 [MCFPP MNI](../09mni/01mni-framework)。
 
-`mcfpp.toml` 用于保存工程配置。`mcfpp-packages.json` 用于保存依赖声明。构建使用 `.mcfpp/` 保存缓存，并将产物写入 `build/`。
+![IDEA 工程向导](image-1.png)
 
-## 编写第一个函数
+**VS Code**　安装 [MCFPP 扩展](https://marketplace.visualstudio.com/items?itemName=MangoFanFanw.mcfpp)，在命令面板执行 **MCFPP: New Project**。同步后在 **MCFPP Projects → Tasks** 中选择 **Build**。已有工程直接打开 `mcfpp.toml` 所在文件夹。
 
-在`src/main/mcfpp/main.mcfpp`中写下第一个函数：
+![VS Code 创建工程](image-2.png)
+
+## 读懂生成的入口
+
+打开 `src/main/mcfpp/main.mcfpp`。
 
 ```mcfpp
+@Run
 func main() {
     print("Hello MCFPP!")
 }
 ```
 
->[!TIP]
-> 在本站代码块中，将鼠标移到 `print`之类的标准库函数上，即可查看对应函数 API 文档信息。
+`@Run` 标记可手动调用的入口。`func` 定义函数，空括号表示无需参数。`print` 把消息发到聊天栏。把鼠标放到函数名上可以查看本站的 API 说明。要随数据包加载执行，使用 [`@Load`](../02base/04top-statements)。
 
-在先前执行的创建工程的命令 `mcfpp init hello` 会将工程默认命名空间设为 `hello`。构建后，数据包目录为 `build/hello/`。接下来，将构建得到的数据包部署到 Minecraft 存档中：
+| 路径 | 在这里做什么 |
+| --- | --- |
+| `mcfpp.toml` | 指定目标版本、默认命名空间和目录 |
+| `mcfpp-packages.json` | 声明库和 JVM 依赖 |
+| `src/main/mcfpp/` | 正式源码 |
+| `src/main/resources/data/` · `assets/` | 原版数据和客户端资源 |
+| `src/test/mcfpp/` | 由沙盒执行的测试 |
+| `.mcfpp/` · `build/` | 工具缓存和构建产物 |
 
-1. 将 `build/hello/` 复制到存档的 `datapacks/` 目录。
-2. 在游戏中执行 `/reload`。
-3. 执行 `/function hello:main`。
+## 在世界中运行
 
-若成功，聊天栏将显示 `Hello MCFPP!`。
+1. 把含 `pack.mcmeta` 的 `build/hello/` 整个复制到存档的 `datapacks/` 下。应能找到 `datapacks/hello/pack.mcmeta`。
+2. 在游戏里执行 `/reload`，再执行 `/function hello:main`。`hello` 来自默认命名空间，`main` 来自函数名。
+3. 看到 `Hello MCFPP!` 后，将函数体换成 `print(6 * 7)`。重新构建、更新存档中的包并重复上一步，应看到 `42`。
 
-IDEA 和 VSCode 插件中亦内置 [DatapackSandBox](https://dbs.afox.moe) 作为数据包的模拟运行环境和简单渲染环境，可在不用打开游戏的情况下快速查看数据包运行结果。MCFPP 插件的断点调试功能也是依赖这个沙盒环境的。
-
-构建或工具配置问题见[处理构建问题](./05troubleshooting)。
+也可以在 [编辑器](./03idea) 中用 Datapack Sandbox 运行，或用 [REPL](./cli) 查看生成的命令。找不到入口时对照[构建产物](./04build-and-ir)和[常见问题](./05troubleshooting)。

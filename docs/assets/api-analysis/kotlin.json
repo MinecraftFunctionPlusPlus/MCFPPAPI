@@ -193,6 +193,78 @@
         },
         {
           "start": 122,
+          "length": 3,
+          "name": "mni",
+          "lookupName": "mni",
+          "role": "property",
+          "shadowed": false,
+          "receiver": {
+            "kind": "qualified",
+            "receiver": {
+              "kind": "name",
+              "name": "top",
+              "local": false
+            },
+            "selector": {
+              "kind": "name",
+              "name": "mcfpp",
+              "local": false
+            }
+          }
+        },
+        {
+          "start": 126,
+          "length": 17,
+          "name": "NativeCallContext",
+          "lookupName": "NativeCallContext",
+          "qualifiedName": "top.mcfpp.mni.NativeCallContext",
+          "role": "property",
+          "shadowed": false,
+          "receiver": {
+            "kind": "qualified",
+            "receiver": {
+              "kind": "qualified",
+              "receiver": {
+                "kind": "name",
+                "name": "top",
+                "local": false
+              },
+              "selector": {
+                "kind": "name",
+                "name": "mcfpp",
+                "local": false
+              }
+            },
+            "selector": {
+              "kind": "name",
+              "name": "mni",
+              "local": false
+            }
+          }
+        },
+        {
+          "start": 151,
+          "length": 3,
+          "name": "top",
+          "lookupName": "top",
+          "role": "property",
+          "shadowed": false
+        },
+        {
+          "start": 155,
+          "length": 5,
+          "name": "mcfpp",
+          "lookupName": "mcfpp",
+          "role": "property",
+          "shadowed": false,
+          "receiver": {
+            "kind": "name",
+            "name": "top",
+            "local": false
+          }
+        },
+        {
+          "start": 161,
           "length": 5,
           "name": "model",
           "lookupName": "model",
@@ -213,7 +285,7 @@
           }
         },
         {
-          "start": 128,
+          "start": 167,
           "length": 8,
           "name": "function",
           "lookupName": "function",
@@ -242,7 +314,7 @@
           }
         },
         {
-          "start": 137,
+          "start": 176,
           "length": 8,
           "name": "Function",
           "lookupName": "Function",
@@ -280,7 +352,7 @@
           }
         },
         {
-          "start": 176,
+          "start": 215,
           "length": 9,
           "name": "JvmStatic",
           "lookupName": "JvmStatic",
@@ -288,7 +360,7 @@
           "shadowed": false
         },
         {
-          "start": 191,
+          "start": 230,
           "length": 13,
           "name": "InsertCommand",
           "lookupName": "InsertCommand",
@@ -297,7 +369,7 @@
           "shadowed": false
         },
         {
-          "start": 210,
+          "start": 249,
           "length": 11,
           "name": "MNIFunction",
           "lookupName": "MNIFunction",
@@ -306,7 +378,16 @@
           "shadowed": false
         },
         {
-          "start": 248,
+          "start": 284,
+          "length": 17,
+          "name": "NativeCallContext",
+          "lookupName": "NativeCallContext",
+          "qualifiedName": "top.mcfpp.mni.NativeCallContext",
+          "role": "type",
+          "shadowed": false
+        },
+        {
+          "start": 313,
           "length": 8,
           "name": "Function",
           "lookupName": "Function",
@@ -315,7 +396,7 @@
           "shadowed": false
         },
         {
-          "start": 257,
+          "start": 322,
           "length": 10,
           "name": "addCommand",
           "lookupName": "addCommand",
@@ -348,7 +429,7 @@
         }
       ],
       "diagnostics": [],
-      "key": "76a167af5cf445467c6949f04ee0aee713d7a237d348b05c9a8facc39f93d071"
+      "key": "8002807e7968a45d4b2ecb2a3676e31af4920ba510d39c0792e6f7f0ac0be8d5"
     },
     {
       "complete": true,
@@ -674,7 +755,28 @@
       "complete": true,
       "occurrences": [
         {
-          "start": 7,
+          "start": 8,
+          "length": 7,
+          "name": "example",
+          "lookupName": "example",
+          "role": "property",
+          "shadowed": false
+        },
+        {
+          "start": 16,
+          "length": 3,
+          "name": "mni",
+          "lookupName": "mni",
+          "role": "property",
+          "shadowed": false,
+          "receiver": {
+            "kind": "name",
+            "name": "example",
+            "local": false
+          }
+        },
+        {
+          "start": 28,
           "length": 3,
           "name": "top",
           "lookupName": "top",
@@ -682,7 +784,7 @@
           "shadowed": false
         },
         {
-          "start": 11,
+          "start": 32,
           "length": 5,
           "name": "mcfpp",
           "lookupName": "mcfpp",
@@ -695,7 +797,7 @@
           }
         },
         {
-          "start": 17,
+          "start": 38,
           "length": 11,
           "name": "annotations",
           "lookupName": "annotations",
@@ -716,7 +818,7 @@
           }
         },
         {
-          "start": 29,
+          "start": 50,
           "length": 11,
           "name": "MNIFunction",
           "lookupName": "MNIFunction",
@@ -746,7 +848,7 @@
           }
         },
         {
-          "start": 48,
+          "start": 69,
           "length": 3,
           "name": "top",
           "lookupName": "top",
@@ -754,7 +856,7 @@
           "shadowed": false
         },
         {
-          "start": 52,
+          "start": 73,
           "length": 5,
           "name": "mcfpp",
           "lookupName": "mcfpp",
@@ -767,7 +869,7 @@
           }
         },
         {
-          "start": 58,
+          "start": 79,
           "length": 4,
           "name": "core",
           "lookupName": "core",
@@ -788,7 +890,7 @@
           }
         },
         {
-          "start": 63,
+          "start": 84,
           "length": 4,
           "name": "lang",
           "lookupName": "lang",
@@ -817,7 +919,7 @@
           }
         },
         {
-          "start": 68,
+          "start": 89,
           "length": 5,
           "name": "MCInt",
           "lookupName": "MCInt",
@@ -855,7 +957,7 @@
           }
         },
         {
-          "start": 81,
+          "start": 102,
           "length": 3,
           "name": "top",
           "lookupName": "top",
@@ -863,7 +965,7 @@
           "shadowed": false
         },
         {
-          "start": 85,
+          "start": 106,
           "length": 5,
           "name": "mcfpp",
           "lookupName": "mcfpp",
@@ -876,10 +978,10 @@
           }
         },
         {
-          "start": 91,
-          "length": 4,
-          "name": "util",
-          "lookupName": "util",
+          "start": 112,
+          "length": 3,
+          "name": "mni",
+          "lookupName": "mni",
           "role": "property",
           "shadowed": false,
           "receiver": {
@@ -897,11 +999,11 @@
           }
         },
         {
-          "start": 96,
-          "length": 12,
-          "name": "ValueWrapper",
-          "lookupName": "ValueWrapper",
-          "qualifiedName": "top.mcfpp.util.ValueWrapper",
+          "start": 116,
+          "length": 17,
+          "name": "NativeCallContext",
+          "lookupName": "NativeCallContext",
+          "qualifiedName": "top.mcfpp.mni.NativeCallContext",
           "role": "property",
           "shadowed": false,
           "receiver": {
@@ -921,13 +1023,13 @@
             },
             "selector": {
               "kind": "name",
-              "name": "util",
+              "name": "mni",
               "local": false
             }
           }
         },
         {
-          "start": 135,
+          "start": 157,
           "length": 9,
           "name": "JvmStatic",
           "lookupName": "JvmStatic",
@@ -935,7 +1037,7 @@
           "shadowed": false
         },
         {
-          "start": 150,
+          "start": 172,
           "length": 11,
           "name": "MNIFunction",
           "lookupName": "MNIFunction",
@@ -944,16 +1046,7 @@
           "shadowed": false
         },
         {
-          "start": 162,
-          "length": 12,
-          "name": "normalParams",
-          "lookupName": "normalParams",
-          "role": "annotation-parameter",
-          "annotation": "top.mcfpp.annotations.MNIFunction",
-          "shadowed": false
-        },
-        {
-          "start": 193,
+          "start": 184,
           "length": 10,
           "name": "returnType",
           "lookupName": "returnType",
@@ -962,140 +1055,99 @@
           "shadowed": false
         },
         {
-          "start": 231,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
+          "start": 228,
+          "length": 17,
+          "name": "NativeCallContext",
+          "lookupName": "NativeCallContext",
+          "qualifiedName": "top.mcfpp.mni.NativeCallContext",
           "role": "type",
           "shadowed": false
         },
         {
-          "start": 245,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 260,
-          "length": 12,
-          "name": "ValueWrapper",
-          "lookupName": "ValueWrapper",
-          "qualifiedName": "top.mcfpp.util.ValueWrapper",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 273,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 291,
-          "length": 6,
-          "name": "result",
-          "lookupName": "result",
+          "start": 257,
+          "length": 7,
+          "name": "context",
+          "lookupName": "context",
           "role": "property",
           "shadowed": true
         },
         {
-          "start": 298,
-          "length": 3,
-          "name": "set",
-          "lookupName": "set",
+          "start": 265,
+          "length": 13,
+          "name": "publishResult",
+          "lookupName": "publishResult",
           "role": "call",
           "shadowed": false,
           "receiver": {
             "kind": "name",
-            "name": "result",
-            "type": "top.mcfpp.util.ValueWrapper<MCInt>",
+            "name": "context",
+            "type": "top.mcfpp.mni.NativeCallContext",
             "local": true
           },
           "call": {
             "kind": "call",
             "callee": {
               "kind": "name",
-              "name": "set",
+              "name": "publishResult",
               "local": false
             },
             "arguments": [
               {
                 "spread": false,
                 "expression": {
-                  "kind": "unknown"
+                  "kind": "call",
+                  "callee": {
+                    "kind": "name",
+                    "name": "MCInt",
+                    "local": false,
+                    "qualifiedName": "top.mcfpp.core.lang.MCInt"
+                  },
+                  "arguments": [
+                    {
+                      "spread": false,
+                      "expression": {
+                        "kind": "literal",
+                        "type": "Int",
+                        "integer": true
+                      }
+                    }
+                  ]
                 }
               }
             ]
           }
         },
         {
-          "start": 302,
-          "length": 4,
-          "name": "left",
-          "lookupName": "left",
-          "role": "property",
-          "shadowed": true
-        },
-        {
-          "start": 307,
-          "length": 4,
-          "name": "plus",
-          "lookupName": "plus",
-          "role": "call",
-          "shadowed": false,
-          "receiver": {
-            "kind": "name",
-            "name": "left",
-            "type": "top.mcfpp.core.lang.MCInt",
-            "local": true
-          },
-          "call": {
-            "kind": "call",
-            "callee": {
-              "kind": "name",
-              "name": "plus",
-              "local": false
-            },
-            "arguments": [
-              {
-                "spread": false,
-                "expression": {
-                  "kind": "name",
-                  "name": "right",
-                  "type": "top.mcfpp.core.lang.MCInt",
-                  "local": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "start": 312,
-          "length": 5,
-          "name": "right",
-          "lookupName": "right",
-          "role": "property",
-          "shadowed": true
-        },
-        {
-          "start": 322,
+          "start": 279,
           "length": 5,
           "name": "MCInt",
           "lookupName": "MCInt",
           "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "type",
-          "shadowed": false
+          "role": "call",
+          "shadowed": false,
+          "call": {
+            "kind": "call",
+            "callee": {
+              "kind": "name",
+              "name": "MCInt",
+              "local": false,
+              "qualifiedName": "top.mcfpp.core.lang.MCInt"
+            },
+            "arguments": [
+              {
+                "spread": false,
+                "expression": {
+                  "kind": "literal",
+                  "type": "Int",
+                  "integer": true
+                }
+              }
+            ]
+          }
         }
       ],
       "diagnostics": [],
-      "key": "7a4cd4888ff032d25ae27327d7aabbe720f15dc6317c156cf3d87b963d96ebf3"
+      "key": "a61e10a67ca79e35ec0d1f805082120becb2965e3538be9320a4cd748f579ce6"
     },
     {
       "complete": true,
@@ -2177,6 +2229,78 @@
         },
         {
           "start": 112,
+          "length": 3,
+          "name": "mni",
+          "lookupName": "mni",
+          "role": "property",
+          "shadowed": false,
+          "receiver": {
+            "kind": "qualified",
+            "receiver": {
+              "kind": "name",
+              "name": "top",
+              "local": false
+            },
+            "selector": {
+              "kind": "name",
+              "name": "mcfpp",
+              "local": false
+            }
+          }
+        },
+        {
+          "start": 116,
+          "length": 17,
+          "name": "NativeCallContext",
+          "lookupName": "NativeCallContext",
+          "qualifiedName": "top.mcfpp.mni.NativeCallContext",
+          "role": "property",
+          "shadowed": false,
+          "receiver": {
+            "kind": "qualified",
+            "receiver": {
+              "kind": "qualified",
+              "receiver": {
+                "kind": "name",
+                "name": "top",
+                "local": false
+              },
+              "selector": {
+                "kind": "name",
+                "name": "mcfpp",
+                "local": false
+              }
+            },
+            "selector": {
+              "kind": "name",
+              "name": "mni",
+              "local": false
+            }
+          }
+        },
+        {
+          "start": 141,
+          "length": 3,
+          "name": "top",
+          "lookupName": "top",
+          "role": "property",
+          "shadowed": false
+        },
+        {
+          "start": 145,
+          "length": 5,
+          "name": "mcfpp",
+          "lookupName": "mcfpp",
+          "role": "property",
+          "shadowed": false,
+          "receiver": {
+            "kind": "name",
+            "name": "top",
+            "local": false
+          }
+        },
+        {
+          "start": 151,
           "length": 5,
           "name": "model",
           "lookupName": "model",
@@ -2197,7 +2321,7 @@
           }
         },
         {
-          "start": 118,
+          "start": 157,
           "length": 8,
           "name": "function",
           "lookupName": "function",
@@ -2226,7 +2350,7 @@
           }
         },
         {
-          "start": 127,
+          "start": 166,
           "length": 8,
           "name": "Function",
           "lookupName": "Function",
@@ -2264,7 +2388,7 @@
           }
         },
         {
-          "start": 167,
+          "start": 206,
           "length": 9,
           "name": "JvmStatic",
           "lookupName": "JvmStatic",
@@ -2272,7 +2396,7 @@
           "shadowed": false
         },
         {
-          "start": 182,
+          "start": 221,
           "length": 11,
           "name": "MNIFunction",
           "lookupName": "MNIFunction",
@@ -2281,7 +2405,16 @@
           "shadowed": false
         },
         {
-          "start": 234,
+          "start": 256,
+          "length": 17,
+          "name": "NativeCallContext",
+          "lookupName": "NativeCallContext",
+          "qualifiedName": "top.mcfpp.mni.NativeCallContext",
+          "role": "type",
+          "shadowed": false
+        },
+        {
+          "start": 299,
           "length": 7,
           "name": "Command",
           "lookupName": "Command",
@@ -2309,7 +2442,7 @@
           }
         },
         {
-          "start": 249,
+          "start": 314,
           "length": 5,
           "name": "build",
           "lookupName": "build",
@@ -2354,7 +2487,7 @@
           }
         },
         {
-          "start": 272,
+          "start": 337,
           "length": 8,
           "name": "Function",
           "lookupName": "Function",
@@ -2363,7 +2496,7 @@
           "shadowed": false
         },
         {
-          "start": 281,
+          "start": 346,
           "length": 10,
           "name": "addCommand",
           "lookupName": "addCommand",
@@ -2395,7 +2528,7 @@
           }
         },
         {
-          "start": 292,
+          "start": 357,
           "length": 7,
           "name": "command",
           "lookupName": "command",
@@ -2404,7 +2537,7 @@
         }
       ],
       "diagnostics": [],
-      "key": "befce603b2aa5f36998bc277d92381318b7747a714894b9374049e04bb4f7797"
+      "key": "5be98df7d41c54f45d2917fa8f6ce12c631ce4634918a63412c648e41afd33f5"
     },
     {
       "complete": true,
@@ -4242,118 +4375,9 @@
         },
         {
           "start": 79,
-          "length": 4,
-          "name": "core",
-          "lookupName": "core",
-          "role": "property",
-          "shadowed": false,
-          "receiver": {
-            "kind": "qualified",
-            "receiver": {
-              "kind": "name",
-              "name": "top",
-              "local": false
-            },
-            "selector": {
-              "kind": "name",
-              "name": "mcfpp",
-              "local": false
-            }
-          }
-        },
-        {
-          "start": 84,
-          "length": 4,
-          "name": "lang",
-          "lookupName": "lang",
-          "role": "property",
-          "shadowed": false,
-          "receiver": {
-            "kind": "qualified",
-            "receiver": {
-              "kind": "qualified",
-              "receiver": {
-                "kind": "name",
-                "name": "top",
-                "local": false
-              },
-              "selector": {
-                "kind": "name",
-                "name": "mcfpp",
-                "local": false
-              }
-            },
-            "selector": {
-              "kind": "name",
-              "name": "core",
-              "local": false
-            }
-          }
-        },
-        {
-          "start": 89,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "property",
-          "shadowed": false,
-          "receiver": {
-            "kind": "qualified",
-            "receiver": {
-              "kind": "qualified",
-              "receiver": {
-                "kind": "qualified",
-                "receiver": {
-                  "kind": "name",
-                  "name": "top",
-                  "local": false
-                },
-                "selector": {
-                  "kind": "name",
-                  "name": "mcfpp",
-                  "local": false
-                }
-              },
-              "selector": {
-                "kind": "name",
-                "name": "core",
-                "local": false
-              }
-            },
-            "selector": {
-              "kind": "name",
-              "name": "lang",
-              "local": false
-            }
-          }
-        },
-        {
-          "start": 102,
           "length": 3,
-          "name": "top",
-          "lookupName": "top",
-          "role": "property",
-          "shadowed": false
-        },
-        {
-          "start": 106,
-          "length": 5,
-          "name": "mcfpp",
-          "lookupName": "mcfpp",
-          "role": "property",
-          "shadowed": false,
-          "receiver": {
-            "kind": "name",
-            "name": "top",
-            "local": false
-          }
-        },
-        {
-          "start": 112,
-          "length": 4,
-          "name": "util",
-          "lookupName": "util",
+          "name": "mni",
+          "lookupName": "mni",
           "role": "property",
           "shadowed": false,
           "receiver": {
@@ -4371,11 +4395,11 @@
           }
         },
         {
-          "start": 117,
-          "length": 12,
-          "name": "ValueWrapper",
-          "lookupName": "ValueWrapper",
-          "qualifiedName": "top.mcfpp.util.ValueWrapper",
+          "start": 83,
+          "length": 17,
+          "name": "NativeCallContext",
+          "lookupName": "NativeCallContext",
+          "qualifiedName": "top.mcfpp.mni.NativeCallContext",
           "role": "property",
           "shadowed": false,
           "receiver": {
@@ -4395,13 +4419,13 @@
             },
             "selector": {
               "kind": "name",
-              "name": "util",
+              "name": "mni",
               "local": false
             }
           }
         },
         {
-          "start": 156,
+          "start": 124,
           "length": 9,
           "name": "JvmStatic",
           "lookupName": "JvmStatic",
@@ -4409,7 +4433,7 @@
           "shadowed": false
         },
         {
-          "start": 171,
+          "start": 139,
           "length": 11,
           "name": "MNIFunction",
           "lookupName": "MNIFunction",
@@ -4418,7 +4442,7 @@
           "shadowed": false
         },
         {
-          "start": 183,
+          "start": 151,
           "length": 12,
           "name": "normalParams",
           "lookupName": "normalParams",
@@ -4427,183 +4451,16 @@
           "shadowed": false
         },
         {
-          "start": 214,
-          "length": 10,
-          "name": "returnType",
-          "lookupName": "returnType",
-          "role": "annotation-parameter",
-          "annotation": "top.mcfpp.annotations.MNIFunction",
-          "shadowed": false
-        },
-        {
-          "start": 252,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 266,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 281,
-          "length": 12,
-          "name": "ValueWrapper",
-          "lookupName": "ValueWrapper",
-          "qualifiedName": "top.mcfpp.util.ValueWrapper",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 294,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 312,
-          "length": 6,
-          "name": "result",
-          "lookupName": "result",
-          "role": "property",
-          "shadowed": true
-        },
-        {
-          "start": 319,
-          "length": 3,
-          "name": "set",
-          "lookupName": "set",
-          "role": "call",
-          "shadowed": false,
-          "receiver": {
-            "kind": "name",
-            "name": "result",
-            "type": "top.mcfpp.util.ValueWrapper<MCInt>",
-            "local": true
-          },
-          "call": {
-            "kind": "call",
-            "callee": {
-              "kind": "name",
-              "name": "set",
-              "local": false
-            },
-            "arguments": [
-              {
-                "spread": false,
-                "expression": {
-                  "kind": "unknown"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "start": 323,
-          "length": 4,
-          "name": "left",
-          "lookupName": "left",
-          "role": "property",
-          "shadowed": true
-        },
-        {
-          "start": 328,
-          "length": 4,
-          "name": "plus",
-          "lookupName": "plus",
-          "role": "call",
-          "shadowed": false,
-          "receiver": {
-            "kind": "name",
-            "name": "left",
-            "type": "top.mcfpp.core.lang.MCInt",
-            "local": true
-          },
-          "call": {
-            "kind": "call",
-            "callee": {
-              "kind": "name",
-              "name": "plus",
-              "local": false
-            },
-            "arguments": [
-              {
-                "spread": false,
-                "expression": {
-                  "kind": "name",
-                  "name": "right",
-                  "type": "top.mcfpp.core.lang.MCInt",
-                  "local": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "start": 333,
-          "length": 5,
-          "name": "right",
-          "lookupName": "right",
-          "role": "property",
-          "shadowed": true
-        },
-        {
-          "start": 343,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 362,
-          "length": 9,
-          "name": "JvmStatic",
-          "lookupName": "JvmStatic",
-          "role": "annotation",
-          "shadowed": false
-        },
-        {
-          "start": 377,
-          "length": 11,
-          "name": "MNIFunction",
-          "lookupName": "MNIFunction",
-          "qualifiedName": "top.mcfpp.annotations.MNIFunction",
-          "role": "annotation",
-          "shadowed": false
-        },
-        {
-          "start": 389,
+          "start": 175,
           "length": 14,
-          "name": "readOnlyParams",
-          "lookupName": "readOnlyParams",
+          "name": "parameterNames",
+          "lookupName": "parameterNames",
           "role": "annotation-parameter",
           "annotation": "top.mcfpp.annotations.MNIFunction",
           "shadowed": false
         },
         {
-          "start": 415,
-          "length": 12,
-          "name": "normalParams",
-          "lookupName": "normalParams",
-          "role": "annotation-parameter",
-          "annotation": "top.mcfpp.annotations.MNIFunction",
-          "shadowed": false
-        },
-        {
-          "start": 439,
+          "start": 203,
           "length": 10,
           "name": "returnType",
           "lookupName": "returnType",
@@ -4612,140 +4469,119 @@
           "shadowed": false
         },
         {
-          "start": 483,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
+          "start": 245,
+          "length": 17,
+          "name": "NativeCallContext",
+          "lookupName": "NativeCallContext",
+          "qualifiedName": "top.mcfpp.mni.NativeCallContext",
           "role": "type",
           "shadowed": false
         },
         {
-          "start": 497,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 512,
-          "length": 12,
-          "name": "ValueWrapper",
-          "lookupName": "ValueWrapper",
-          "qualifiedName": "top.mcfpp.util.ValueWrapper",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 525,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "type",
-          "shadowed": false
-        },
-        {
-          "start": 543,
-          "length": 6,
-          "name": "result",
-          "lookupName": "result",
+          "start": 274,
+          "length": 7,
+          "name": "context",
+          "lookupName": "context",
           "role": "property",
           "shadowed": true
         },
         {
-          "start": 550,
-          "length": 3,
-          "name": "set",
-          "lookupName": "set",
+          "start": 282,
+          "length": 13,
+          "name": "publishResult",
+          "lookupName": "publishResult",
           "role": "call",
           "shadowed": false,
           "receiver": {
             "kind": "name",
-            "name": "result",
-            "type": "top.mcfpp.util.ValueWrapper<MCInt>",
+            "name": "context",
+            "type": "top.mcfpp.mni.NativeCallContext",
             "local": true
           },
           "call": {
             "kind": "call",
             "callee": {
               "kind": "name",
-              "name": "set",
+              "name": "publishResult",
               "local": false
             },
             "arguments": [
               {
                 "spread": false,
                 "expression": {
-                  "kind": "unknown"
+                  "kind": "qualified",
+                  "receiver": {
+                    "kind": "name",
+                    "name": "context",
+                    "type": "top.mcfpp.mni.NativeCallContext",
+                    "local": true
+                  },
+                  "selector": {
+                    "kind": "call",
+                    "callee": {
+                      "kind": "name",
+                      "name": "argument",
+                      "local": false
+                    },
+                    "arguments": [
+                      {
+                        "spread": false,
+                        "expression": {
+                          "kind": "literal",
+                          "type": "Int",
+                          "integer": true
+                        }
+                      }
+                    ]
+                  }
                 }
               }
             ]
           }
         },
         {
-          "start": 554,
-          "length": 5,
-          "name": "score",
-          "lookupName": "score",
+          "start": 296,
+          "length": 7,
+          "name": "context",
+          "lookupName": "context",
           "role": "property",
           "shadowed": true
         },
         {
-          "start": 560,
-          "length": 4,
-          "name": "plus",
-          "lookupName": "plus",
+          "start": 304,
+          "length": 8,
+          "name": "argument",
+          "lookupName": "argument",
           "role": "call",
           "shadowed": false,
           "receiver": {
             "kind": "name",
-            "name": "score",
-            "type": "top.mcfpp.core.lang.MCInt",
+            "name": "context",
+            "type": "top.mcfpp.mni.NativeCallContext",
             "local": true
           },
           "call": {
             "kind": "call",
             "callee": {
               "kind": "name",
-              "name": "plus",
+              "name": "argument",
               "local": false
             },
             "arguments": [
               {
                 "spread": false,
                 "expression": {
-                  "kind": "name",
-                  "name": "bonus",
-                  "type": "top.mcfpp.core.lang.MCInt",
-                  "local": true
+                  "kind": "literal",
+                  "type": "Int",
+                  "integer": true
                 }
               }
             ]
           }
-        },
-        {
-          "start": 565,
-          "length": 5,
-          "name": "bonus",
-          "lookupName": "bonus",
-          "role": "property",
-          "shadowed": true
-        },
-        {
-          "start": 575,
-          "length": 5,
-          "name": "MCInt",
-          "lookupName": "MCInt",
-          "qualifiedName": "top.mcfpp.core.lang.MCInt",
-          "role": "type",
-          "shadowed": false
         }
       ],
       "diagnostics": [],
-      "key": "8e9a9426ade9d3e10afda8f0d8a2c8d25d009ea628708122cb0b77a5cab2fb37"
+      "key": "c189de8991c97800631e30fb53bd13cfc5d18a988b07be7f93044223482c0533"
     },
     {
       "complete": true,
@@ -4866,6 +4702,78 @@
         },
         {
           "start": 79,
+          "length": 3,
+          "name": "mni",
+          "lookupName": "mni",
+          "role": "property",
+          "shadowed": false,
+          "receiver": {
+            "kind": "qualified",
+            "receiver": {
+              "kind": "name",
+              "name": "top",
+              "local": false
+            },
+            "selector": {
+              "kind": "name",
+              "name": "mcfpp",
+              "local": false
+            }
+          }
+        },
+        {
+          "start": 83,
+          "length": 17,
+          "name": "NativeCallContext",
+          "lookupName": "NativeCallContext",
+          "qualifiedName": "top.mcfpp.mni.NativeCallContext",
+          "role": "property",
+          "shadowed": false,
+          "receiver": {
+            "kind": "qualified",
+            "receiver": {
+              "kind": "qualified",
+              "receiver": {
+                "kind": "name",
+                "name": "top",
+                "local": false
+              },
+              "selector": {
+                "kind": "name",
+                "name": "mcfpp",
+                "local": false
+              }
+            },
+            "selector": {
+              "kind": "name",
+              "name": "mni",
+              "local": false
+            }
+          }
+        },
+        {
+          "start": 108,
+          "length": 3,
+          "name": "top",
+          "lookupName": "top",
+          "role": "property",
+          "shadowed": false
+        },
+        {
+          "start": 112,
+          "length": 5,
+          "name": "mcfpp",
+          "lookupName": "mcfpp",
+          "role": "property",
+          "shadowed": false,
+          "receiver": {
+            "kind": "name",
+            "name": "top",
+            "local": false
+          }
+        },
+        {
+          "start": 118,
           "length": 5,
           "name": "model",
           "lookupName": "model",
@@ -4886,7 +4794,7 @@
           }
         },
         {
-          "start": 85,
+          "start": 124,
           "length": 8,
           "name": "function",
           "lookupName": "function",
@@ -4915,7 +4823,7 @@
           }
         },
         {
-          "start": 94,
+          "start": 133,
           "length": 8,
           "name": "Function",
           "lookupName": "Function",
@@ -4953,7 +4861,7 @@
           }
         },
         {
-          "start": 127,
+          "start": 166,
           "length": 9,
           "name": "JvmStatic",
           "lookupName": "JvmStatic",
@@ -4961,7 +4869,7 @@
           "shadowed": false
         },
         {
-          "start": 142,
+          "start": 181,
           "length": 11,
           "name": "MNIFunction",
           "lookupName": "MNIFunction",
@@ -4970,7 +4878,16 @@
           "shadowed": false
         },
         {
-          "start": 180,
+          "start": 216,
+          "length": 17,
+          "name": "NativeCallContext",
+          "lookupName": "NativeCallContext",
+          "qualifiedName": "top.mcfpp.mni.NativeCallContext",
+          "role": "type",
+          "shadowed": false
+        },
+        {
+          "start": 245,
           "length": 8,
           "name": "Function",
           "lookupName": "Function",
@@ -4979,7 +4896,7 @@
           "shadowed": false
         },
         {
-          "start": 189,
+          "start": 254,
           "length": 10,
           "name": "addCommand",
           "lookupName": "addCommand",
@@ -5012,7 +4929,7 @@
         }
       ],
       "diagnostics": [],
-      "key": "3a7ca4dbd53320d50fb861e97d8c8ad7840ac7b8b6cc90da079b8e064dd171bc"
+      "key": "b179800025a1aa7fa236ebeed7ee28e2b51aee64ce0a3d752e5c0851fd0ea5d7"
     },
     {
       "complete": true,

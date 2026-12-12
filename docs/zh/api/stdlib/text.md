@@ -7,6 +7,7 @@
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib
 import mcfpp.lang:*
 
+@Run
 func main() {
     var title = Text.of("Daily reward").color("gold").bold()
     var points = Text.of(25).color("green")
@@ -25,6 +26,7 @@ func main() {
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib
 import mcfpp.lang:*
 
+@Run
 func main() {
     print(Text.of("Jump: ") + Text.keybind("key.jump"))
     print(Text.translatable("demo.welcome", [Text.of("Steve")], "Welcome, %s!"))

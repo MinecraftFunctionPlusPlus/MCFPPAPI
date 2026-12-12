@@ -16,6 +16,7 @@ func addBonus(score: int): int {
     return score + 5
 }
 
+@Run
 func main() {
     print(addBonus(10))
 }
@@ -23,9 +24,31 @@ func main() {
 
 `///` 后的一个空格用于分隔，之后的缩进和 Markdown 标记保留。可以使用标题、列表、粗体和行内代码。
 
-为函数说明参数单位、边界和返回结果。为模板说明字段含义。为 MNI 函数说明 Java 在编译时执行，以及它生成的游戏行为。
+为函数说明参数单位、边界和返回结果。为模板说明字段含义。为 MNI 函数分别说明 Kotlin 在编译时完成的工作和生成的游戏行为。
 
 使用普通 `//` 注释解释某条实现语句。使用 `///` 说明对调用者有用的接口。
+
+## 给参数和重载加说明
+
+```mcfpp
+/// 把两次得分相加。见 [total(int, int)]。
+/// @param base 第一轮得分。
+/// @param bonus 第二轮得分。
+/// @return 两轮总分，未应用上限。
+/// @since 1.0.0
+func total(base: int, bonus: int): int {
+    return base + bonus
+}
+```
+
+在声明的注解之前写注释。正文之后从行首用 `@` 开始一个标签，续行归入当前标签。代码块中的 `@` 保留为代码。参数名与声明保持一致。用 `[Counter]` 引用类型，`[Counter.read()]` 引用方法，`[demo:Counter.read()]` 指定命名空间。重载用参数类型定位。无法唯一解析时保留文字并报告警告。
+
+| 要记录的内容 | 标签 |
+| --- | --- |
+| 调用条件和结果 | `@param` · `@receiver` · `@return` · `@throws` |
+| 数据模型与上下文 | `@property` · `@constructor` · `@base` · `@context` |
+| 用法和其他声明 | `@sample` · `@see` |
+| 版本、弃用和作者 | `@since` · `@version` · `@deprecated` · `@author` |
 
 ## 在代码块中查看 API 文档
 
@@ -65,6 +88,11 @@ var legacy = oldRead(score)
 ```sh
 mcfpp doc
 mcfpp doc --format json --include-private --output api
+mcfpp doc --format both --include-dependencies --output api
 ```
+
+默认收录本工程的公开声明和 `protected` 成员。最后一条命令把已加载依赖的 API 也写到 `api/`。`--format` 可以指定 `html`、`json` 或 `both`。成功导出单一格式时，导出器会清理同一输出目录中的另一种旧生成文件。
+
+`doc` 检查声明、类型、注解和继承。未完成的函数体实现可以稍后补齐，语法或声明错误会停止导出并保留上次成功的文档。用 `mcfpp build` 验证实现。
 
 第一条命令默认生成 `build/docs/index.html` 和 `build/docs/docs.json`。打开 HTML 即可离线浏览和搜索。`--include-private` 加入私有声明，相对 `--output` 路径从工程根目录计算。用 `/// @param` 和 `/// @return` 记录接口约定，IDE 悬停与导出文档会读取同一份注释。[工程 11](../../examples/11-editor-tour) 提供跨文件导航练习。

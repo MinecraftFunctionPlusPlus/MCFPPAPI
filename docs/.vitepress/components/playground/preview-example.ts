@@ -2,19 +2,20 @@ import { minecraftTarget } from "./target";
 
 const title = `Power (${minecraftTarget}): `;
 export const PREVIEW_STRUCTURE = `data PlayerStats {
-    var hp: int = 20;
-    var level: int = 5;
+    var hp: int = 20
+    var level: int = 5
 }`;
-export const PREVIEW_SOURCE = `func main() {
-    const hp = 20;
-    const level = 5;
-    const power = hp + level * 2;
+export const PREVIEW_SOURCE = `@Run
+func main() {
+    const hp = 20
+    const level = 5
+    const power = hp + level * 2
 
-    #if MC >= ${minecraftTarget}
-        /tellraw @a {"text":"${title}\${power}"}
-    #else
-        /tellraw @a {"text":"Power (1.21): \${power}"}
-    #endif
+#if MC >= ${minecraftTarget}
+    /tellraw @a {"text":"${title}\${power}"}
+#else
+    /tellraw @a {"text":"Power: \${power}"}
+#endif
 }`;
 export const PREVIEW_CHAT = `${title}30`;
 export const PREVIEW_OUTPUTS = {

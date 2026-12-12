@@ -25,6 +25,7 @@ data Checkpoint {
     }
 }
 
+@Run
 func main() {
     var checkpoint = Checkpoint("Spawn", Position(10, 20))
     print(checkpoint.position.x)

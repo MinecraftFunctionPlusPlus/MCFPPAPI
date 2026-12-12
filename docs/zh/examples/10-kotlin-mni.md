@@ -6,6 +6,7 @@
 func answer(): int = showcase.mni.ShowcaseMacros.answer
 func repeatFold(times: int, initial: int, body: (int, int) -> int): int = showcase.mni.ShowcaseMacros.repeatFold
 
+@Run
 func main() {
     var total = repeatFold(4, 0) { accumulator, index -> accumulator + index }
     var value = answer()
@@ -24,7 +25,7 @@ func main() {
 在示例仓库根目录执行完整验证，将两个 JAR 路径换成本机路径。
 
 ```sh
-node tools/verify.mjs --example 10 --mode test --compiler /path/to/MCFPP-0.1.0.jar --dsb /path/to/datapack-sandbox-cli.jar
+node tools/verify.mjs --example 10 --mode test --compiler /path/to/MCFPP-0.2.0.jar --dsb /path/to/datapack-sandbox-cli.jar
 ```
 
 游戏入口为 `/function showcase.mni:main`。

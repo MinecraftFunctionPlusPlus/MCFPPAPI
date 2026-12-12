@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft.resource
 
-[所有命名空间](./)
+[所有命名空间](./) · [类型、字段与枚举](./mcfpp.minecraft.resource.types.md) · [用物品 ID 发奖励](../../quickstart/minecraft/commands)
 
 用 `import mcfpp.minecraft.resource:*` 导入这个命名空间。
 
@@ -167,3 +167,15 @@
 从指定玩家的配方书中移除所有配方。返回命令结果。
 
 源码 `src/main/kotlin/top/mcfpp/mni/resource/RecipeObjectData.kt:25`
+
+## Storage
+
+<a id="api-d79517c1ca68b25e"></a>
+
+### Storage.new
+
+<pre class="mcfpp-reference-signature" v-pre><code>new(id: string)</code></pre>
+
+通过资源 ID 选择命令存储。用 `dat()` 访问根节点。
+
+源码 `src/main/mcfpp/minecraft/resource/Storage.mcfpp:4`

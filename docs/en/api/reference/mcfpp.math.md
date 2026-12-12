@@ -2,7 +2,7 @@
 
 # mcfpp.math
 
-[All namespaces](./)
+[All namespaces](./) · [Types, fields and enums](./mcfpp.math.types.md) · [Compute movement and rotation](../../quickstart/minecraft/vectors)
 
 Import this namespace with `import mcfpp.math:*`.
 
@@ -371,6 +371,70 @@ Creates a `DecimalRange` value from its field defaults. Call it as `DecimalRange
 <pre class="mcfpp-reference-signature" v-pre><code>new()</code></pre>
 
 Creates a `IntRange` value from its field defaults. Call it as `IntRange()`.
+
+## Quat
+
+<a id="api-92c79e14e1d82da9"></a>
+
+### Quat.dot
+
+<pre class="mcfpp-reference-signature" v-pre><code>func dot(other: Quat): float</code></pre>
+
+Sums the products of matching quaternion components.
+
+Source `src/main/mcfpp/math/Quat.mcfpp:6`
+
+<a id="api-05df17bef08d0789"></a>
+
+### Quat.normalized
+
+<pre class="mcfpp-reference-signature" v-pre><code>func normalized(): Quat</code></pre>
+
+Returns a unit quaternion. Zero length yields [0, 0, 0, 1].
+
+Source `src/main/mcfpp/math/Quat.mcfpp:12`
+
+<a id="api-7c7b1e6decd8e28a"></a>
+
+### Quat.prepareSlerp
+
+<pre class="mcfpp-reference-signature" v-pre><code>func prepareSlerp(other: Quat): QuatInterpolation</code></pre>
+
+Prepares reusable interpolation data for several samples of the same rotation.
+
+Source `src/main/mcfpp/math/Quat.mcfpp:27`
+
+<a id="api-58c5a98b6fb7a8ce"></a>
+
+### Quat.slerp
+
+<pre class="mcfpp-reference-signature" v-pre><code>func slerp(other: Quat, progress: float): Quat</code></pre>
+
+Interpolates along the shorter rotation and accepts progress outside [0, 1].
+
+Source `src/main/mcfpp/math/Quat.mcfpp:21`
+
+## QuatInterpolation
+
+<a id="api-cfd4142c4504b231"></a>
+
+### QuatInterpolation.at
+
+<pre class="mcfpp-reference-signature" v-pre><code>func at(progress: float): Quat</code></pre>
+
+Evaluates the prepared rotation at any progress, including extrapolation.
+
+Source `src/main/mcfpp/math/Quat.mcfpp:55`
+
+<a id="api-67a4c17c35f4140b"></a>
+
+### QuatInterpolation.new
+
+<pre class="mcfpp-reference-signature" v-pre><code>new(initial: Quat, destination: Quat, linear: bool, angle: float, divisor: float)</code></pre>
+
+Stores both endpoints and interpolation parameters. Use `prepareSlerp` to compute them.
+
+Source `src/main/mcfpp/math/Quat.mcfpp:50`
 
 ## SinCos
 

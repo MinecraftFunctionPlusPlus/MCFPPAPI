@@ -2,11 +2,27 @@
 
 # mcfpp.lang
 
-[所有命名空间](./)
+[所有命名空间](./) · [类型、字段与枚举](./mcfpp.lang.types.md) · [用回调计算奖励](../../quickstart/advanced/collections)
 
 用 `import mcfpp.lang:*` 导入这个命名空间。
 
 ## 命名空间函数
+
+<a id="api-60cdd6f4c8e7e4ad"></a>
+
+### blockAt
+
+<pre class="mcfpp-reference-signature" v-pre><code>func blockAt(dimension: string, position: pos3): BlockRef</code></pre>
+
+使用绝对 pos3。坐标按轴向下取整。
+
+源码 `src/main/mcfpp/lang/reference.mcfpp:14`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func blockAt(dimension: string, x: int, y: int, z: int): BlockRef</code></pre>
+
+捕获维度和绝对方块坐标。通过 dat 选择该位置上的 NBT。
+
+源码 `src/main/mcfpp/lang/reference.mcfpp:12`
 
 <a id="api-16cd94b5246bf310"></a>
 
@@ -94,7 +110,7 @@
 
 等待 interval tick 后执行，之后每隔 interval tick 重复，返回 false 后停止。
 
-源码 `src/main/mcfpp/lang/scheduler.mcfpp:4`
+源码 `src/main/mcfpp/lang/scheduler.mcfpp:6`
 
 <a id="api-9aaebe6a5e93f62c"></a>
 
@@ -210,7 +226,7 @@
 
 等待 delay tick 后执行一次。delay 为零时在当前调用处同步执行。
 
-源码 `src/main/mcfpp/lang/scheduler.mcfpp:6`
+源码 `src/main/mcfpp/lang/scheduler.mcfpp:8`
 
 <a id="api-33b4ffff66f00741"></a>
 
@@ -271,6 +287,12 @@
 从下一 tick 开始执行。参数是从零开始的执行序号，返回 false 后停止。
 
 源码 `src/main/mcfpp/lang/scheduler.mcfpp:2`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func tick(delay: int, callback: (int) -&gt; bool)</code></pre>
+
+等待 delay tick 后开始每 tick 执行。delay 为零时从下一 tick 开始。
+
+源码 `src/main/mcfpp/lang/scheduler.mcfpp:4`
 
 <a id="api-a9d35bcf910909dc"></a>
 
@@ -1236,6 +1258,42 @@
 
 源码 `src/main/kotlin/top/mcfpp/core/lang/context/ContextCallbacks.kt`
 
+## fvec2
+
+<a id="api-9fc0040393cf4d02"></a>
+
+### fvec2.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+返回向量的欧几里得长度（float）。要求 Minecraft 26.3 或更高版本。
+
+源码 `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
+
+## fvec3
+
+<a id="api-c88d5db63c319356"></a>
+
+### fvec3.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+返回向量的欧几里得长度（float）。要求 Minecraft 26.3 或更高版本。
+
+源码 `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
+
+## fvec4
+
+<a id="api-3f1b114d8b4ba486"></a>
+
+### fvec4.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+返回向量的欧几里得长度（float）。要求 Minecraft 26.3 或更高版本。
+
+源码 `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
+
 ## ImmutableList
 
 <a id="api-b7ccd532d1e87c70"></a>
@@ -1331,6 +1389,42 @@
 把数值限制在包含两端的区间内。
 
 源码 `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
+
+## ivec2
+
+<a id="api-eefb80bdfab62b39"></a>
+
+### ivec2.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+返回向量的欧几里得长度（float）。要求 Minecraft 26.3 或更高版本。
+
+源码 `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
+
+## ivec3
+
+<a id="api-157f372f6c36c394"></a>
+
+### ivec3.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+返回向量的欧几里得长度（float）。要求 Minecraft 26.3 或更高版本。
+
+源码 `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
+
+## ivec4
+
+<a id="api-1932db11d520a957"></a>
+
+### ivec4.length
+
+<pre class="mcfpp-reference-signature" v-pre><code>func length(): float</code></pre>
+
+返回向量的欧几里得长度（float）。要求 Minecraft 26.3 或更高版本。
+
+源码 `src/main/kotlin/top/mcfpp/mni/VectorData.kt:17`
 
 ## list
 
@@ -1542,11 +1636,11 @@
 
 ### list&lt;E&gt; / ImmutableList&lt;E&gt;.filter
 
-<pre class="mcfpp-reference-signature" v-pre><code>func filter(predicate: (E) -&gt; bool): list&lt;E&gt;</code></pre>
+<pre class="mcfpp-reference-signature" v-pre><code>func filter(predicate: (T0) -&gt; bool): list&lt;T0&gt;</code></pre>
 
-保留条件为真的元素，顺序不变。
+按原顺序保留使谓词返回 true 的元素。
 
-源码 `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
+源码 `src/main/kotlin/top/mcfpp/mni/CollectionMacros.kt:20`
 
 <a id="api-a5463a7a12f66f93"></a>
 
@@ -1588,11 +1682,11 @@
 
 ### list&lt;E&gt; / ImmutableList&lt;E&gt;.fold
 
-<pre class="mcfpp-reference-signature" v-pre><code>func fold(initial: R, combine: (R, E) -&gt; R): R</code></pre>
+<pre class="mcfpp-reference-signature" v-pre><code>func fold(initial: T1, operation: (T1, T0) -&gt; T1): T1</code></pre>
 
-从初值开始，把当前结果和下一个元素传给回调。空列表返回初值。
+从初值开始按顺序合并各项。空列表返回初值。
 
-源码 `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
+源码 `src/main/kotlin/top/mcfpp/mni/CollectionMacros.kt:30`
 
 <a id="api-2db86dfb02168a5b"></a>
 
@@ -1668,11 +1762,11 @@
 
 ### list&lt;E&gt; / ImmutableList&lt;E&gt;.map
 
-<pre class="mcfpp-reference-signature" v-pre><code>func map(transform: (E) -&gt; R): list&lt;R&gt;</code></pre>
+<pre class="mcfpp-reference-signature" v-pre><code>func map(transform: (T0) -&gt; T1): list&lt;T1&gt;</code></pre>
 
-转换每个元素，按原顺序收集结果。
+依次转换元素，返回结果组成的新列表。
 
-源码 `src/main/kotlin/top/mcfpp/analysis/lambda/LambdaCollections.kt`
+源码 `src/main/kotlin/top/mcfpp/mni/CollectionMacros.kt:10`
 
 <a id="api-3aaabab97ce70891"></a>
 
@@ -1936,7 +2030,7 @@
 
 返回两个 NBT 对象合并后的副本。同名字段使用 `other` 的值。两边都是对象时继续合并内部字段。
 
-源码 `src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt:12`
+源码 `src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt:14`
 
 <a id="api-3a775752798db191"></a>
 
@@ -1946,9 +2040,39 @@
 
 把当前值转换为文本组件。
 
-源码 `src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt:34`
+源码 `src/main/kotlin/top/mcfpp/mni/NBTBasedDataData.kt:37`
 
 ## NBTRef
+
+<a id="api-6490da18d30468a3"></a>
+
+### NBTRef.copyFrom
+
+<pre class="mcfpp-reference-signature" v-pre><code>func copyFrom(source: NBTRef&lt;T&gt;): void</code></pre>
+
+源地址有可读值时，从相同目标类型的另一个 NBT 引用复制。
+
+源码 `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:124`
+
+<a id="api-5564b41b48f80371"></a>
+
+### NBTRef.path
+
+<pre class="mcfpp-reference-signature" v-pre><code>func path&lt;U&gt;(path: string): NBTRef&lt;U&gt;</code></pre>
+
+在当前地址后追加路径，返回指向子节点的引用。
+
+源码 `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:61`
+
+<a id="api-46bb164db42838ce"></a>
+
+### NBTRef.remove
+
+<pre class="mcfpp-reference-signature" v-pre><code>func remove(): void</code></pre>
+
+移除显式 NBT 地址上的数据。路径缺失时保留当前状态。
+
+源码 `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:130`
 
 <a id="api-2bbeebf742245176"></a>
 
@@ -1956,19 +2080,29 @@
 
 <pre class="mcfpp-reference-signature" v-pre><code>func set(value: T): void</code></pre>
 
-把值写到引用指向的计分项或 NBT 路径。
+把 E 写入该 NBT 地址。
 
-源码 `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:31`
+源码 `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:112`
 
 <a id="api-de8f2716a1cd649d"></a>
 
 ### NBTRef.tryRead
 
-<pre class="mcfpp-reference-signature" v-pre><code>func tryRead(action: (T) -&gt; void): bool</code></pre>
+<pre class="mcfpp-reference-signature" v-pre><code>func tryRead(callback: (T) -&gt; void): bool</code></pre>
 
-读取目标 NBT。读到值时立即调用回调并返回 `true`。找不到时返回 `false`。
+NBTRef 的读取入口，成功时在调用点的执行上下文传入 E。
 
-源码 `src/main/kotlin/top/mcfpp/core/lang/ref/ReferenceReadCallbacks.kt`
+源码 `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:92`
+
+<a id="api-3ceb280ba9414098"></a>
+
+### NBTRef.view
+
+<pre class="mcfpp-reference-signature" v-pre><code>func view&lt;S&gt;(): NBTView&lt;S&gt;</code></pre>
+
+保留当前地址，使用 S 的字段布局访问。
+
+源码 `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:71`
 
 ## Rotation
 
@@ -1982,25 +2116,185 @@
 
 ## ScoreRef
 
+<a id="api-fdbf8a1347b365b4"></a>
+
+### ScoreRef.add
+
+<pre class="mcfpp-reference-signature" v-pre><code>func add(amount: int): void</code></pre>
+
+把整数或来源分数加到当前分数。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#addInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func add(source: ScoreRef): void</code></pre>
+
+把整数或来源分数加到当前分数。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#addRef`
+
+<a id="api-f02c6a9cab144ca8"></a>
+
+### ScoreRef.decrease
+
+<pre class="mcfpp-reference-signature" v-pre><code>func decrease(): void</code></pre>
+
+减去指定数值，省略时减一。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#decreaseOne`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func decrease(i: int): void</code></pre>
+
+减去指定数值，省略时减一。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#decreaseBy`
+
+<a id="api-0475bb5bda12b0e0"></a>
+
+### ScoreRef.divide
+
+<pre class="mcfpp-reference-signature" v-pre><code>func divide(divisor: int): void</code></pre>
+
+把当前分数除以参数并向下取整。除数为零时命令失败。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#divideInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func divide(source: ScoreRef): void</code></pre>
+
+把当前分数除以参数并向下取整。除数为零时命令失败。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#divideRef`
+
+<a id="api-5399a0315109e932"></a>
+
+### ScoreRef.increase
+
+<pre class="mcfpp-reference-signature" v-pre><code>func increase(): void</code></pre>
+
+增加指定数值，省略时加一。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#increaseOne`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func increase(i: int): void</code></pre>
+
+增加指定数值，省略时加一。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#increaseBy`
+
+<a id="api-a8015636bc01851b"></a>
+
+### ScoreRef.max
+
+<pre class="mcfpp-reference-signature" v-pre><code>func max(limit: int): void</code></pre>
+
+将当前分数提高到至少给定下限。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#maxInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func max(source: ScoreRef): void</code></pre>
+
+将当前分数提高到至少给定下限。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#maxRef`
+
+<a id="api-c909fcfb1d32b2d0"></a>
+
+### ScoreRef.min
+
+<pre class="mcfpp-reference-signature" v-pre><code>func min(limit: int): void</code></pre>
+
+将当前分数限制在给定上限以内。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#minInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func min(source: ScoreRef): void</code></pre>
+
+将当前分数限制在给定上限以内。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#minRef`
+
+<a id="api-cdfe96a83f7409d7"></a>
+
+### ScoreRef.modulo
+
+<pre class="mcfpp-reference-signature" v-pre><code>func modulo(divisor: int): void</code></pre>
+
+按计分板取模规则将余数写回当前分数。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#moduloInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func modulo(source: ScoreRef): void</code></pre>
+
+按计分板取模规则将余数写回当前分数。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#moduloRef`
+
+<a id="api-b6e760a48e19ac56"></a>
+
+### ScoreRef.multiply
+
+<pre class="mcfpp-reference-signature" v-pre><code>func multiply(factor: int): void</code></pre>
+
+把当前分数乘以参数并写回。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#multiplyInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func multiply(source: ScoreRef): void</code></pre>
+
+把当前分数乘以参数并写回。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#multiplyRef`
+
 <a id="api-09b26a3c404c12b2"></a>
 
 ### ScoreRef.set
 
+<pre class="mcfpp-reference-signature" v-pre><code>func set(source: ScoreRef): void</code></pre>
+
+把来源分数复制到目标。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#setScoreRef`
+
 <pre class="mcfpp-reference-signature" v-pre><code>func set(value: int): void</code></pre>
 
-把值写到引用指向的计分项或 NBT 路径。
+把整数写入该计分板地址。
 
-源码 `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:31`
+源码 `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:118`
+
+<a id="api-20b946dd83fa401f"></a>
+
+### ScoreRef.subtract
+
+<pre class="mcfpp-reference-signature" v-pre><code>func subtract(amount: int): void</code></pre>
+
+从当前分数扣除整数或来源分数。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#subtractInt`
+
+<pre class="mcfpp-reference-signature" v-pre><code>func subtract(source: ScoreRef): void</code></pre>
+
+从当前分数扣除整数或来源分数。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#subtractRef`
+
+<a id="api-54297adba25cd501"></a>
+
+### ScoreRef.swap
+
+<pre class="mcfpp-reference-signature" v-pre><code>func swap(other: ScoreRef): void</code></pre>
+
+交换两个地址上的分数。
+
+实现 `top.mcfpp.mni.ScoreReferenceData#swapRef`
 
 <a id="api-d739a367c58cb773"></a>
 
 ### ScoreRef.tryRead
 
-<pre class="mcfpp-reference-signature" v-pre><code>func tryRead(action: (int) -&gt; void): bool</code></pre>
+<pre class="mcfpp-reference-signature" v-pre><code>func tryRead(callback: (int) -&gt; void): bool</code></pre>
 
-读取分数。读取成功时立即把分数传给回调并返回 `true`。分数为零也算成功。
+读取一次分数。存在时在当前上下文调用回调并返回 true。零分也算读取成功。
 
-源码 `src/main/kotlin/top/mcfpp/core/lang/ref/ReferenceReadCallbacks.kt`
+源码 `src/main/kotlin/top/mcfpp/mni/ReferenceData.kt:98`
 
 ## string
 
@@ -2012,7 +2306,7 @@
 
 拼接字符串，保留所有 UTF-16 单元和转义字符。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:10`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:11`
 
 <a id="api-ffa245a0a6e2d82f"></a>
 
@@ -2022,7 +2316,7 @@
 
 判断字符串是否包含给定子串。两个字符串都须在编译时已知。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:13`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:14`
 
 <a id="api-e4ab9d68af5fecb7"></a>
 
@@ -2032,7 +2326,7 @@
 
 判断字符串是否以给定后缀结尾。两个字符串都须在编译时已知。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:19`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:20`
 
 <a id="api-73e3ac7bdec8f7ed"></a>
 
@@ -2042,7 +2336,7 @@
 
 返回子串首次出现的索引，从 0 开始。找不到时返回 -1。两个字符串都须在编译时已知。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:22`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:23`
 
 <a id="api-9ba6ef355eee546a"></a>
 
@@ -2052,7 +2346,7 @@
 
 字符串长度为零时返回 true。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:43`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:44`
 
 <a id="api-70a277f17a23275f"></a>
 
@@ -2062,7 +2356,7 @@
 
 字符串至少包含一个字符时返回 true。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:46`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:47`
 
 <a id="api-d93e026e7ce83573"></a>
 
@@ -2072,7 +2366,7 @@
 
 返回字符串包含的 UTF-16 单元数量。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:40`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:41`
 
 <a id="api-3e5ebe203e6de411"></a>
 
@@ -2082,7 +2376,7 @@
 
 把 ASCII 大写字母转为小写。字符串须在编译时已知。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:34`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:35`
 
 <a id="api-1d18c88fe3ee61fa"></a>
 
@@ -2092,7 +2386,7 @@
 
 把所有出现的第一个参数替换为第二个参数。字符串和参数都须在编译时已知。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:25`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:26`
 
 <a id="api-399983e78d573663"></a>
 
@@ -2102,7 +2396,7 @@
 
 按给定字符串分隔内容并返回列表。分隔符按字面匹配。两个字符串都须在编译时已知。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:28`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:29`
 
 <a id="api-d2fcc688ae41bcb5"></a>
 
@@ -2112,7 +2406,7 @@
 
 判断字符串是否以给定前缀开头。两个字符串都须在编译时已知。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:16`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:17`
 
 <a id="api-974756f527d1ed40"></a>
 
@@ -2122,7 +2416,7 @@
 
 返回从起始索引到结束索引之前的内容。索引超出字符串时取最近边界。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:49`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:50`
 
 <a id="api-09aa5335ec20bb92"></a>
 
@@ -2142,7 +2436,7 @@
 
 把当前值转换为文本组件。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:58`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:61`
 
 <a id="api-d092d951d05ecf5a"></a>
 
@@ -2152,7 +2446,7 @@
 
 去掉字符串首尾的空白。字符串须在编译时已知。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:31`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:32`
 
 <a id="api-e3b42fd71ab4651d"></a>
 
@@ -2162,7 +2456,7 @@
 
 把 ASCII 小写字母转为大写。字符串须在编译时已知。
 
-源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:37`
+源码 `src/main/kotlin/top/mcfpp/mni/MCStringData.kt:38`
 
 ## T
 
@@ -2196,13 +2490,13 @@
 
 把字符串接到文本末尾并返回结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:56`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:86`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func append(p0: text): text</code></pre>
 
 返回前后两段文本连接后的结果。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:54`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:83`
 
 <a id="api-7c81357e64df6ebf"></a>
 
@@ -2212,13 +2506,13 @@
 
 返回带加粗的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:22`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:35`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func bold(p0: bool): text</code></pre>
 
 返回设置了加粗的文本。传入 `false` 关闭这个样式。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:24`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:38`
 
 <a id="api-734ac9ead612c12c"></a>
 
@@ -2228,7 +2522,7 @@
 
 在书中点击文本时跳到指定页。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:52`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:80`
 
 <a id="api-d64a52eaaa90015c"></a>
 
@@ -2238,13 +2532,13 @@
 
 返回带指定 RGB 颜色的文本。例如 `16755200` 对应 `#FFAA00`。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:16`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:26`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func color(p0: string): text</code></pre>
 
 返回带指定颜色的文本。可以用 `"gold"` 或 `"#FFAA00"`。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:14`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:23`
 
 <a id="api-9510da7e41f007fa"></a>
 
@@ -2254,7 +2548,7 @@
 
 点击文本时把 `value` 复制到剪贴板。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:50`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:77`
 
 <a id="api-528a22c1d9431796"></a>
 
@@ -2264,7 +2558,7 @@
 
 返回使用指定字体资源的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:18`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:29`
 
 <a id="api-da3d436c1bafaa50"></a>
 
@@ -2274,7 +2568,7 @@
 
 返回带悬停说明的文本。鼠标移到文本上时显示 `value`。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:42`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:65`
 
 <a id="api-642317e223004364"></a>
 
@@ -2284,7 +2578,7 @@
 
 按住 Shift 点击文本时，把 `value` 插入聊天输入框。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:20`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:32`
 
 <a id="api-5fdd9d58e49873bd"></a>
 
@@ -2294,13 +2588,13 @@
 
 返回带斜体的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:26`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:41`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func italic(p0: bool): text</code></pre>
 
 返回设置了斜体的文本。传入 `false` 关闭这个样式。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:28`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:44`
 
 <a id="api-26df2925f81c0000"></a>
 
@@ -2310,13 +2604,13 @@
 
 返回带乱码效果的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:38`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:59`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func obfuscated(p0: bool): text</code></pre>
 
 返回设置了乱码效果的文本。传入 `false` 关闭这个样式。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:40`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:62`
 
 <a id="api-537f7897622f7473"></a>
 
@@ -2326,7 +2620,7 @@
 
 返回可点击的链接文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:48`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:74`
 
 <a id="api-eaf0b680753a1655"></a>
 
@@ -2336,7 +2630,7 @@
 
 返回可点击的文本。点击时以玩家身份运行命令。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:44`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:68`
 
 <a id="api-497fd2379bc7374f"></a>
 
@@ -2346,13 +2640,13 @@
 
 返回带删除线的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:34`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:53`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func strikethrough(p0: bool): text</code></pre>
 
 返回设置了删除线的文本。传入 `false` 关闭这个样式。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:36`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:56`
 
 <a id="api-9254ef4ccbf0b2ea"></a>
 
@@ -2362,7 +2656,7 @@
 
 返回可点击的文本。点击时把命令填入聊天输入框。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:46`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:71`
 
 <a id="api-261bb15964871ff2"></a>
 
@@ -2372,7 +2666,17 @@
 
 返回文本组件的 JSON 字符串。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:12`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:20`
+
+<a id="api-98f25fdd95e9b712"></a>
+
+### text.toText
+
+<pre class="mcfpp-reference-signature" v-pre><code>func toText(): text</code></pre>
+
+返回已有的文本组件，保留其样式和交互。`${表达式}` 插值会调用此方法。
+
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:14`
 
 <a id="api-6c67514b60fc18c1"></a>
 
@@ -2382,13 +2686,13 @@
 
 返回带下划线的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:30`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:47`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func underlined(p0: bool): text</code></pre>
 
 返回设置了下划线的文本。传入 `false` 关闭这个样式。
 
-源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:32`
+源码 `src/main/kotlin/top/mcfpp/mni/JsonTextData.kt:50`
 
 ## Text
 
@@ -2400,7 +2704,7 @@
 
 创建空文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:11`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:13`
 
 <a id="api-e72cd036c56c3ec4"></a>
 
@@ -2410,7 +2714,7 @@
 
 把 JSON 文本组件转为 `text`。例如可传入 `{"text":"Hello"}`。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:19`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:25`
 
 <a id="api-f962ef3a98f86b0d"></a>
 
@@ -2420,13 +2724,20 @@
 
 连接列表里的文本，在相邻两项之间插入分隔文本。
 
-源码 `src/main/mcfpp/lang/Text.mcfpp:5`
+- `parts` — 要连接的文本列表。
+- `separator` — 插入相邻项之间的文本。
+- 返回值 — 拼接后的文本。空列表返回 `Text.empty()`。
+
+源码 `src/main/mcfpp/lang/Text.mcfpp:24`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func join(parts: list&lt;text&gt;): text</code></pre>
 
 依次连接列表里的文本。
 
-源码 `src/main/mcfpp/lang/Text.mcfpp:15`
+- `parts` — 要连接的文本列表。
+- 返回值 — 拼接后的文本。空列表返回 `Text.empty()`。
+
+源码 `src/main/mcfpp/lang/Text.mcfpp:37`
 
 <a id="api-959b0c706ce35cf7"></a>
 
@@ -2436,7 +2747,7 @@
 
 显示玩家为按键绑定设置的按键，例如 `key.jump`。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:21`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:28`
 
 <a id="api-80655a42d873b463"></a>
 
@@ -2446,7 +2757,7 @@
 
 显示命令存储中的 NBT。`interpret` 为 `true` 时，把找到的内容当作文本组件。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:35`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:49`
 
 <a id="api-97677641197b1cbd"></a>
 
@@ -2456,19 +2767,19 @@
 
 把值的字面内容变成可显示的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:17`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:22`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func of(p0: int): text</code></pre>
 
 把值的字面内容变成可显示的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:15`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:19`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func of(p0: string): text</code></pre>
 
 把值的字面内容变成可显示的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:13`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:16`
 
 <a id="api-11a508d66425c26e"></a>
 
@@ -2478,7 +2789,7 @@
 
 显示 `holder` 在指定计分项中的分数。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:33`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:46`
 
 <a id="api-1adad0981ef22104"></a>
 
@@ -2488,13 +2799,13 @@
 
 显示选择器匹配的实体名称，并在名称之间插入 `separator`。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:31`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:43`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func selector(p0: string): text</code></pre>
 
 显示选择器匹配的实体名称。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:29`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:40`
 
 <a id="api-cafe3f0a97fdc005"></a>
 
@@ -2504,16 +2815,16 @@
 
 用 `args` 填入译文。客户端找不到翻译键时使用 `fallback`。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:27`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:37`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func translatable(p0: string, p1: list&lt;text&gt;): text</code></pre>
 
 用 `args` 中的文本填入译文里的占位符。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:25`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:34`
 
 <pre class="mcfpp-reference-signature" v-pre><code>func translatable(p0: string): text</code></pre>
 
 用玩家的客户端语言显示翻译键对应的文本。
 
-源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:23`
+源码 `src/main/kotlin/top/mcfpp/mni/TextData.kt:31`

@@ -15,6 +15,7 @@ func int.withBonus(bonus: int): int {
     return this + bonus
 }
 
+@Run
 func main() {
     var score = 20
     print(score.withBonus(5))
@@ -29,6 +30,7 @@ func withBonus(score: int, bonus: int): int {
     return score + bonus
 }
 
+@Run
 func main() {
     var score = 20
     print(withBonus(score, 5))
@@ -45,6 +47,7 @@ func reward(base: int, bonus: int = 5): int {
     return base + bonus
 }
 
+@Run
 func main() {
     print(reward(10))
     print(reward(10, 20))

@@ -35,6 +35,7 @@ object RepeatMacros {
 ```mcfpp
 func repeat(times: int, body: (int)->void): void = example.macros.RepeatMacros.repeat
 
+@Run
 func main() {
     repeat(3) { index ->
         if (index == 1) { return; }
@@ -60,6 +61,7 @@ func main() {
 // 此重载使用本页末尾链接的完整示例 provider。
 func repeat(times: int, initial: int, body: (int,int)->int): int = example.mnirepeat.KotlinRepeatMacro.repeatFold
 
+@Run
 func main() {
     var total = repeat(3, 0) { sum, index -> sum + index }
     print(total)

@@ -11,6 +11,7 @@ func add(left: int, right: int): int {
     return left + right
 }
 
+@Run
 func main() {
     var result = add(2, 3)
     print(result)
@@ -31,6 +32,7 @@ func clamp(value: int): int {
     return value
 }
 
+@Run
 func main() {
     print(clamp(15))
 }
@@ -46,6 +48,7 @@ func increase(value: int): int {
     return value
 }
 
+@Run
 func main() {
     var count = 2
     var next = increase(count)

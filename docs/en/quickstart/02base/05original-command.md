@@ -7,6 +7,7 @@ lastUpdated: true
 Start a line with `/` to insert a Minecraft command. The generated datapack contains the command body.
 
 ```mcfpp
+@Run
 func main() {
     /say Hello from MCFPP
     /give @s minecraft:stone 1
@@ -20,6 +21,7 @@ Use one line for each native command. Quotes, JSON, and NBT keep their Minecraft
 `${expression}` inserts an expression result into the command. This example places a gold block below the executor:
 
 ```mcfpp
+@Run
 func main() {
     const block = "minecraft:gold_block"
     /setblock ~ ~-1 ~ ${block}
@@ -37,6 +39,7 @@ func announce() {
     /say Ready
 }
 
+@Run
 func main() {
     announce()
 }
@@ -49,6 +52,7 @@ See [MNI command generation](../11mni/05access) to compose commands with Java.
 A single `/` at the start of a line means a command. For a division across lines, place the operator on the preceding line:
 
 ```mcfpp
+@Run
 func main() {
     var count = 12 /
         3
@@ -61,6 +65,7 @@ func main() {
 Between `/{` and a closing `}` on its own line, write one Minecraft command per line without the leading slash. Use `${points}` to read the surrounding MCFPP variable.
 
 ```mcfpp
+@Run
 func main() {
     var points = 25
     /{

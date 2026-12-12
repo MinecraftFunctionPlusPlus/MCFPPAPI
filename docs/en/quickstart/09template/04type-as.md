@@ -9,6 +9,7 @@ lastUpdated: true
 ```mcfpp
 data Score as int
 
+@Run
 func main() {
     var score: Score = 10 as Score
     print((score as int) + 5)

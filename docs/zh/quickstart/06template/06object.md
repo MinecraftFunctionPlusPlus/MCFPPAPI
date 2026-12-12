@@ -15,6 +15,7 @@ object data Settings {
     }
 }
 
+@Run
 func main() {
     print(Settings.amount())
 }
@@ -37,6 +38,7 @@ object data Reward {
     var defaultAmount: int = 10
 }
 
+@Run
 func main() {
     var reward = Reward()
     print(reward.amount)

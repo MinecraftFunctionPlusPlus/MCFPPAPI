@@ -6,7 +6,9 @@ lastUpdated: true
 
 ## MCFPP standard library
 
-Browse the [standard library reference](./reference/) for functions and overloads by namespace. The guides below provide complete examples.
+Browse the [standard library reference](./reference/) by namespace. Follow the [`give` overloads](./reference/mcfpp.minecraft.std#give) to the [`Item` declaration](./reference/mcfpp.minecraft.resource.types#item), then use the [command example](../quickstart/minecraft/commands) to give every player two apples. The declaration tables show exact field names and optional types.
+
+Use [`ScoreRef` and `NBTView`](../quickstart/minecraft/projections) to read and write game state, [vectors and quaternions](../quickstart/minecraft/vectors) for movement and rotation, and [entity pools](../quickstart/minecraft/entity-pools) to run independent timers.
 
 | API | Use |
 | --- | --- |
@@ -29,7 +31,7 @@ MNI APIs, the DSL, and project templates prioritize Kotlin. Java can call the ge
 | [MNIMember](./annotation/mnimember) | Member metadata |
 | [InsertCommand](./annotation/insertcommand) / [Command](./class/command) | Native command construction |
 
-Structured macros use `top.mcfpp.mni.api` and construct code through `MacroContext`, `Value<T>`, `Expr<T>`, and `Block`. Native `@MNIFunction` entries use `Var` subclasses, `ValueWrapper`, or `NativeCallContext`. Each entry protocol validates its own signature.
+Structured macros construct code through `MacroContext`, `Value<T>`, `Expr<T>` and `Block` in `top.mcfpp.mni.api`. Native functions take one `NativeCallContext`, read arguments with `argument(i)` and supply results through `publishResult`. Both require an explicit `func ... = Provider.method` declaration.
 
 The current macro API version is `ApiVersion.VERSION = "0.2.0-experimental"`, independent of the compiler release. Providers can check it with `ApiVersion.isCompatibleWith("0.2")`.
 

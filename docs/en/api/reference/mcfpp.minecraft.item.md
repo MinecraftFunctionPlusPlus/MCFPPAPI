@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft.item
 
-[All namespaces](./)
+[All namespaces](./) · [Types, fields and enums](./mcfpp.minecraft.item.types.md) · [Item counts and component tests](./mcfpp.minecraft.item#itempredicate)
 
 Import this namespace with `import mcfpp.minecraft.item:*`.
 

@@ -7,6 +7,7 @@ lastUpdated: true
 NBT is Minecraft's tree-shaped data format. Compounds contain named keys. Lists contain ordered elements. MCFPP infers object, list, and array types from their literals.
 
 ```mcfpp
+@Run
 func main() {
     var position = {x: 5, z: 8}
     var rewards = [10, 20, 30]
@@ -21,6 +22,7 @@ This prints `5` and `10`. Use a dot to read a field and an integer index to read
 Integer arrays use SNBT syntax:
 
 ```mcfpp
+@Run
 func main() {
     var values = [I; 1, 2, 3]
     print(values)
@@ -36,6 +38,7 @@ Use [data templates](../09template/01define-and-instantiate) for fixed fields. U
 `merge` returns a merged copy. The right value takes precedence when keys match. When both sides contain a compound at a key, `merge` combines its fields.
 
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib symbols=mcfpp.lang:nbt.merge,mcfpp.lang:print
+@Run
 func main() {
     var base: nbt = {pos: {x: 5, z: 8}}
     var changes: nbt = {pos: {z: 12}}

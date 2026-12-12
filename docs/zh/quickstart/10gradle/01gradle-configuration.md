@@ -15,7 +15,7 @@ CLI 管理 MCFPP 构建，Gradle 编译并测试 MNI 的 Kotlin/JVM 源码。`mc
 | `.mcfpp/gradle` | CLI 生成的 Gradle 工程 |
 | `build/.mcfpp/mni` | MNI 构建输出 |
 
-当前默认 Kotlin/JVM 插件为 2.4.10，JDK 和字节码目标为 21。IDEA 同步使用工程根目录的源码和生效后的依赖。
+MCFPP 0.2.0 使用 Gradle 9.2.1、Kotlin/JVM 2.4.10 和 JDK 25，字节码目标为 25。IDEA 同步使用工程根目录的源码和生效后的依赖。
 
 ## 依赖与扩展
 

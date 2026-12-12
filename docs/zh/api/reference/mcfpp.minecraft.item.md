@@ -2,7 +2,7 @@
 
 # mcfpp.minecraft.item
 
-[所有命名空间](./)
+[所有命名空间](./) · [类型、字段与枚举](./mcfpp.minecraft.item.types.md) · [物品数量与组件条件](./mcfpp.minecraft.item#itempredicate)
 
 用 `import mcfpp.minecraft.item:*` 导入这个命名空间。
 

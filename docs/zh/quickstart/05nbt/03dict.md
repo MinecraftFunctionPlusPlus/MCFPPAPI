@@ -7,6 +7,7 @@ lastUpdated: true
 `dict<T>` 用字符串键查找相同类型的值。它使用 NBT 复合数据保存内容。
 
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib symbols=mcfpp.lang:print,mcfpp.lang:dict.containsKey,mcfpp.lang:dict.remove,mcfpp.lang:dict.size,mcfpp.lang:dict.merge
+@Run
 func main() {
     var rewards: dict<int> = {daily: 10, weekly: 50}
     rewards["bonus"] = 5

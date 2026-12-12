@@ -1,62 +1,60 @@
 ---
-lastUpdated: true
 prev: false
 next:
   text: Create a project
   link: /en/quickstart/01project/01create-project
 ---
 
-# Documentation map
+# MCFPP developer guide
 
-Follow this development path to create a project and produce a datapack. The sidebar groups pages by development task and language feature.
+MCFPP compiles typed functions, data and vanilla commands into a datapack you can install in a Minecraft Java world. These guides use **MCFPP 0.2.0, JDK 25 and Minecraft 26.3**.
 
-## Complete a project
+## Start here
 
-1. [Create a project](./01project/01create-project): choose an ordinary project or a Kotlin MNI project.
-2. [Develop in IDEA](./01project/03idea): edit, organize saved code, synchronize dependencies, and run tasks.
-3. [Configure the project](./01project/02config-file): select the Minecraft version, directories, and compiler options.
-4. [Manage dependencies](./10library/01import-and-use): add libraries and use lock files.
-5. [Build and inspect IR](./01project/04build-and-ir): find the datapack and trace compilation.
+1. [Create a project](./01project/01create-project), run `mcfpp build` and see `Hello MCFPP!` in game.
+2. [Walk through a complete function](../overview) that calculates a reward with variables, a loop and a condition.
+3. [Write a test](./01project/07source-tests) in a fresh world and inspect it with [breakpoints or a render preview](./01project/debugging).
 
-To follow a working project from source to output and tests, open the [Examples section](/en/examples/).
+To inspect generated commands, use [`mcfpp repl`](./01project/cli). The [Playground](/en/playground) runs MCFPP 0.1.0 in the browser and targets Minecraft 26.3. Use the local CLI for 0.2.0 entry points, vectors, entity pools and complete projects.
+
+## Check your project for 0.2.0
+
+| If your project uses | What to check |
+| --- | --- |
+| Manual entries and advancement callbacks | [`@Run` and load timing](./02base/04top-statements) · [`entrypoints`](./01project/06vanilla-resources) |
+| Optional data | [Missing sources, explicit removal and callbacks](./advanced/nullable) |
+| Entity or block fields | [`dat()` · `path<T>()` · `view<S>()`](./minecraft/projections) |
+| Movement and rotation | [Vectors and quaternions on 26.3](./minecraft/vectors) |
+| Per entity tasks | [Entity pools on 26.2 and 26.3](./minecraft/entity-pools) |
+| External packs | [`[[packs]]` · `bundle` · overlay](./01project/06vanilla-resources) |
+| Repeatable test scenes | [`@Test(scene)` · `fixture`](./01project/07source-tests) |
+| Library and Kotlin provider releases | [`mcfpp submit --dry-run`](./10library/02export-library) |
 
 ## Find a language feature
 
 | Task | Guide |
 | --- | --- |
-| Declare variables, constants, and type aliases | [Variables and types](./02base/01variables) |
-| Convert numbers and understand `as` and assignment | [Conversions and type views](./advanced/conversions) |
-| Define functions, default arguments, and extension syntax | [Functions](./04function/01define-and-call), [Defaults and extensions](./advanced/functions) |
-| Use callbacks, implicit `it`, and trailing lambdas | [Lambdas and function types](./04function/05lambda) |
-| Transform, select, and accumulate values | [Collection callbacks](./advanced/collections) |
-| Use read-only lists, NBT arrays, and integer ranges | [Containers and ranges](./advanced/containers) |
-| Read and write game scores and NBT | [ScoreRef and NBTRef](./02base/06references) |
-| Select entities, change identity and position, and access passengers | [Entities and contexts](./minecraft/entities) |
-| Define summonable entities with their own data | [Entity templates](./minecraft/entity-templates) |
-| Distinguish absent data from zero and read command results | [Reading results](./minecraft/read-results) |
-| Define structured data and factories | [Data templates](./09template/01define-and-instantiate) |
-| Control property access | [Properties and operators](./advanced/members) |
-| Name a fixed set of choices | [Enumerations](./advanced/enums) |
-| Share singleton state and type-related behavior | [Singletons and companion objects](./09template/05object) |
-| Combine fields from multiple parent templates | [Inheritance](./09template/06inheritance) |
-| Accept objects by their fields | [Structural types](./advanced/structural-types) |
-| Write styled, translated, or clickable messages | [Text components](../api/stdlib/text) |
-| Create objectives, manage teams, and draw random numbers | [Scoreboards, teams, and game time](../api/stdlib/game) |
-| Write functions for several types | [Generic functions and type parameters](./07generic/02generic_function) |
-| Select object field types | [Generic data templates](./07generic/03generic_class) |
-| Supply fixed numeric configuration | [Compilation parameters and known values](./07generic/01concrete_var) |
-| Specify generic parameter direction | [in and out](./advanced/variance) |
-| Generate code for multiple Minecraft versions | [Version conditions](./minecraft-versions) |
+| Store and calculate values | [Variables and types](./02base/01variables) · [Operators](./02base/expressions) · [Conversions](./advanced/conversions) |
+| Organize execution | [Control flow](./02base/03logic-statements) · [File order](./02base/04top-statements) · [Namespaces](./03namespace/01namespace) |
+| Reuse logic | [Functions](./04function/01define-and-call) · [Arguments](./04function/02static-params) · [Defaults and extensions](./advanced/functions) · [Inlining](./04function/03inline-function) |
+| Pass behavior | [Lambda](./04function/05lambda) · [`map` · `filter` · `fold`](./advanced/collections) |
+| Store multiple values | [NBT](./08nbt/01nbt) · [`list`](./08nbt/02list) · [`dict`](./08nbt/03dict) · [`map`](./08nbt/04map) · [Arrays and ranges](./advanced/containers) |
+| Model a record | [Templates and factories](./09template/01define-and-instantiate) · [Nesting](./09template/02template-nest) · [Properties](./advanced/members) · [Singletons](./09template/05object) |
+| Share record fields | [Inheritance](./09template/06inheritance) · [Structural types](./advanced/structural-types) · [Unions and guards](./advanced/guards) |
+| Define fixed options | [Enums](./advanced/enums) · [`const func`](./04function/04compiletime-function) |
+| Generalize code | [Generic functions](./07generic/02generic_function) · [Generic templates](./07generic/03generic_class) · [Known values](./07generic/01concrete_var) · [`in` · `out`](./advanced/variance) |
 
-## Learn MNI
+## Work with Minecraft
 
-Start with a complete project. Read these pages in order:
+- [Raw commands and interpolation](./02base/05original-command) · [Standard commands and resource IDs](./minecraft/commands) · [Command results](./minecraft/read-results)
+- [Selectors and execution contexts](./minecraft/entities) · [Entity templates](./minecraft/entity-templates) · [Displays and scheduling](./minecraft/displays)
+- [Score and NBT references](./02base/06references) · [Teams and time](../api/stdlib/game) · [Math](./minecraft/math)
+- [Strings](./02base/strings) · [Chat and interactions](../api/stdlib/text) · [Standard library namespaces](../api/reference/)
+- [Example projects](../examples/) · [Targets and conditional compilation](./minecraft-versions)
 
-1. [Kotlin MNI introduction](./11mni/01mni-framework): create a Kotlin project, declare a macro, and call it from MCFPP.
-2. [Parameters and results](./11mni/02mni-framework-implementation): receive ordinary and compilation parameters, then return MCFPP values.
-3. [Generate commands](./11mni/05access): produce operations that execute in the game.
-4. [Gradle and Kotlin tests](./12gradle/01gradle-configuration): configure dependencies and tests.
+## Projects and extensions
 
-For libraries that combine expressions, loops, or user callbacks, continue with [MNI macro introduction](./mni-macros/overview). It starts with call preparation, then covers parameters, callbacks, Minecraft operations, and template processors.
-
-Read the [API reference](/en/api/index) for annotation fields and entry signatures. Read [Troubleshooting](./01project/05troubleshooting) for tool configuration and synchronization problems.
+- [Editors](./01project/03idea) · [`mcfpp.toml`](./01project/02config-file) · [Dependencies and locks](./10library/01import-and-use) · [Build and IR](./01project/04build-and-ir) · [Troubleshooting](./01project/05troubleshooting)
+- [Comments](./02base/02comments) · [Export API docs](./13doc/01doc-comment)
+- [Kotlin MNI project](./11mni/01mni-framework) · [Parameters and results](./11mni/02mni-framework-implementation) · [Generate commands](./11mni/05access) · [Gradle and tests](./12gradle/01gradle-configuration)
+- [Macros and callbacks](./mni-macros/overview) · [Template processors](./mni-macros/declarations) · [Kotlin DSL](../api/kotlin-dsl) · [Annotations and APIs](../api/)

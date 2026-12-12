@@ -3,6 +3,7 @@
 在 `var result = recurse(3)` 处设断点，从 `main` 旁启动 **Debug**。在 Watches 输入 `payload.values[1]`，应看到 `9`。单步进入 `recurse` 并切换调用帧，观察各层的 `depth` 和 `saved`，再单步跳出，回到 `main`。
 
 ```mcfpp
+@Run
 func main() {
     var count = 1
     count = increment(count)

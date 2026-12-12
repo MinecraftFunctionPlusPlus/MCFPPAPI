@@ -1,43 +1,43 @@
----
-lastUpdated: true
----
-
 # MNIFunction
 
-`top.mcfpp.annotations.MNIFunction` 描述原生 Kotlin/JVM MNI 入口。编译器在构建时调用它。
+`top.mcfpp.annotations.MNIFunction` 描述构建时调用的原生方法。MCFPP 0.2.0 的注册器检查三个条件：方法公开且静态，返回 JVM `void`，并且只接收一个 `top.mcfpp.mni.NativeCallContext`。
 
 ```kotlin api=kotlin-mni
+package example.mni
+
 import top.mcfpp.annotations.MNIFunction
 import top.mcfpp.core.lang.MCInt
-import top.mcfpp.util.ValueWrapper
+import top.mcfpp.mni.NativeCallContext
 
-object Arithmetic {
+object Answers {
     @JvmStatic
-    @MNIFunction(normalParams = ["int", "int"], returnType = "int")
-    fun add(left: MCInt, right: MCInt, result: ValueWrapper<MCInt>) {
-        result.set(left.plus(right) as MCInt)
+    @MNIFunction(returnType = "int")
+    fun answer(context: NativeCallContext) {
+        context.publishResult(MCInt(42))
     }
 }
 ```
 
-输入使用 `Var` 子类。包装 ABI 顺序为只读参数、普通参数、可选接收者、非 void 返回包装。Kotlin 方法返回 Unit/JVM void，MCFPP 结果通过 `result.set(value)` 提交。
+```mcfpp
+func answer(): int = example.mni.Answers.answer
 
-| 字段 | 默认值 | 含义 |
-| --- | --- | --- |
-| `readOnlyParams` | `[]` | 只读参数类型 |
-| `normalParams` | `[]` | 普通参数类型 |
-| `caller` | `"void"` | 接收者类型标记 |
-| `returnType` | `"void"` | MCFPP 返回类型 |
-| `override` | `false` | 继承重写 |
-| `genericType` | `[]` | 泛型类型参数名 |
-| `tag` | `[]` | 额外标记 |
-| `identifier` | `""` | 注册名称，空值使用 JVM 方法名 |
-| `returnsConstWhenArgsConst` | `false` | 常量输入对应常量结果的属性 |
+@Run
+func main() {
+    print(answer())
+}
+```
 
-注解保留到 JVM 运行时。入口必须公开且 static，Kotlin object/companion 方法用 `@JvmStatic`。显式 MCFPP 声明负责源码接口，默认参数不会自动转换。完整绑定见[原生参数与返回值](/zh/quickstart/09mni/02mni-framework-implementation)。
+在启用 MNI 的工程中构建后，调用入口打印 `42`。`returnType` 描述 MCFPP 的结果，`publishResult` 提供具体值。源码返回 `void` 的函数可直接生成命令。
 
-## NativeCallContext
+| 字段 | 作用 |
+| --- | --- |
+| `readOnlyParams` | 尖括号内的只读类型列表 |
+| `normalParams` | 普通参数的类型列表 |
+| `parameterNames` | 普通参数的公开名称，顺序与 `normalParams` 相同，省略时自动生成 |
+| `caller` | 成员的接收者类型，默认 `void` |
+| `returnType` | 源码结果类型，默认 `void` |
+| `genericType` | 声明用到的泛型参数名 |
+| `identifier` | 注册名，留空时使用 JVM 方法名 |
+| `override` · `tag` | 成员覆盖和附加标记 |
 
-另一种入口只接收 `NativeCallContext`，参数、接收者与结果发布由上下文提供，方法仍返回 Unit/JVM void。属性入口也采用此形式，见 [MNIAccessor](./mniaccessor)和 [MNIMutator](./mnimutator)。
-
-结构化宏使用独立的 [MNIMacro](./mnimacro) 协议和 [Kotlin DSL](../kotlin-dsl)。
+`context.argument(i)` 先排列只读参数，再排列普通参数。完整示例见[原生参数与返回值](/zh/quickstart/09mni/02mni-framework-implementation)。属性读写见 [MNIAccessor](./mniaccessor) 和 [MNIMutator](./mnimutator)。[MNIMacro](./mnimacro) 使用 `MacroContext` 和类型化包装器。
