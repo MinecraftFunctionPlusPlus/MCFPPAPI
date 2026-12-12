@@ -1,6 +1,18 @@
 # 09 · Inspect locals during a recursive call
 
-Set a breakpoint on `var result = recurse(3)` and choose **Debug** beside `main`. Add `payload.values[1]` to Watches to see `9`. Step into `recurse`, switch stack frames to inspect each frame’s `depth` and `saved`, then step out to return to `main`.
+Each recursive call gets its own local variables. The debugger groups the parameters and locals for one call in a **stack frame**.
+
+```mcfpp
+func recurse(depth: int): int {
+    var saved = depth
+    if (depth > 0) { return recurse(depth - 1) + saved }
+    return saved
+}
+```
+
+`recurse(3)` saves `3` before calling `recurse(2)`. The inner call has its own `saved` with the value `2`. The outer call still has `3`. Once the deepest call returns `0`, each caller adds its saved value, giving `0 + 1 + 2 + 3 = 6`.
+
+## Variables before and after the call
 
 ```mcfpp
 @Run
@@ -18,9 +30,13 @@ func main() {
 }
 ```
 
-## Try it
+In IDEA’s **Debug** mode, a breakpoint on `var result = recurse(3)` pauses execution when `payload.values[1]` already reads `9` in Watches. Stepping into the function and switching frames reveals the values of `depth` and `saved` in each call.
 
-Resume execution to see `4`, `6`, `9`. Run the tests separately. `@BeforeEach` sets up the initial score and `@AfterEach` cleans it up. Expect two passes and one skip. To practise locating a failure, temporarily remove `@Disabled` from `pendingFeature` and rerun it.
+Back in `main`, the loop increases `count` to `4`. The three lines show the count `4`, the recursive result `6` and the second element of the list, `9`.
+
+## The skipped test
+
+`@BeforeEach` sets up the initial score and `@AfterEach` cleans it up. Two tests pass. The report lists `pendingFeature` as skipped because it carries `@Disabled`.
 
 The in-game entry point is `/function showcase.debugger:main`.
 

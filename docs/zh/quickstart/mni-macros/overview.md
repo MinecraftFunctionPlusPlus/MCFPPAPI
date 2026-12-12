@@ -4,6 +4,10 @@ lastUpdated: true
 
 # MNI 宏入门：用 Kotlin 生成代码
 
+::: tip 可以稍后阅读
+如果只是从 MCFPP 调用标准库，了解函数签名就够了。这里讲的是库作者如何让一次调用生成一段代码。示例沿用 [Kotlin MNI 工程](../09mni/01mni-framework)的目录结构。
+:::
+
 MNI 宏在编译期运行 Kotlin，通过类型化代码树生成 MCFPP/Minecraft 的运行时代码。API、DSL、示例和工程模板以 Kotlin 为主要设计对象；Java 可以调用生成的 JVM 方法。
 
 ## 创建工程

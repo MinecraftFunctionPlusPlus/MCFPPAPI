@@ -1,12 +1,14 @@
 # Vectors and quaternions
 
-Use `mcfpp build` in a project targeting Minecraft 26.3. Run each example with a `main` function separately. For missing output, see [troubleshooting](../01project/05troubleshooting#run-info).
+::: tip Displacement and rotation are separate topics
+For a point one block above the current position, `~ ~1 ~` is enough. Vectors describe displacements between points. The final section on quaternions can wait until you need smooth changes in orientation.
+:::
 
-Set `version = "26.3"` at the top of `mcfpp.toml`. Use vectors to calculate displacements, velocities and scales. For a destination relative to the command origin, use a `pos3` such as `~ ~1 ~`.
+A `pos3` in a command describes a destination. A displacement vector gives the change along each axis from a starting point. These operations use Minecraft 26.3, selected with `version = "26.3"` at the top of `mcfpp.toml`.
 
 ## Calculate a displacement
 
-Put this block in `src/main/mcfpp/main.mcfpp`. The endpoints share a height and differ by three blocks on X and four on Z.
+The endpoints share a height and differ by three blocks on X and four on Z. Subtracting the start from the finish gives a displacement of `(3, 0, 4)`.
 
 ```mcfpp api=mcfpp-reference
 @Run

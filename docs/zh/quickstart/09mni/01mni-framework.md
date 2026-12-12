@@ -4,6 +4,10 @@ lastUpdated: true
 
 # MNI 入门：创建 Kotlin 工程
 
+::: tip 可以稍后阅读
+普通数据包用 MCFPP 函数和[原生命令](../02base/05original-command)就能编写。需要在构建时运行自己写的 Kotlin 代码，再从这里了解 MNI。阅读示例需要了解 Kotlin 的函数和对象。
+:::
+
 MNI 在编译期执行宿主 Kotlin，生成供 Minecraft 执行的数据包。默认工程使用结构化宏 API，实现 `answer()` 返回 `42`。
 
 ## 创建与构建

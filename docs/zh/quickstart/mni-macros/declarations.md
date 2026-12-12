@@ -4,6 +4,10 @@ lastUpdated: true
 
 # 模板处理器：为 data 生成方法
 
+::: tip 可以稍后阅读
+给一个类型添加方法时，直接把 `func` 写在[数据模板](../06template/01define)中即可。需要为多个模板自动生成同类方法时，才会用到模板处理器。
+:::
+
 `TemplateProcessor` 在声明完成后读取 `TemplateView`，返回新增方法、内部函数和白名单元数据。下面生成一个返回 `42` 的公开实例方法：
 
 ```kotlin api=kotlin-mni

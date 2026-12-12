@@ -12,9 +12,11 @@
     }
 ```
 
-## Try it
+## The stone lands on update 50
 
-In IDEA, choose **Run (Render)** beside `main`, then **Play** to watch the stone fall and bounce. Compare the timers in `timers`. `loop(10)` executes its callback at indices 0, 1 and 2, while `schedule(20)` runs once after 20 ticks. The `bounceEndpoints` test checks that the curve starts at `0.0` and ends at `1.0`.
+`frame` starts at `0`, so progress goes from `1 / 50` on the first update to `50 / 50` on the last. The `bounceEndpoints` test checks that the curve starts at `0.0` and ends at `1.0`. The final height is therefore `(1.0 - 1.0) * 4.0`, or `0`. In IDEA, **Run (Render) → Play** beside `main` previews the fall and bounce.
+
+The `timers` function in the same project illustrates two more ways to schedule work. Its `loop(10)` callback runs at indices 0, 1 and 2. Its `schedule(20)` callback runs once after 20 ticks.
 
 These two DSB renders from the example use the same camera. Compare the display’s height with the stationary player on the right.
 

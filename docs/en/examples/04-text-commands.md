@@ -17,9 +17,13 @@ func main() {
 }
 ```
 
-## Try it
+## Two uses of the same score
 
-Click the reward text in game to fill the chat input with `/help`. The `commandInterpolation` test reads `#points` and checks for `25`. Change `points` to `24` and rebuild. The score changes with it, so the last command’s `matches 25` condition is false.
+In chat, `rewardLabel` shows the value of `points` in green. Clicking the message fills the chat input with the suggested command `/help`.
+
+In the scoreboard command, `${points}` supplies the value written to `#points`. The `commandInterpolation` test reads back `25`, and the last command broadcasts `text-command-demo`.
+
+The condition `matches 25` is fixed. If `points` were `24`, both the text and scoreboard would show `24` and the broadcast would be skipped.
 
 The in-game entry point is `/function showcase.text:main`.
 

@@ -12,9 +12,18 @@ data Marker: Position, Named {
 }
 ```
 
-## 动手验证
+## 输出中两个 7 的含义
 
-`Marker.new(3, 4, "spawn")` 同时可以传给只要求 `{ name: string }` 的 `label`，也可以把坐标之和存入 `Box<int>`。`main` 依次打印 `spawn`、`7`、`7`、`0`。最后两次调用比较省略 `amount` 和明确传入 `0` 时 `?: 7` 的结果。
+`Marker.new(3, 4, "spawn")` 创建了一个带名称的坐标。`label` 只要求参数具有 `name: string` 字段，所以它可以读取并返回 `spawn`。
+
+| `main` 的输出 | 值的来源 |
+| --- | --- |
+| `spawn` | 标记的名字 |
+| `7` | 两个坐标相加，`3 + 4` 的结果放进 `Box<int>` |
+| `7` | 省略了 `amount`，`?: 7` 提供默认值 |
+| `0` | 明确传入了 `0`，所以保留这个值 |
+
+最后两行说明了[可空值](../quickstart/advanced/nullable)中缺少字段和字段值为零的区别。
 
 游戏入口为 `/function showcase.models:main`。
 

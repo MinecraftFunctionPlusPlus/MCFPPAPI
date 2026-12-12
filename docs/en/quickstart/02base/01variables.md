@@ -1,6 +1,70 @@
 # Variables and types
 
-Use `var` for changing values, `const` for configuration known at compile time and `external` to require runtime storage in the game. Write the type after the name or let an initializer determine it.
+A variable gives a value a name. A program that calculates rewards can call a player's score `score` and use that name to read or update it.
+
+```mcfpp
+@Run
+func main() {
+    var score = 3
+    print(score)
+    score = score + 2
+    print(score)
+}
+```
+
+The line `var score = 3` creates a variable and gives it the initial value `3`. The first `print` reads that value.
+
+`score = score + 2` is an **assignment**. It evaluates the right side with the old value, giving `3 + 2`, then stores the result in `score`. The second `print` reads `5`. An update uses the existing name directly.
+
+## What a type tells you
+
+The initial value `3` is an integer, so the compiler gives `score` the type `int`. This is **type inference**. You can also state the type after a colon, as in `var score: int = 3`. Both declarations give the variable the same type.
+
+| Use | Type | Example |
+| --- | --- | --- |
+| Counts and scores | `int` | `3` |
+| Heights and speeds | `float` | `1.5f` |
+| Whether a condition holds | `bool` | `true`, `false` |
+| Names and messages | `string` | `"Alex"` |
+
+The type determines how an operation works. `3 + 2` adds numbers, while `"3" + "2"` joins two strings into `"32"`. Digits inside quotes are text.
+
+## Values that change and values that stay fixed
+
+```mcfpp
+@Run
+func main() {
+    const bonus = 2
+    var score = 3
+    score += bonus
+    print(score)
+}
+```
+
+The bonus is fixed, so `bonus` uses `const`. Its value must be known during compilation and cannot be reassigned. The running total uses `var` because it changes. Here `score += bonus` means `score = score + bonus`.
+
+You can also declare `var count: int` and assign a value later. Every [branch](./03logic-statements) that reaches a read must have supplied a value first. The declaration `var count` alone gives the compiler too little information to infer a type.
+
+## Assignment and copies
+
+Ordinary assignment copies a value. This also applies to a record with several fields. Here `lives` is a field and the dot selects it for reading or writing.
+
+```mcfpp
+@Run
+func main() {
+    const defaults = { lives: 3 }
+    var player = defaults
+    player.lives -= 1
+    print(player.lives)
+    print(defaults.lives)
+}
+```
+
+The output is `2` followed by `3`. The `const` on `defaults` protects its fields and indexed elements. `player` has its own copy. A field declared constant by a [data template](../09template/01define-and-instantiate) stays constant even in a copy.
+
+## Other declarations and types
+
+::: details Type aliases and runtime storage
 
 ```mcfpp
 typealias int as Points
@@ -17,39 +81,27 @@ func main() {
 }
 ```
 
-`Points` is an alias for `int`. `bonus` infers `int`. Lives rise from 3 to 5, within the limit of 10, so this prints `5`. `external` requests runtime storage. To share a named scoreboard with vanilla commands, use [`ScoreRef`](./06references).
+`typealias int as Points` gives `int` another name. The value of `lives` rises from `3` to `5`. It stays within the limit, so `score` receives `5`.
 
-## Choose a type
+The compiler can evaluate some variable operations while building the pack. `external` requires actual reads and writes at runtime. Use [`ScoreRef`](./06references) to work with a specific holder and objective.
 
-| Value | Type | Example |
+:::
+
+::: details Game data, collections and function types
+
+| Use | Type | Example |
 | --- | --- | --- |
-| Whole numbers, decimals, conditions | `int` · `float` · `bool` | `42` · `1.5f` · `true` |
-| Native NBT numbers | `byte` · `short` · `long` · `double` | `1b` · `2s` · `3L` · `4.5d` |
-| Plain strings, chat components | `string` · `text` | `"hello"` · [`Text.of("hello")`](/en/api/stdlib/text) |
-| Ordered or keyed data | `list<int>` · `dict<int>` · `map<int>` | `[1, 2]` · `{ red: 1 }` · [Map](../08nbt/04map) |
-| Records and raw tags | `{ x: int }` · `nbt` | `{ x: 3 }` |
+| NBT numbers | `byte` · `short` · `long` · `double` | `1b` · `2s` · `3L` · `4.5d` |
+| Chat components | `text` | [`Text.of("hello")`](/en/api/stdlib/text) |
+| Ordered or keyed data | `list<int>` · `dict<int>` · `map<int>` | [Lists](../08nbt/02list) · [Dictionaries](../08nbt/03dict) · [Maps](../08nbt/04map) |
+| Structures and raw tags | `{ x: int }` · `nbt` | `{ x: 3 }` |
 | Targets and positions | `selector` · `entity` · `pos3` | `@a` · `entityByName("Alex")` · `~ ~1 ~` |
-| Displacement | `ivec3` · `fvec3` | [`ivec3(1, 0, 0)`](../minecraft/vectors) |
-| Optional number | `int?` | [`var delay: int? = null`](../advanced/nullable) |
-| Behavior | `(int) -> int` | [`{ it * 2 }`](../04function/05lambda) |
+| Displacements | `ivec3` · `fvec3` | [`ivec3(1, 0, 0)`](../minecraft/vectors) |
+| Optional numbers | `int?` | [`var delay: int? = null`](../advanced/nullable) |
+| Callable values | `(int) -> int` | [`{ it * 2 }`](../04function/05lambda) |
 
-An `int` promotes to `float`. Use [conversion functions such as `toInt`](../advanced/conversions) for decimals or NBT shorts before integer arithmetic. `as` selects an access view. Use [`data`](../09template/01define-and-instantiate) for a named record.
+An `int` can widen to `float`. To get an integer from a decimal or use a `short` in arithmetic, see [conversion functions such as `toInt`](../advanced/conversions). Use `as` to select a type view.
 
-## Initialize and copy values
+`object` is a common supertype and exposes its declared members. With `any`, operations on the actual type are available when that type is unambiguous. Otherwise choose a view explicitly. `nbt` represents a raw tag. For a known set of possible records, see [unions and guards](../advanced/guards).
 
-```mcfpp
-@Run
-func main() {
-    const defaults = { lives: 3 }
-    var player = defaults
-    player.lives -= 1
-    print(player.lives)
-    print(defaults.lives)
-}
-```
-
-Expect `2` and `3`. Ordinary assignment copies values. `const` requires a complete initializer known at compile time and protects fields and indices. Copying into an independent `var` allows ordinary field writes. Constant fields declared by the template stay protected.
-
-`var count` has neither a type nor an initializer. Use `var count = 0` or declare `var count: int` and assign it on every reachable path before reading. For an intentionally missing value declare `var count: int?`.
-
-`object` exposes only the members of the common supertype. `any` allows operations on a uniquely known underlying type. For an unknown source, select an explicit view. `nbt` represents raw tags. Use [unions and guards](../advanced/guards) for a finite set of shapes.
+:::

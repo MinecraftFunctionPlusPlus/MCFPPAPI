@@ -1,5 +1,9 @@
 # Export a library and submit it for review
 
+::: tip When to read this
+To install a datapack in a world, you only need the [build output](../01project/04build-and-ir). Library coordinates, versions and review matter when other projects need to import your functions and types.
+:::
+
 Share a reward function with another project. `mcfpp build` exports functions, types and resources. `mcfpp submit --dry-run` prepares a local review package. Replace the example group and package with your own.
 
 ## Define the library and its version

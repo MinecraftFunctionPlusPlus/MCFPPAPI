@@ -1,5 +1,9 @@
 # Function optimization and profiling
 
+::: tip When to read this
+A regular build applies optimizations automatically. These settings help when comparing generated commands or investigating work repeated on every tick. [Build output and IR](./04build-and-ir) explains the files used here.
+:::
+
 To find out why a handwritten function disappeared or a command stayed, compare [build records](./04build-and-ir) from the same project. These commands work with 0.2.0.
 
 ```sh

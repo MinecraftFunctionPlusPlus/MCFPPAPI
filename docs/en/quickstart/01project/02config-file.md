@@ -4,6 +4,10 @@ lastUpdated: true
 
 # Project configuration
 
+::: tip Using the defaults
+A new project can build with its defaults. If you only need a different Minecraft version, look for `version` below. The path settings become useful when you organize source and resources into separate directories.
+:::
+
 Use `mcfpp.toml` in the project root. The CLI searches parent directories for this file. Use `--project` to select a project explicitly.
 
 ## A complete configuration

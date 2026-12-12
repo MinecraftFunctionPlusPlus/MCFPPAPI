@@ -1,6 +1,10 @@
 # Score operations and NBT views
 
-[References](../02base/06references) hold addresses in the game. `var saved = current` copies an address. `saved.set(3)` writes a value there. Run each entry below as a separate exercise.
+::: tip When to read this
+[Address references](../02base/06references) covers reading and writing a single value. This page is useful when combining scores or repeatedly accessing the same group of NBT fields.
+:::
+
+An address records where data lives. After `var saved = current`, both variables point to the same location. Calling `saved.set(3)` changes the value stored there.
 
 ## Cap a reward
 

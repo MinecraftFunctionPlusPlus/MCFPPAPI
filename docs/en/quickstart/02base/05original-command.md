@@ -14,11 +14,13 @@ func main() {
 }
 ```
 
-Use one line for each native command. Quotes, JSON, and NBT keep their Minecraft command meaning.
+When a player calls this function, it broadcasts `Hello from MCFPP` and gives the player one stone. The selector `@s` refers to the executor, which depends on the [execution context](../minecraft/entities).
+
+Use one line for each native command. Quotes, JSON and NBT keep their Minecraft command meaning.
 
 ## Insert a value
 
-`${expression}` inserts an expression result into the command. This example places a gold block below the executor:
+Use `${expression}` to insert a value into a command. This is called **interpolation**.
 
 ```mcfpp
 @Run
@@ -28,7 +30,11 @@ func main() {
 }
 ```
 
-Known values can appear directly in commands. Runtime values depend on the target version and command interface. Use standard library functions when you need typed arguments or a command result.
+The compiler knows `block` at build time, so it emits `setblock ~ ~-1 ~ minecraft:gold_block`. The coordinates `~ ~-1 ~` specify one block below the execution position. At a player's position, this replaces the block under their feet with gold.
+
+::: details Interpolation and Minecraft function macros
+The compiler can write known values directly into commands. Runtime values may use Minecraft function macros, depending on the target version and command interface. [Standard commands](../minecraft/commands) provide typed arguments and command results.
+:::
 
 ## Reuse commands through a function
 
@@ -45,7 +51,7 @@ func main() {
 }
 ```
 
-See [MNI command generation](../11mni/05access) to compose commands with Java.
+Each call to `announce()` broadcasts `Ready`. To generate commands in Kotlin, see [MNI command generation](../11mni/05access).
 
 ## Line breaks and division
 

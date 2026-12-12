@@ -4,6 +4,10 @@ lastUpdated: true
 
 # MNI: create a Kotlin project
 
+::: tip When to read this
+MCFPP functions and [vanilla commands](../02base/05original-command) are sufficient for a regular datapack. MNI is useful when you want your own Kotlin code to run during a build. The examples assume familiarity with Kotlin functions and objects.
+:::
+
 MNI executes host Kotlin during compilation and generates a datapack for Minecraft. The default project uses the structured macro API to make `answer()` return `42`.
 
 ## Create and build

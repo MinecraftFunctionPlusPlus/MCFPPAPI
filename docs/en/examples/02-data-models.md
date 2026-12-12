@@ -12,9 +12,18 @@ data Marker: Position, Named {
 }
 ```
 
-## Try it
+## Why the output contains two sevens
 
-`Marker.new(3, 4, "spawn")` satisfies `label`’s `{ name: string }` parameter. The sum of its coordinates goes into a `Box<int>`. `main` prints `spawn`, `7`, `7`, `0`. The last two calls show how `?: 7` handles an omitted `amount` and an explicit zero.
+`Marker.new(3, 4, "spawn")` creates a named position. The `label` function only requires a `name: string` field, so it can read and return `spawn`.
+
+| Output from `main` | Origin |
+| --- | --- |
+| `spawn` | Name of the marker |
+| `7` | The sum of the coordinates, `3 + 4`, stored in a `Box<int>` |
+| `7` | The default from `?: 7` when `amount` is missing |
+| `0` | The explicit value of `amount` |
+
+The last two lines show how [nullable values](../quickstart/advanced/nullable) distinguish a missing field from a field containing zero.
 
 The in-game entry point is `/function showcase.models:main`.
 

@@ -95,4 +95,6 @@ mcfpp doc --format both --include-dependencies --output api
 
 `doc` 检查声明、类型、注解和继承。未完成的函数体实现可以稍后补齐，语法或声明错误会停止导出并保留上次成功的文档。用 `mcfpp build` 验证实现。
 
-第一条命令默认生成 `build/docs/index.html` 和 `build/docs/docs.json`。打开 HTML 即可离线浏览和搜索。`--include-private` 加入私有声明，相对 `--output` 路径从工程根目录计算。用 `/// @param` 和 `/// @return` 记录接口约定，IDE 悬停与导出文档会读取同一份注释。[工程 11](../../examples/11-editor-tour) 提供跨文件导航练习。
+第一条命令默认生成 `build/docs/index.html` 和 `build/docs/docs.json`。打开 HTML 即可离线浏览和搜索。`--include-private` 会加入私有声明。`--output` 指定的相对路径从工程根目录计算。
+
+`/// @param` 和 `/// @return` 记录函数接收什么、返回什么。IDE 的悬停提示和导出文档会读取同一份注释。[示例 11](../../examples/11-editor-tour) 展示了从其他文件调用函数时如何找到这些说明。

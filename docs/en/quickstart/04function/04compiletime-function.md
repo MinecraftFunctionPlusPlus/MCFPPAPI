@@ -1,5 +1,9 @@
 # Compile time functions and enum values
 
+::: tip When to read this
+This page uses [enums](../advanced/enums). You can skip it when the members have simple fixed values. A `const func` helps when several members use the same calculation.
+:::
+
 An enum binding can use a `const func` to compute a fixed value. Here the compiler converts tiers into points when defining the enum. At runtime you select a member.
 
 ```mcfpp

@@ -1,6 +1,6 @@
 # 03 · Calculate rewards with collection callbacks
 
-Start with `[1, 2]` in `main`. The filter keeps the even number `2`. The mapping callback captures `multiplier` from the enclosing function and produces `[10]`. The fold starts at `0` and passes the running total and the next element to its two-parameter callback.
+Only even scores earn coins, at five coins per point. `rewardTotal` selects the eligible scores, converts them to coins and adds the amounts. The code in braces after `filter`, `map` and `fold` supplies a [callback](../quickstart/advanced/collections) that tells the list how to process its elements.
 
 ```mcfpp
 func rewardTotal(values: list<int>): int {
@@ -10,13 +10,25 @@ func rewardTotal(values: list<int>): int {
 }
 ```
 
+## From a list of scores to a total
+
+`main` passes in `[1, 2]`. In the first two callbacks, `it` refers to the current element.
+
+| Operation | Calculation | Result |
+| --- | --- | --- |
+| `filter` | Only `2` has a remainder of zero when divided by 2 | `[2]` |
+| `map` | Multiply `2` by `multiplier`, which is `5` in the enclosing function | `[10]` |
+| `fold` | Add the current `value` to `total`, which starts at `0` | `10` |
+
+This is the result checked by `filteredRewards`. With input `[1, 3]`, no score passes the filter. The callback in `fold` never runs, so the result is the initial value, `0`.
+
+Another test, `doubledTotal`, doubles both elements to get `[2, 4]`. Their sum is `6`.
+
 ## Working with a known string
 
 The last line printed by `main` is `mcfpp`. In `const label = "  MCFPP  ".trim().lowercase()`, the first call trims the spaces and the second lowercases ASCII letters. Both operations require compile-time input. For runtime strings, operations such as `length()`, `substring` and equality also accept dynamic values.
 
-## Try it
-
-Run `filteredRewards` to check the total of `10`. Compare it with `doubledTotal`, which doubles both elements and sums them to `6`. Try `[1, 3]` as the reward input. The filter leaves no elements, so the expected result becomes the initial accumulator, `0`.
+## Entry point and source
 
 The in-game entry point is `/function showcase.collections:main`.
 

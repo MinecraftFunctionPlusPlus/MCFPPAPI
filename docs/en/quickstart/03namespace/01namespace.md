@@ -25,12 +25,13 @@ Place `namespace` at the start of the file:
 ```mcfpp
 namespace demo.rewards
 
+@Run
 func grant() {
     /give @s minecraft:stone 1
 }
 ```
 
-The game function is `demo.rewards:grant`.
+The `namespace` declaration places the file's functions in `demo.rewards`. Since `grant` has `@Run`, a player can call it with `/function demo.rewards:grant`.
 
 ## Import another file
 

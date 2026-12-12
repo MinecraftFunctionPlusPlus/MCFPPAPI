@@ -4,7 +4,11 @@ lastUpdated: true
 
 # 实体与执行上下文
 
-用选择器、玩家名称或 UUID 来指定要操作的实体。要生成实体并记录它自己的数据，见[实体模板](./entity-templates)。
+同一条命令由谁执行、在哪里执行，会直接影响结果。比如 `/give @s minecraft:stone 1` 取决于执行者是谁，`/setblock ~ ~-1 ~ minecraft:gold_block` 取决于执行位置。这些随调用而来的信息叫作**执行上下文**。
+
+## 选择目标
+
+选择器 `@a` 表示所有玩家，`@s` 表示当前执行者。也可以用玩家名称或 UUID 指定某个实体。要生成实体并记录它自己的数据，见[实体模板](./entity-templates)。
 
 ```mcfpp api=mcfpp-reference
 @Run
@@ -16,7 +20,9 @@ func main() {
 }
 ```
 
-`entityByName` 接收玩家名称。`entityByUUID` 接收五段十六进制 UUID。目标在使用时解析，因此 `@s` 表示当时的执行者。
+这里 `tp` 使用 `players`，所以会把所有玩家传送到 `0 80 0`。`alex` 和 `known` 展示另外两种指定方式，分别使用玩家名称和五段十六进制的 UUID。程序在使用目标时才查找实体。
+
+下面两种方法都对选中的每个目标调用一次[回调](../04function/05lambda)。它们的区别在于改变了哪一部分上下文。
 
 ## 在每个目标的位置执行
 

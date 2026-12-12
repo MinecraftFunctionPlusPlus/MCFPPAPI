@@ -1,6 +1,6 @@
 # 01 · 范围、递归与浮点数
 
-先预测 `sumTo(5)` 的结果。`1..limit` 包含右端点，循环把 1、2、3、4、5 依次加到局部变量。`factorial` 则把每一步留在自己的调用帧中，到参数为 1 时开始返回。
+`sumTo(5)` 计算从 1 到 5 的和。`1..limit` 包含两端，所以 `value` 会依次取到 1、2、3、4 和 5。每轮循环都把当前的 `value` 加到同一个变量 `total` 上。
 
 ```mcfpp
 func sumTo(limit: int): int {
@@ -12,9 +12,26 @@ func sumTo(limit: int): int {
 }
 ```
 
-## 动手验证
+## 三行输出从哪里来
 
-运行 `main`，依次看到 `sum=15`、`factorial=120`、`2.5`。最后一项来自 26.3 分支的 `half(5.0)`。再比较测试里的 `award(10)` 和 `award(10, 7)`，省略第二个参数时取默认值 5。
+循环开始前 `total` 为 `0`。五次累加后，它依次变为 `1`、`3`、`6`、`10`、`15`。这就是 `main` 打印的第一行 `sum=15`。
+
+第二行 `factorial=120` 来自递归。递归指函数在自己的函数体里调用自己。
+
+```mcfpp
+func factorial(value: int): int {
+    if (value <= 1) { return 1 }
+    return value * factorial(value - 1)
+}
+```
+
+`factorial(5)` 要等 `factorial(4)` 返回后才能做乘法。每次调用都把参数减一，直到 `factorial(1)` 直接返回 `1`。各层再依次乘上 `2`、`3`、`4`、`5`，最后得到 `120`。
+
+第三行 `2.5` 来自 `half(5.0)`。目标版本为 26.3 时，函数用浮点数除法把 `5.0` 除以 `2.0`。
+
+## 省略奖励参数时的默认值
+
+测试中的 `award(base: int, bonus: int = 5)` 把两个参数相加。`award(10)` 使用默认奖励 `5`，得到 `15`。`award(10, 7)` 指定了奖励，得到 `17`。
 
 游戏入口为 `/function showcase.basics:main`。
 

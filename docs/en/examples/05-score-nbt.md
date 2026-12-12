@@ -14,7 +14,7 @@
     if (!present) { print("missing is different from zero") }
 ```
 
-## Try it
+## Values after the write
 
 `addressCopiesKeepTheirTarget` checks a score of `11`, `first` equal to `21`, and `second` still equal to `99`. Reading the missing path skips the `tryRead` callback and returns `false`. An existing path holding zero still calls the callback.
 

@@ -1,8 +1,12 @@
 # Nullable variables, parameters and fields
 
-Use `mcfpp build` in a project targeting Minecraft 26.3. Run each example with a `main` function separately. For missing output, see [troubleshooting](../01project/05troubleshooting#run-info).
+::: tip On a first read
+To supply a default, start with `?` and `?:`. The final section uses [function values](../04function/05lambda) and can wait until you need optional callbacks.
+:::
 
-A missing reward and a reward of zero mean different things. `int?` can hold an integer or be absent. Zero, `false`, empty strings and empty lists are present values.
+Suppose a task awards a default of 7 points when an amount is missing. A task that explicitly awards zero should still give zero. The distinction is between **a missing value** and **a value of zero**.
+
+The `?` in `int?` allows the value to be missing. The expression `amount ?: 7` uses `amount` when present and `7` only when absent. Likewise, `false`, an empty string and an empty list are all present values.
 
 ## Supply a fallback
 
@@ -26,7 +30,11 @@ func main() {
 }
 ```
 
-The output is `7`, `0`, `0`, `7`. `gift?.amount` skips the read when the object is absent. `?:` evaluates its right side only when the left side is missing. Resolve a safe access with `?:` before using its result as an ordinary argument. `points` accepts a nullable parameter. The default `= null` also lets callers omit the argument.
+The first two calls use **safe access** through `gift?.amount`. At first `gift` is absent, so the field read is skipped and the default `7` is used. The second call reads an amount of `0` and prints it. The right side of `?:` runs only when the left side is missing.
+
+The next two calls show what each part of the parameter declaration means. The type `int?` allows a missing value. The default `= null` lets callers omit the argument. Thus `points(0)` returns `0` and `points()` returns `7`.
+
+For a function that expects an ordinary `int`, use `?:` to supply a definite value before passing the argument, as in the calls to `print` above.
 
 ## Update an existing record
 

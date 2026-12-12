@@ -14,9 +14,11 @@
     if (!present) { print("missing is different from zero") }
 ```
 
-## 动手验证
+## 写入后各个地址的值
 
-`addressCopiesKeepTheirTarget` 检查计分板为 `11`、`first` 为 `21`、`second` 仍为 `99`。读取缺失的 `missing` 时，`tryRead` 跳过回调并返回 `false`；已有路径即使存着 `0`，也会进入回调。
+`addressCopiesKeepTheirTarget` 检查三处结果。计分板在 `increment` 之后为 `11`。`saved` 写入的 `first` 变为 `21`，`current` 现在指向的 `second` 仍为 `99`。
+
+读取时，`tryRead` 关心的是路径是否存在。路径 `missing` 不存在时，它会跳过回调并返回 `false`。已有路径即使存着 `0`，也会进入回调。
 
 游戏入口为 `/function showcase.references:main`。
 

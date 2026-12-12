@@ -1,8 +1,10 @@
 # Display entities and scheduling
 
-## Lower a stone over one second
+Display entities show an item, block or text in the world. Their position is the origin for the model, which can move relative to that point. **Scheduling** determines which game tick runs the next update.
 
-Run `main` in a 26.3 project. The first call creates an item display holding a stone. Subsequent calls find the same entity and replay the movement. Use an empty world for this example with a fixed UUID.
+## Changing the height of an item display
+
+This 26.3 example uses a fixed UUID to identify a single stone. The first call to `main` creates an item display holding that stone. Subsequent calls find the same entity and replay the movement.
 
 ```mcfpp api=mcfpp-reference
 @Run

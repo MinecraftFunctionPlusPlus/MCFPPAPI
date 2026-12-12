@@ -4,6 +4,10 @@ lastUpdated: true
 
 # MNI macros: generate code with Kotlin
 
+::: tip When to read this
+A function signature is enough to use a standard library call. This page shows how library authors turn a call into a piece of generated code. It uses the layout of a [Kotlin MNI project](../11mni/01mni-framework).
+:::
+
 An MNI macro runs Kotlin during compilation and constructs typed code for the MCFPP/Minecraft runtime. APIs, the DSL, examples, and project templates prioritize Kotlin. Java can call the emitted JVM methods.
 
 ## Create a project

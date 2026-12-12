@@ -1,32 +1,61 @@
-# Your first datapack
+# Build and run a datapack
 
-Build a datapack named `hello` and run `/function hello:main` to display a chat message. Create the project once with the CLI or an editor, then open its entry point.
+An MCFPP project contains source code, configuration and build output. In a project named `hello`, three paths account for most of the work.
 
-## Install the CLI and create a project
+| Path | Purpose |
+| --- | --- |
+| `src/main/mcfpp/main.mcfpp` | The initial source file |
+| `mcfpp.toml` | Settings such as the project name and Minecraft version |
+| `build/hello/` | The generated datapack to install in a world |
 
-Install JDK 25 and download [MCFPP 0.2.0](https://github.com/MinecraftFunctionPlusPlus/MCFPP/releases/tag/v0.2.0). Choose `mcfpp-0.2.0.zip` on Windows or `mcfpp-0.2.0.tar.xz` on Linux and macOS. Extract the entire archive, keeping `bin` next to `lib`. Set `JAVA_HOME` to your JDK directory, add both `bin` directories to `PATH` and reopen the terminal.
+## Installation and build
+
+MCFPP 0.2.0 uses JDK 25. You can create a project from the command line or an editor.
+
+### Command line
+
+[Download MCFPP 0.2.0](https://github.com/MinecraftFunctionPlusPlus/MCFPP/releases/tag/v0.2.0). Choose `mcfpp-0.2.0.zip` on Windows or `mcfpp-0.2.0.tar.xz` on Linux and macOS. Extract the archive with `bin` and `lib` side by side.
+
+Set `JAVA_HOME` to the JDK directory and add both the JDK and MCFPP `bin` directories to `PATH`. Reopen the terminal to check the installation.
 
 ```sh
 java -version
 mcfpp --version
+```
+
+With Java 25 and `MCFPP 0.2.0 (toolchain java25-v1)` available, these commands create the project, enter its directory and build the pack.
+
+```sh
 mcfpp init hello
 cd hello
 mcfpp build
 ```
 
-The second command should print `MCFPP 0.2.0 (toolchain java25-v1)`. If you downloaded the standalone JAR, replace `mcfpp` with `java --sun-misc-unsafe-memory-access=allow -jar /path/to/MCFPP-0.2.0.jar`. New projects target Minecraft Java 26.3. For another version, first [set the target in `mcfpp.toml`](../minecraft-versions).
+`mcfpp init` creates the project once. For later changes, run `mcfpp build` in the project directory.
 
-## Create a project in an editor
+::: details Using a standalone JAR
 
-**IntelliJ IDEA**　Install the [MCFPP plugin](https://github.com/Alumopper/mcfpp-language-support/releases/tag/v0.7.0). Choose **File → New → Project → MCFPP**, enter `hello`, pick a folder and select JDK 25. After synchronization, choose **MCFPP → Build**. For Kotlin extensions choose [MCFPP MNI](../11mni/01mni-framework).
+Replace the initial `mcfpp` in each command with `java --sun-misc-unsafe-memory-access=allow -jar /path/to/MCFPP-0.2.0.jar`, using the path to your file.
+
+:::
+
+::: details Creating a project in IntelliJ IDEA
+
+Install the [MCFPP plugin](https://github.com/Alumopper/mcfpp-language-support/releases/tag/v0.7.0). Choose **MCFPP** in **File → New → Project**, enter `hello`, choose a location and select JDK 25. After synchronization, choose **MCFPP → Build**. The `MCFPP MNI` option is for [Kotlin extensions](../11mni/01mni-framework).
 
 
-**VS Code**　Install the [MCFPP extension](https://marketplace.visualstudio.com/items?itemName=MangoFanFanw.mcfpp) and run **MCFPP: New Project** from the Command Palette. After synchronization, choose **Build** in **MCFPP Projects → Tasks**. For an existing project, open the folder containing `mcfpp.toml`.
+:::
+
+::: details Creating a project in VS Code
+
+Install the [MCFPP extension](https://marketplace.visualstudio.com/items?itemName=MangoFanFanw.mcfpp) and run **MCFPP: New Project** in the Command Palette. After synchronization, choose **Build** in **MCFPP Projects → Tasks**. For an existing project, open the folder containing `mcfpp.toml`.
 
 
-## Read the generated entry point
+:::
 
-Open `src/main/mcfpp/main.mcfpp`.
+## The entry point in the source
+
+A new project includes this definition in `main.mcfpp`.
 
 ```mcfpp
 @Run
@@ -35,21 +64,34 @@ func main() {
 }
 ```
 
-`@Run` marks an entry point you can call manually. `func` declares the function and the empty parentheses mean it takes no arguments. `print` sends the message to chat. Hover over the function name here to read its API card. Use [`@Load`](../02base/04top-statements) for code that runs when the pack loads.
+`func main()` defines a function named `main`. The empty parentheses mean that callers supply no arguments. In its body, `print` sends the quoted text to chat.
 
-| Path | What goes here |
+`@Run` makes the entry available through `/function`. The initial file and function share the name `main` by convention. [`@Load`](../02base/04top-statements) marks a function to run when the pack loads.
+
+## Running in a world
+
+The default target is Minecraft Java 26.3. For another game version, [set the target](../minecraft-versions) before rebuilding.
+
+Copy the entire `build/hello/` directory into the world's `datapacks/` folder. The pack metadata should now be at `datapacks/hello/pack.mcmeta`.
+
+```text
+/reload
+/function hello:main
+```
+
+The first game command reloads the datapacks. The second calls `main` in the project's default [namespace](../03namespace/01namespace), `hello`. Chat displays `Hello MCFPP!`.
+
+**If chat still shows an old message**, the world may still have the previous copy of the pack. After rebuilding, update that copy and run `/reload`. For missing functions, see [troubleshooting](./05troubleshooting).
+
+::: details Other project files
+
+| Path | Purpose |
 | --- | --- |
-| `mcfpp.toml` | Target, default namespace and directories |
-| `mcfpp-packages.json` | Library and JVM dependencies |
-| `src/main/mcfpp/` | Production code |
-| `src/main/resources/data/` · `assets/` | Vanilla data and client assets |
-| `src/test/mcfpp/` | Tests for the sandbox |
-| `.mcfpp/` · `build/` | Tool cache and build output |
+| `mcfpp-packages.json` | MCFPP libraries and JVM dependencies |
+| `src/main/resources/data/` · `src/main/resources/assets/` | Vanilla data and client assets |
+| `src/test/mcfpp/` | Tests that run in the sandbox |
+| `.mcfpp/` | Tool cache |
 
-## Run it in a world
+:::
 
-1. Copy `build/hello/` into the world's `datapacks/` directory. Check that `datapacks/hello/pack.mcmeta` exists.
-2. Run `/reload` and then `/function hello:main` in game. `hello` comes from the default namespace and `main` from the function name.
-3. After seeing `Hello MCFPP!`, replace the body with `print(6 * 7)`. Rebuild, refresh the pack in the world and repeat step 2. Expect `42`.
-
-You can also run the function in Datapack Sandbox from the [editor](./03idea) or inspect commands in the [REPL](./cli). If the entry is missing, check the [build output](./04build-and-ir) and [troubleshooting guide](./05troubleshooting).
+The [editor](./03idea) can also run functions in Datapack Sandbox. See [Command line and REPL](./cli) for inspecting the generated commands.

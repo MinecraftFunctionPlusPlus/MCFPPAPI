@@ -95,4 +95,6 @@ By default the export includes public declarations and `protected` members of th
 
 `doc` checks declarations, types, annotations and inheritance. Unfinished function implementations can wait. Syntax and declaration errors stop the export and preserve the last successful output. Use `mcfpp build` to check the implementation.
 
-The first command writes `build/docs/index.html` and `build/docs/docs.json` by default. Open the HTML to browse and search offline. `--include-private` includes private declarations and a relative `--output` path starts at the project root. Document your contract with `/// @param` and `/// @return`. Both IDE hovers and exported docs use these comments. Practise cross-file navigation in [example 11](../../examples/11-editor-tour).
+The first command writes `build/docs/index.html` and `build/docs/docs.json` by default. Open the HTML to browse and search offline. `--include-private` includes private declarations. Relative paths passed to `--output` start at the project root.
+
+`/// @param` and `/// @return` document what a function accepts and returns. Both IDE hovers and exported docs use these comments. [Example 11](../../examples/11-editor-tour) shows how to find them from a call in another file.

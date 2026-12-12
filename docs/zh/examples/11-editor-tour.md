@@ -17,9 +17,11 @@ func main() {
 }
 ```
 
-## 动手验证
+## 从调用找到定义
 
-在 IDEA 里从 `reward(mission)` 跳到声明，查看文档中的 `@param` 与 `@return`，再对 `Task` 执行 **Find Usages** 查找跨文件引用。试着对 `reward` 使用 **Rename** 并查看预览。运行 `crossFileResolution` 时，基础积分 `15` 应得到奖励 `30`。
+`mission` 使用的是 `Task` 的别名，所以它可以直接作为 `reward` 的参数。`crossFileResolution` 中的任务有 `15` 点基础积分，`reward` 翻倍后得到 `30`。
+
+在 IDEA 中，从 `reward(mission)` 跳转到声明可以读到函数的 `@param` 和 `@return` 说明。**Find Usages** 列出其他文件里使用 `Task` 的位置。对 `reward` 使用 **Rename** 时，预览会列出随函数名一起变化的引用。
 
 游戏入口为 `/function showcase.editor:main`。
 

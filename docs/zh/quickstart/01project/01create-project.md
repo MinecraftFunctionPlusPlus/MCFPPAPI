@@ -1,34 +1,63 @@
-# 第一个数据包
+# 创建与运行数据包
 
-这个练习会生成一个叫 `hello` 的数据包。执行 `/function hello:main`，聊天栏会显示一条消息。先用命令行或编辑器创建一次工程，再看入口代码。
+一个 MCFPP 工程包含源码、配置和构建产物。以名为 `hello` 的工程为例，通常会用到三个位置。
 
-## 安装并创建工程
+| 路径 | 用途 |
+| --- | --- |
+| `src/main/mcfpp/main.mcfpp` | 新工程的第一个源文件 |
+| `mcfpp.toml` | 工程名称和 Minecraft 目标版本等设置 |
+| `build/hello/` | 构建后可安装到世界中的数据包 |
 
-安装 JDK 25，下载 [MCFPP 0.2.0](https://github.com/MinecraftFunctionPlusPlus/MCFPP/releases/tag/v0.2.0)。Windows 选 `mcfpp-0.2.0.zip`，Linux 和 macOS 选 `mcfpp-0.2.0.tar.xz`。完整解压，保持 `bin` 和 `lib` 并列。将 `JAVA_HOME` 指向 JDK 目录，将 JDK 和发行包各自的 `bin` 加入 `PATH`，重新打开终端。
+## 安装与构建
+
+MCFPP 0.2.0 使用 JDK 25。命令行和编辑器都可以创建工程，任选一种方式即可。
+
+### 命令行
+
+[下载 MCFPP 0.2.0](https://github.com/MinecraftFunctionPlusPlus/MCFPP/releases/tag/v0.2.0)。Windows 使用 `mcfpp-0.2.0.zip`，Linux 和 macOS 使用 `mcfpp-0.2.0.tar.xz`。完整解压后，`bin` 和 `lib` 应位于同一目录。
+
+将 `JAVA_HOME` 设为 JDK 目录，把 JDK 与 MCFPP 各自的 `bin` 加入 `PATH`。重新打开终端后，可以用以下命令检查安装。
 
 ```sh
 java -version
 mcfpp --version
+```
+
+当终端显示 Java 25 和 `MCFPP 0.2.0 (toolchain java25-v1)` 时，下面三行命令会创建工程目录、进入目录并构建数据包。
+
+```sh
 mcfpp init hello
 cd hello
 mcfpp build
 ```
 
-第二条命令应显示 `MCFPP 0.2.0 (toolchain java25-v1)`。只有单独的 JAR 时，用 `java --sun-misc-unsafe-memory-access=allow -jar /path/to/MCFPP-0.2.0.jar` 替换命令中的 `mcfpp`。新工程默认面向 Minecraft Java 26.3。其他版本请先修改 [`mcfpp.toml` 的目标版本](../minecraft-versions)。
+`mcfpp init` 只在创建工程时使用。以后修改源码，在工程目录中运行 `mcfpp build` 即可。
 
-## 从编辑器创建
+::: details 只有单独的 JAR 时如何调用
 
-**IntelliJ IDEA**　安装 [MCFPP 插件](https://github.com/Alumopper/mcfpp-language-support/releases/tag/v0.7.0)，选择 **File → New → Project → MCFPP**，填写 `hello` 和目录，选择 JDK 25。同步后选择 **MCFPP → Build**。编写 Kotlin 扩展时选 [MCFPP MNI](../09mni/01mni-framework)。
+只有 JAR 时，用 `java --sun-misc-unsafe-memory-access=allow -jar /path/to/MCFPP-0.2.0.jar` 替换命令开头的 `mcfpp`，其中路径指向下载的文件。
+
+:::
+
+::: details 在 IntelliJ IDEA 中创建工程
+
+安装 [MCFPP 插件](https://github.com/Alumopper/mcfpp-language-support/releases/tag/v0.7.0)，在 **File → New → Project** 中选择 **MCFPP**，填写名称 `hello` 和工程位置，选择 JDK 25。同步后通过 **MCFPP → Build** 构建。`MCFPP MNI` 选项用于[编写 Kotlin 扩展](../09mni/01mni-framework)。
 
 ![IDEA 工程向导](image-1.png)
 
-**VS Code**　安装 [MCFPP 扩展](https://marketplace.visualstudio.com/items?itemName=MangoFanFanw.mcfpp)，在命令面板执行 **MCFPP: New Project**。同步后在 **MCFPP Projects → Tasks** 中选择 **Build**。已有工程直接打开 `mcfpp.toml` 所在文件夹。
+:::
+
+::: details 在 VS Code 中创建工程
+
+安装 [MCFPP 扩展](https://marketplace.visualstudio.com/items?itemName=MangoFanFanw.mcfpp)，在命令面板执行 **MCFPP: New Project**。同步后在 **MCFPP Projects → Tasks** 中选择 **Build**。已有工程可以直接打开 `mcfpp.toml` 所在的文件夹。
 
 ![VS Code 创建工程](image-2.png)
 
-## 读懂生成的入口
+:::
 
-打开 `src/main/mcfpp/main.mcfpp`。
+## 源码中的入口
+
+新工程的 `main.mcfpp` 里有这样一段定义。
 
 ```mcfpp
 @Run
@@ -37,21 +66,34 @@ func main() {
 }
 ```
 
-`@Run` 标记可手动调用的入口。`func` 定义函数，空括号表示无需参数。`print` 把消息发到聊天栏。把鼠标放到函数名上可以查看本站的 API 说明。要随数据包加载执行，使用 [`@Load`](../02base/04top-statements)。
+`func main()` 定义了一个名为 `main` 的函数。空括号表示调用它时无需传入数据。函数体中的 `print` 将双引号里的文字发送到聊天栏。
 
-| 路径 | 在这里做什么 |
-| --- | --- |
-| `mcfpp.toml` | 指定目标版本、默认命名空间和目录 |
-| `mcfpp-packages.json` | 声明库和 JVM 依赖 |
-| `src/main/mcfpp/` | 正式源码 |
-| `src/main/resources/data/` · `assets/` | 原版数据和客户端资源 |
-| `src/test/mcfpp/` | 由沙盒执行的测试 |
-| `.mcfpp/` · `build/` | 工具缓存和构建产物 |
+`@Run` 让游戏可以通过 `/function` 调用这个入口。文件名和函数名都叫 `main` 是新工程的惯例。想在数据包加载时自动执行的代码可以使用 [`@Load`](../02base/04top-statements)。
 
 ## 在世界中运行
 
-1. 把含 `pack.mcmeta` 的 `build/hello/` 整个复制到存档的 `datapacks/` 下。应能找到 `datapacks/hello/pack.mcmeta`。
-2. 在游戏里执行 `/reload`，再执行 `/function hello:main`。`hello` 来自默认命名空间，`main` 来自函数名。
-3. 看到 `Hello MCFPP!` 后，将函数体换成 `print(6 * 7)`。重新构建、更新存档中的包并重复上一步，应看到 `42`。
+默认目标是 Minecraft Java 26.3。其他游戏版本需要先[配置目标版本](../minecraft-versions)并重新构建。
 
-也可以在 [编辑器](./03idea) 中用 Datapack Sandbox 运行，或用 [REPL](./cli) 查看生成的命令。找不到入口时对照[构建产物](./04build-and-ir)和[常见问题](./05troubleshooting)。
+将 `build/hello/` 整个目录复制到存档的 `datapacks/` 下。安装后的文件路径应为 `datapacks/hello/pack.mcmeta`。
+
+```text
+/reload
+/function hello:main
+```
+
+第一条游戏命令让世界重新加载数据包。第二条调用 `hello` 命名空间中的 `main`，聊天栏会显示 `Hello MCFPP!`。`hello` 是新工程的默认[命名空间](../03namespace/01namespace)。
+
+**修改后仍看到旧消息**，通常是因为世界加载的是之前复制的文件。重新构建后要更新存档中的副本，再执行 `/reload`。找不到函数时见[常见问题](./05troubleshooting)。
+
+::: details 工程里的其他目录
+
+| 路径 | 用途 |
+| --- | --- |
+| `mcfpp-packages.json` | MCFPP 库和 JVM 依赖 |
+| `src/main/resources/data/` · `src/main/resources/assets/` | 原版数据和客户端资源 |
+| `src/test/mcfpp/` | 在沙盒中运行的测试 |
+| `.mcfpp/` | 工具缓存 |
+
+:::
+
+[编辑器](./03idea)可以借助 Datapack Sandbox 运行函数。[命令行与 REPL](./cli)介绍如何查看生成的命令。

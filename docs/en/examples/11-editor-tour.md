@@ -17,9 +17,11 @@ func main() {
 }
 ```
 
-## Try it
+## Following a call to its definition
 
-In IDEA, go to the declaration from `reward(mission)` and inspect its `@param` and `@return` documentation. Use **Find Usages** on `Task` to see references across files. Try **Rename** on `reward` and inspect the preview. Run `crossFileResolution` to check that 15 base points produce a reward of 30.
+`mission` uses an alias for `Task`, so `reward` accepts it directly. The task in `crossFileResolution` has `15` base points. Doubling that value gives a reward of `30`.
+
+In IDEA, navigating from `reward(mission)` to its declaration reveals the `@param` and `@return` documentation. **Find Usages** lists references to `Task` across files. The **Rename** preview for `reward` shows which references would change with the function name.
 
 The in-game entry point is `/function showcase.editor:main`.
 

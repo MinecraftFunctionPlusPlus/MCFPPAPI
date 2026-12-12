@@ -25,12 +25,13 @@ lastUpdated: true
 ```mcfpp
 namespace demo.rewards
 
+@Run
 func grant() {
     /give @s minecraft:stone 1
 }
 ```
 
-对应游戏函数为 `demo.rewards:grant`。
+`namespace` 把这个文件中的函数放到 `demo.rewards` 下。因为 `grant` 标了 `@Run`，玩家可以用 `/function demo.rewards:grant` 调用它。
 
 ## 导入其他文件
 

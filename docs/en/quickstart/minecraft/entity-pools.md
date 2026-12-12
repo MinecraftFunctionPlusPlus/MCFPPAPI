@@ -1,5 +1,9 @@
 # Entity task pools
 
+::: tip When to read this
+For a single delayed action, [`schedule`](./displays) is enough. Pools help when many entities have independent timers that need to be found or cancelled separately.
+:::
+
 Give each participant its own countdown. Every registration creates a separate task, so one entity can have several running at once. Completing a task releases its slot and leaves the entity in the world. Use Minecraft Java **26.2 or 26.3**.
 
 ## Tag nearby zombies after 20 ticks

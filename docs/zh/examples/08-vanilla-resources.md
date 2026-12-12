@@ -12,9 +12,11 @@ func handleUse() {
 }
 ```
 
-## 动手验证
+## 望远镜的使用次数
 
-运行 `main` 初始化计分板，然后在游戏中使用望远镜。用 `/scoreboard players get #uses showcase_resources` 查看次数。安装构建生成的 `resources-resources` 资源包即可使用项目的中英文翻译。`vanillaCallbackInvokesMcfpp` 直接调用公开入口并检查次数为 `1`。
+`main` 初始化计分板。玩家使用望远镜触发进度时，游戏通过奖励函数把次数加一。`/scoreboard players get #uses showcase_resources` 可以读取当前次数。中英文消息来自构建生成的 `resources-resources` 资源包。
+
+测试 `vanillaCallbackInvokesMcfpp` 直接调用公开入口，检查第一次调用后次数为 `1`。游戏里的进度负责决定何时调用这个入口。
 
 游戏入口为 `/function showcase.resources:main`。
 

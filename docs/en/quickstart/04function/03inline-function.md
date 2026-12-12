@@ -4,6 +4,10 @@ lastUpdated: true
 
 # Inline functions
 
+::: tip When to read this
+An [ordinary function](./01define-and-call) is enough to reuse code. Inlining matters when you want to understand where commands appear in the generated `.mcfunction` files.
+:::
+
 Place `inline` before `func` to compile the function body at its call site.
 
 ```mcfpp

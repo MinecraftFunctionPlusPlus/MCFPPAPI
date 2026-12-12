@@ -18,15 +18,23 @@ func main() {
 }
 ```
 
-## Try it
+## How the generated loop adds the indices
 
-Sync the MNI dependencies and navigate from the `repeatFold` binding to its Kotlin implementation. Find `whileLoop` and `inline`. The generated pack prints `42` and `6` (`0 + 1 + 2 + 3`). Kotlin/JUnit checks the helper, while `verify.dps.json` runs the pack and checks both scoreboard results.
+`repeatFold(4, 0)` specifies four iterations with an initial total of `0`. At runtime the pack adds the current index to the total on each iteration. The indices are `0`, `1`, `2` and `3`, so `total` ends at `6`. The first line printed by `main` is the result of `answer()`, `42`. The second is `6`.
+
+After syncing MNI dependencies, IDEA can navigate from the `repeatFold` binding to its Kotlin implementation. There, `whileLoop` generates the loop and `inline` inserts the callback.
+
+::: details Testing the Kotlin code and the generated pack
+
+Kotlin/JUnit checks the helper. `verify.dps.json` runs the pack and checks both scoreboard results.
 
 From the example repository root, run both checks with the paths to your local JARs.
 
 ```sh
 node tools/verify.mjs --example 10 --mode test --compiler /path/to/MCFPP-0.2.0.jar --dsb /path/to/datapack-sandbox-cli.jar
 ```
+
+:::
 
 The in-game entry point is `/function showcase.mni:main`.
 

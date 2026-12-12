@@ -1,5 +1,9 @@
 # Source tests and test worlds
 
+::: tip World settings can wait
+Tests let you check a rule such as a reward cap every time the code changes. The examples assume [function arguments and results](../04function/01define-and-call). Test world settings matter when the outcome depends on player position, time or other world state.
+:::
+
 Use a test to specify a gameplay rule. The function below caps a reward at 20 points. Its tests cover the cap, an ordinary score and zero. Put both files in the same project.
 
 ## Define the rule

@@ -4,6 +4,10 @@ lastUpdated: true
 
 # Template processors: generate data methods
 
+::: tip When to read this
+For one type, you can write `func` directly inside a [data template](../09template/01define-and-instantiate). Template processors are useful for generating similar methods across many templates.
+:::
+
 After declaration completion, `TemplateProcessor` reads a `TemplateView` and returns new methods, internal functions, and permitted metadata. This processor generates a public instance method returning `42`:
 
 ```kotlin api=kotlin-mni

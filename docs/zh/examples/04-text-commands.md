@@ -19,9 +19,13 @@ func main() {
 
 各个文本方法的用法见[文本组件](../api/stdlib/text)。
 
-## 动手验证
+## 同一个分数的两种用途
 
-在游戏里点击奖励文本，输入框会填入 `/help`。`commandInterpolation` 测试读取 `#points` 并检查值为 `25`。把 `points` 改成 `24` 后重新构建，分数也变为 `24`，最后一条命令的 `matches 25` 条件不再成立。
+聊天栏中，`rewardLabel` 用 `points` 显示绿色的分数。点击这段文字会把建议命令 `/help` 填进输入框。
+
+计分板命令中的 `${points}` 把数值写到 `#points`。测试 `commandInterpolation` 读到的就是 `25`，最后一条命令也会广播 `text-command-demo`。
+
+这里 `matches 25` 是固定条件。假如 `points` 为 `24`，文本和计分板都会显示 `24`，广播就不会触发。
 
 游戏入口为 `/function showcase.text:main`。
 

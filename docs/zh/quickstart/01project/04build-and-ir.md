@@ -4,6 +4,10 @@ lastUpdated: true
 
 # 构建产物与 IR
 
+::: tip 初读只需看第一节
+只想安装数据包时，读到“查看数据包”一节就够了。IR 是编译器对程序的中间表示。需要追查某个函数为什么消失，或一条命令从哪里来时，再看后面的记录。
+:::
+
 ## 查看数据包
 
 运行 `mcfpp build` 后，输出位于 `targetPath` 指定的目录。以下配置使用 `name = "hello"` 和 `targetPath = "build"`：

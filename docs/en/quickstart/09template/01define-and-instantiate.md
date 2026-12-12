@@ -4,7 +4,24 @@ lastUpdated: true
 
 # Data templates
 
-`data` defines named fields, factories, and instance methods. It tells the compiler which members an NBT value contains.
+A reward often has both a label and an amount. Keeping them in one record lets a function accept a whole reward at once. The `data` keyword defines a type for the record and describes its **fields**.
+
+## Fields and values
+
+```mcfpp
+data Reward {
+    var amount: int
+    var label: string
+}
+```
+
+`Reward` names the type. Its fields are `amount`, which holds an integer, and `label`, which holds a string. The declaration describes the shape of a reward. Each reward needs its own values.
+
+For example, `var reward: Reward = { amount: 10, label: "Daily reward" }` creates one reward. Reading `reward.amount` gives `10` and `reward.label` gives `"Daily reward"`. The compiler checks the field names and types.
+
+## Factories and instance methods
+
+When several places create rewards, a function called `new` can assemble their fields. A function that creates and returns a new value is called a **factory**. The following complete definition also adds a method, `show`, for displaying a reward.
 
 ```mcfpp
 data Reward {
@@ -29,7 +46,13 @@ func main() {
 }
 ```
 
-`Reward.new(10, "Daily reward")` and `Reward(10, "Daily reward")` call the same factory. Every successful path through `new` explicitly returns a value with all required fields. `{ amount, label }` reads the two parameters of the same names. To migrate an ordinary data constructor that assigned to `this`, return those fields from `new`. An instance method such as `show` still reads its receiver through `this`.
+`Reward.new(10, "Daily reward")` and `Reward(10, "Daily reward")` call the same factory. The return value `{ amount, label }` reads the two parameters of the same names. Every successful path through `new` must supply all required fields.
+
+When `reward.show()` runs, `this` refers to that reward. Its `amount` has increased by `5`, so the method prints `Daily reward` followed by `15`.
+
+::: details Migrating an older constructor
+For an ordinary data template that previously assigned fields to `this` in a `constructor`, return those fields together from `new`. Instance methods still access the current object through `this`.
+:::
 
 ## Copy an object value
 

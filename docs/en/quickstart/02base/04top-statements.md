@@ -1,6 +1,10 @@
 # File order, initialization and entry points
 
-Decide when code should run. `/reload` runs initialization again. Tick logic keeps running. Players, command blocks or other functions can call a manual entry point.
+An entry point determines when a piece of code starts running. A function marked `@Run` can be called manually. Two more entry points handle work that runs automatically on load or during each game tick.
+
+## A timer with three entry points
+
+A timer needs initialization, counting and a way to read the count. The first happens when the pack loads, counting happens every game tick, and reading happens only on demand.
 
 ```mcfpp
 namespace hello
@@ -25,7 +29,13 @@ func main() {
 }
 ```
 
-Install the pack, run `/reload` and call `/function hello:main` twice. Each call displays `Ready`. Inspect the growing count with `/scoreboard players get #time clock_demo`. Reloading runs `setup` and resets the counter. To keep progress across reloads, avoid resetting it every time.
+- `setup`, marked `@Load`, creates the `clock_demo` objective and sets `#time` to zero. The command `/reload` runs this function again and resets the timer.
+- `advance`, marked `@Tick`, adds one each game tick, even when nobody is reading the count.
+- `main`, marked `@Run`, displays `Ready` and reads the current count when someone runs `/function hello:main`.
+
+## Top level statements
+
+The declaration `var message = "Ready"` appears outside all functions. This makes it a **top level statement** that runs when the pack loads. Statements inside functions run when those functions are called.
 
 | Location or annotation | When it runs |
 | --- | --- |

@@ -14,9 +14,11 @@ func spawnFromTemplate() {
 }
 ```
 
-## Try it
+## Counts and tags on each entity
 
-`consumeAndReport` calls `consume()` only on `first`, so `main` prints `19` and `20`. `forEachAt` then visits the entities tagged `showcase_marker` and tags `@s` with `showcase_visited` in each execution context. The test checks the two counts and finds two visited entities.
+Both entities start with a count of `20`. `consumeAndReport` calls `consume()` only on `first`, so `main` prints `19` followed by `20`.
+
+`forEachAt` then visits all entities tagged `showcase_marker`. Each time, `@s` refers to the current entity, so both end up with the `showcase_visited` tag. The test checks the individual counts and the number of visited entities.
 
 The in-game entry point is `/function showcase.entities:main`.
 

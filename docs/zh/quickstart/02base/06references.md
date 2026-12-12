@@ -4,6 +4,10 @@ lastUpdated: true
 
 # Minecraft 地址引用
 
+::: tip 可以稍后阅读
+只在函数内部计算分数时，[普通变量](./01variables)已经够用。当几个函数需要读写游戏里的同一个分数或 NBT 字段时，地址引用才派得上用场。
+:::
+
 `ScoreRef` 保存一个计分项的地址。`NBTRef<T>` 保存一个 NBT 地址，`T` 表示读写的数据类型。将引用传给函数后，函数可以更新对应的游戏数据。
 
 ## 更新一个计分项
@@ -26,7 +30,9 @@ func main() {
 }
 ```
 
-`scoreRef("counter", "points")` 指向名为 `counter` 的计分持有者和 `points` 计分项。`increase` 读取分数，再写入增加后的值。
+`points` 是记分项，`counter` 是这条分数的持有者。`scoreRef("counter", "points")` 用这两个名字确定要改哪条分数。
+
+游戏里的分数初始为 `0`。`tryRead` 读到了这个零，就把它作为 `previous` 交给花括号中的[回调](../04function/05lambda)。`set(previous + 1)` 把 `1` 写回原处，最后的查询就能读到 `1`。如果持有者还没有这条分数，回调会被跳过。
 
 ## 读取和更新 NBT
 

@@ -1,6 +1,8 @@
 # Working with strings
 
-Use `string` for player input, resource IDs or names. Use [`text` components](/en/api/stdlib/text) for color, translations or click actions.
+A `string` holds text. The `+` operator joins strings, so `"demo:" + "blue"` gives `"demo:blue"`. Use [`text` components](/en/api/stdlib/text) for color, translations or click actions.
+
+A dot introduces a method. For instance, `"Blue".lowercase()` returns a new string, `"blue"`. Read a chain of calls from left to right. Each method operates on the result of the previous one.
 
 ## Split a setting
 
@@ -16,7 +18,9 @@ func main() {
 }
 ```
 
-`trim` removes surrounding whitespace. `split` produces two parts. `parts[0]` is `Blue`, which prints as `blue` after conversion. Parsing the second part and adding one yields `13`. Change `12` to `bad` to use the fallback `0` and print `1`. Check the list size before indexing if the delimiter can be absent.
+The call to `trim()` strips surrounding spaces, leaving `"Blue:12"`. Then `split(":")` divides it at the colon into a [list](../08nbt/02list). The first item, `parts[0]`, is `"Blue"` and the second, `parts[1]`, is `"12"`.
+
+The first item prints as `blue` after conversion to lowercase. The second is text, so the program converts it to an integer before adding one to get `13`. In `toIntOrElse { 0 }`, the `{ 0 }` supplies a fallback. An input of `"bad"` would give `0 + 1`. If the colon itself could be missing, check the list size before reading the second item.
 
 ## Search, extract and replace
 

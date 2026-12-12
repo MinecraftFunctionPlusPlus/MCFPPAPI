@@ -4,6 +4,10 @@ lastUpdated: true
 
 # 内联函数
 
+::: tip 可以稍后阅读
+单纯为了复用代码，[普通函数](./01define-and-call)就够了。内联关心的是构建后命令出现在哪里，适合对照生成的 `.mcfunction` 阅读。
+:::
+
 在 `func` 前写 `inline`，让编译器在调用位置编译函数正文。
 
 ```mcfpp

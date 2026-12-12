@@ -4,13 +4,15 @@ lastUpdated: true
 
 # Generic functions: choose a type
 
+::: tip When to read this
+To use `list<int>`, it is enough to know that `int` is the element type. This chapter covers designing type parameters for your own functions and templates. It builds on [ordinary parameters](../04function/01define-and-call).
+:::
+
 The same operation can accept different data types. For example, it can return an integer or a string supplied by its caller. Generics let you write one function and select its types at each call.
 
 This page introduces type parameters. The [next page](./03generic_class) applies them to data templates. [Compilation parameters](./01concrete_var) covers fixed numeric parameters.
 
 ## Preserve the input type
-
-Put this complete example in `main.mcfpp` of an ordinary project:
 
 ```mcfpp
 func identity<T>(value: T): T {

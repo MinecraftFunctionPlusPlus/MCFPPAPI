@@ -4,7 +4,7 @@ lastUpdated: true
 
 # Define and call functions
 
-`func` declares a function. Each ordinary parameter has a name and type. Write the return type after `:` following the parameter list.
+A function gives a name to a piece of code. Its definition describes its inputs and behavior. A call runs the code. You have already seen the built-in `print` function. Use `func` to define your own.
 
 ```mcfpp
 func add(left: int, right: int): int {
@@ -18,7 +18,11 @@ func main() {
 }
 ```
 
-`add` receives two integers and returns their sum. `main` calls `add(2, 3)` and prints `5`.
+The game calls `main` through the entry marked `@Run`. In turn, `main` calls `add`. An ordinary function like `add` can be called directly by other functions.
+
+In `add(left: int, right: int): int`, `left` and `right` are **parameters**. Each receives an integer. The `: int` after the closing parenthesis says that the result is also an integer.
+
+When `main` calls `add(2, 3)`, `left` is `2` and `right` is `3`. The `return` statement sends the sum, `5`, back to the caller, which stores it in `result`. The next line, `print(result)`, displays that value.
 
 ## Return a result
 
@@ -38,7 +42,9 @@ func main() {
 }
 ```
 
-An omitted return type means `void`. Use `return` alone to end a `void` function early.
+With an input of `15` the first `return` gives back the limit, `10`, and execution stops there. An input of `6` reaches the last line, which returns `6`.
+
+Omitting the return type, as `main` does, means `void`. The caller receives no value. Use `return` alone to end a `void` function early.
 
 ## Ordinary parameters copy values
 
@@ -57,6 +63,6 @@ func main() {
 }
 ```
 
-The output is `2` followed by `3`. Pass an [address reference](../02base/06references) to update game data. Use [function values and lambdas](./05lambda) to pass behavior.
+The output is `2` followed by `3`. The parameter `value` gets a copy of `count`. Updating the copy leaves `count` at `2`, while `next` receives `3`. To update `count` itself, write `count = increase(count)`.
 
-Read-only parameters appear in `<...>`. Use them for [type parameters and compilation settings](../07generic/02generic_function).
+Pass an [address reference](../02base/06references) to update game data or a [function value](./05lambda) to pass behavior. Read-only parameters in `<...>` provide [type parameters and compilation settings](../07generic/02generic_function).

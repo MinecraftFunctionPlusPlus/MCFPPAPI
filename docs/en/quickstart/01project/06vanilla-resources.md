@@ -1,5 +1,9 @@
 # Vanilla files, external packs and entry points
 
+::: tip When to read this
+A project containing only `.mcfpp` files can use [ordinary entry points](../02base/04top-statements). Return here to call a function from an advancement or include an existing resource pack.
+:::
+
 An MCFPP project can include `.mcfpp`, handwritten `.mcfunction`, advancements and client resources. Start with a new project named `demo`. Granting an advancement will call MCFPP, which in turn calls a handwritten function.
 
 ## Call MCFPP from an advancement

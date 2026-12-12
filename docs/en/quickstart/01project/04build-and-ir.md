@@ -4,6 +4,10 @@ lastUpdated: true
 
 # Build output and IR
 
+::: tip The first section covers installation
+For installation, the first section covers everything you need. IR is the compiler’s intermediate representation of a program. The later sections help trace a missing function or find the source of a generated command.
+:::
+
 ## Inspect the datapack
 
 `mcfpp build` writes files to `targetPath`. This example uses `name = "hello"` and `targetPath = "build"`:

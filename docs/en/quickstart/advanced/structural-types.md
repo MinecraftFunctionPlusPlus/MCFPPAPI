@@ -1,5 +1,9 @@
 # Structural types
 
+::: tip When to read this
+You can skip this topic when a parameter and its argument use the same [data template](../09template/01define-and-instantiate). These rules explain when two differently named templates with shared fields can be passed to the same function.
+:::
+
 MCFPP can match an object to a type by its fields. A function that needs integer fields `x` and `z` can accept any object with both fields. The object can come from a data template or an object literal such as `{ x: 3, z: 4 }`.
 
 ## List the fields a function needs

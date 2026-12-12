@@ -1,10 +1,14 @@
-# 字面量类型、联合与类型守卫
+# 字面量与类型守卫
 
-在 Minecraft 26.3 工程中用 `mcfpp build` 构建。每个带 `main` 的例子单独运行。遇到输出缺失时，参见[排查运行结果](../01project/05troubleshooting#run-info)。
+::: tip 什么时候需要类型守卫
+只需要判断奖励是否存在时，看[可空值](./nullable)就够了。要区分一项奖励究竟是金币还是徽章时，再读本页。
+:::
 
-同一个列表可以保存几种奖励。用固定的 `kind` 标记每种记录，分支中就可以按各自的结构读取。
+金币有数量 `amount`，徽章有名称 `title`。一个函数可以用 `(Coins | Badge)` 接收这两种记录，这叫**联合类型**。它们共有的 `kind` 字段表明当前是哪一种奖励。
 
-## 让函数说明一次判断
+## 判断之后可以访问哪些字段
+
+`isCoins` 返回真假，同时告诉编译器，判断成立时 `item` 一定是 `Coins`。这样的函数叫作**类型守卫**。
 
 ```mcfpp
 data Coins { var kind: "coins"; var amount: int }
@@ -31,13 +35,19 @@ func main() {
 }
 ```
 
-输出 `12` 和 `Explorer`。`"coins"` 写在类型位置，表示字段只接受这一个字符串。`(Coins | Badge)` 接受两种记录。判断前两种记录都保证有 `kind`，只有 `Coins` 保证有 `amount`。
+这里 `"coins"` 写在类型的位置，表示字段只接受这一个字符串。这样的类型叫**字面量类型**。编译器据此判断每条路径上能读哪些字段。
 
-`item is Coins` 指向普通参数 `item`。函数体返回 `bool`，由作者保证判定准确。直接在条件中调用时，成立分支按 `Coins` 读取，另一分支排除 `Coins`。`return` 结束了第一条路径，所以最后可以读 `title`。取反会交换两条路径，重新赋值会使旧结论失效。
+| 代码位置 | 此时确定的类型 | 可以读取的字段 |
+| --- | --- | --- |
+| 刚进入 `show` | 两种奖励都有可能 | 共有的 `kind` |
+| `isCoins(item)` 成立 | `Coins` | `kind`、`amount` |
+| 离开 `if` 后 | `Badge`，因为金币分支已经 `return` | `kind`、`title` |
+
+所以第一次调用打印 `12`，第二次打印 `Explorer`。声明 `item is Coins` 时，函数作者要保证判断结果准确。条件取反会交换两条路径，重新给 `item` 赋值后则需要再次判断。
 
 ## 在筛选时保留具体类型
 
-保留上面的类型和 `isCoins`，用下列入口替换 `main`。
+同一个 `isCoins` 也可以传给列表的 [`filter`](./collections)。下面的 `main` 沿用前面的两个类型和守卫函数。
 
 ```mcfpp api=mcfpp-reference
 @Run

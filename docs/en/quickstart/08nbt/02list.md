@@ -4,7 +4,13 @@ lastUpdated: true
 
 # Lists
 
-`list<T>` stores elements of one type. Indices start at `0`.
+A list stores values of one type in order. For example, `list<int>` can hold the point values of several rewards. The `int` inside the angle brackets is the type of each element.
+
+Square brackets select an element by its position, called an **index**. Indices start at `0`, so the first value in `[10, 20]` is `10` at index `0`.
+
+## How adding and removing elements affects indices
+
+The length and positions in a list can change. The method `add` appends a value and `removeAt` removes the value at a given index.
 
 ```mcfpp api=mcfpp-lang,mcfpp-stdlib symbols=mcfpp.lang:print,mcfpp.lang:list.add,mcfpp.lang:list.removeAt,mcfpp.lang:list.size,mcfpp.lang:list.indexOf
 @Run
@@ -24,9 +30,11 @@ func main() {
 }
 ```
 
-After removal, the list is `[20, 30]`. `rewards[0]` is `20` and `size()` is `2`.
+The list starts as `[10, 20]`. Appending `30` produces `[10, 20, 30]`. Removing `10` at index `0` shifts the other elements forward, leaving `[20, 30]`.
 
-Indices start at `0`. `indexOf` finds the first match and `lastIndexOf` finds the last. Both return `-1` if the list has no match.
+The first two calls print the first element, `20`, and the length, `2`. The next two look up positions. The index of `30` is `1`. The value `99` is absent, so the lookup returns `-1`. Finally, the loop prints `20` and `30` in order.
+
+For a repeated value, `indexOf` finds the first match and `lastIndexOf` finds the last. Both return `-1` if there is no match.
 
 ## Common methods
 

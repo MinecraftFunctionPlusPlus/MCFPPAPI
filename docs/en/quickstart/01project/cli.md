@@ -1,10 +1,16 @@
 # Command line and REPL
 
-Run `mcfpp` in a project or a subdirectory. The CLI looks up the directory tree for `mcfpp.toml`. Pass a directory or configuration file explicitly with `mcfpp --project ./hello build`. Use `mcfpp --help` to list commands or `mcfpp build --help` for one command’s options.
+::: tip First build
+After editing your source, run `mcfpp build` in the project directory. [Build and run a datapack](./01create-project) covers setup and the first run. The REPL below is useful when you want to see which commands an expression generates.
+:::
+
+`mcfpp` searches the current directory and its parents for `mcfpp.toml`. For example, running `mcfpp build` from `hello/src` finds the `hello` project. From outside the project, `mcfpp --project ./hello build` selects a directory explicitly. The `--project` option also accepts a configuration file path.
+
+`mcfpp --help` lists the available commands. Place `--help` after a command, as in `mcfpp build --help`, to see its options.
 
 ## Inspect commands interactively
 
-Run `mcfpp repl` and enter the following lines at the prompt. The terminal shows generated Minecraft commands. To observe world state, run [source tests](./07source-tests) or install the pack in a world.
+The REPL is an interactive compiler. Running `mcfpp repl` starts a session that remembers variables between inputs. In the example below, `mcfpp>` is the terminal prompt.
 
 ```text
 mcfpp> var n = 2
@@ -16,24 +22,34 @@ mcfpp> print(n * 5)
 mcfpp> :quit
 ```
 
-The first `print` produces a command containing `tellraw @a "3"`. `:undo` removes the last successful code submission, so `n` is still available and the second print yields `10`. Appending code shows new commands. Redefining a function with the same signature shows affected functions in full. Failed submissions preserve earlier definitions.
+The first `print` generates a command containing `tellraw @a "3"`. This shows how the game would display `3`. To observe world state, run [source tests](./07source-tests) or install the pack in a world.
+
+`:show` only inspects the result, so `:undo` removes `print(n + 1)`. The value of `n` is still `2`. The next `print` generates a command that displays `10`.
+
+Appending code shows only new commands. Redefining a function with the same signature shows affected functions in full. Failed submissions preserve earlier definitions.
 
 | Action | Effect |
 | --- | --- |
 | `Tab` · `Ctrl+R` · `↑` | Complete names and members, search history, recall the previous input |
 | `...>` · `Ctrl+C` | Continue a multiline snippet or cancel the current edit |
-| `:show` · `:show ID` | List functions or show the full command file |
+| `:show` · `:show ID` · `:undo` | List functions, show the full command file or undo the last successful code submission |
 | `:reset` · `:help` · `:quit` | Clear session code, get help or exit |
 
-```sh
-mcfpp repl --mc-version 1.21.8 -O0
-mcfpp repl --project . --locked --offline
-echo "print(6 * 7)" | mcfpp repl
-```
+::: details Select a different target, load a project or pipe in code
 
-The first command selects a standalone target and optimization level. The second loads the project target, sources, dependencies and local MNI. It needs current locks and cached artifacts. Restart after changing project files. The third pipes UTF-8 code into the compiler. Output goes to stdout and diagnostics to stderr. Temporary output is removed on exit. History lives in `~/.mcfpp/repl.history`.
+| Command | Session behavior |
+| --- | --- |
+| `mcfpp repl --mc-version 1.21.8 -O0` | Start a standalone session targeting 1.21.8 at optimization level 0 |
+| `mcfpp repl --project . --locked --offline` | Load the current project's target, sources, dependencies and local MNI. This requires valid locks and cached artifacts. Restart after changing project files |
+| `echo "print(6 * 7)" \| mcfpp repl` | Read UTF-8 source from a pipe, send compiler output to stdout and diagnostics to stderr |
+
+The REPL removes temporary output on exit and keeps the session history in `~/.mcfpp/repl.history`.
+
+:::
 
 ## Choose a command
+
+Each command starts with `mcfpp`. For example, the full command for `test --list` is `mcfpp test --list`.
 
 | Command | Purpose and result |
 | --- | --- |

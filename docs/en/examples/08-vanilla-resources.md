@@ -12,9 +12,11 @@ func handleUse() {
 }
 ```
 
-## Try it
+## Counting spyglass uses
 
-Run `main` to initialize the scoreboard, then use a spyglass in game. Check the count with `/scoreboard players get #uses showcase_resources`. Enable the generated `resources-resources` pack for the project’s Chinese and English translations. `vanillaCallbackInvokesMcfpp` calls the public entry point directly and checks a count of `1`.
+`main` initializes the scoreboard. When using a spyglass triggers the advancement, the reward function adds one to the count. The command `/scoreboard players get #uses showcase_resources` reads the current value. The generated `resources-resources` pack supplies the Chinese and English translations.
+
+The `vanillaCallbackInvokesMcfpp` test calls the public entry point directly and checks that the first call brings the count to `1`. In the game, the advancement determines when to call that entry point.
 
 The in-game entry point is `/function showcase.resources:main`.
 

@@ -4,9 +4,11 @@ lastUpdated: true
 
 # Entities and execution contexts
 
-See [Entity templates](./entity-templates) to create summonable entities that store their own data.
+The outcome of a command depends on who executes it and where. For example, `/give @s minecraft:stone 1` depends on the executor, while `/setblock ~ ~-1 ~ minecraft:gold_block` depends on the execution position. This information is part of the **execution context**.
 
-An entity value records how to find a target. Use a selector, a player name, or a UUID.
+## Selecting a target
+
+The selector `@a` targets all players. The selector `@s` targets the current executor. A name or UUID can also identify a specific target. To summon an entity with its own data, see [entity templates](./entity-templates).
 
 ```mcfpp api=mcfpp-reference
 @Run
@@ -18,7 +20,9 @@ func main() {
 }
 ```
 
-`entityByName` accepts a player name. `entityByUUID` accepts a UUID with five hexadecimal groups. The target resolves when used. Thus, `@s` means the executor at that point.
+Here `tp` uses `players`, so all players move to `0 80 0`. The other declarations show how to identify a player by name and an entity by a UUID with five hexadecimal groups. Targets resolve when used.
+
+The next two methods each run a [callback](../04function/05lambda) once per target. They change different parts of the context.
 
 ## Execute at each target
 

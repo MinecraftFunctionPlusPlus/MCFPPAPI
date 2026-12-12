@@ -1,6 +1,18 @@
 # 09 · 在递归调用中观察局部变量
 
-在 `var result = recurse(3)` 处设断点，从 `main` 旁启动 **Debug**。在 Watches 输入 `payload.values[1]`，应看到 `9`。单步进入 `recurse` 并切换调用帧，观察各层的 `depth` 和 `saved`，再单步跳出，回到 `main`。
+递归函数每次调用自己时，都会得到一份独立的局部变量。调试器把一次调用的参数和局部变量放在一起显示，这就是一个**调用帧**。
+
+```mcfpp
+func recurse(depth: int): int {
+    var saved = depth
+    if (depth > 0) { return recurse(depth - 1) + saved }
+    return saved
+}
+```
+
+`recurse(3)` 先把 `3` 存在自己的 `saved` 里，再调用 `recurse(2)`。内层的 `saved` 等于 `2`，外层的仍是 `3`。最深一层返回 `0` 后，每层加上自己保存的值，得到 `0 + 1 + 2 + 3 = 6`。
+
+## 调用前后的变量
 
 ```mcfpp
 @Run
@@ -18,9 +30,13 @@ func main() {
 }
 ```
 
-## 动手验证
+在 IDEA 的 **Debug** 模式中，`var result = recurse(3)` 这一行适合设置断点。此时 Watches 中的 `payload.values[1]` 已经是 `9`。单步进入函数后，切换调用帧可以看到各层的 `depth` 和 `saved`。
 
-继续运行后输出 `4`、`6`、`9`。另行运行测试时，`@BeforeEach` 写入初始分数，`@AfterEach` 清理它。预期两个测试通过、一个跳过。要练习失败定位，在本地暂时移除 `pendingFeature` 上的 `@Disabled` 后重新运行。
+回到 `main` 后，循环让 `count` 增至 `4`。三行输出依次为计数 `4`、递归结果 `6` 和列表的第二项 `9`。
+
+## 测试报告里的跳过项
+
+`@BeforeEach` 写入初始分数，`@AfterEach` 清理它。工程中的两个测试通过，`pendingFeature` 带有 `@Disabled`，在报告中显示为跳过。
 
 游戏入口为 `/function showcase.debugger:main`。
 

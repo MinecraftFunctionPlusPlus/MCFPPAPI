@@ -14,9 +14,11 @@ func spawnFromTemplate() {
 }
 ```
 
-## 动手验证
+## 两个实体的计数和标签
 
-`consumeAndReport` 只对 `first` 调用 `consume()`，因此 `main` 打印 `19`、`20`。随后 `forEachAt` 遍历带 `showcase_marker` 标签的实体，在各自的执行上下文里给 `@s` 添加 `showcase_visited`。测试分别检查两个计数以及两个已访问实体。
+两个实体起初各有 `20`。`consumeAndReport` 只对 `first` 调用 `consume()`，所以 `main` 先打印 `19`，再打印 `20`。
+
+随后 `forEachAt` 遍历带 `showcase_marker` 标签的实体。每次执行时，`@s` 都代表当前实体，因此两个实体最后都有 `showcase_visited` 标签。测试同时检查各自的计数和已访问的实体数量。
 
 游戏入口为 `/function showcase.entities:main`。
 

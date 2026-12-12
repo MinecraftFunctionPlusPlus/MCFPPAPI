@@ -4,6 +4,10 @@ lastUpdated: true
 
 # Minecraft address references
 
+::: tip When to read this
+[Ordinary variables](./01variables) are enough for a calculation inside a function. References help when several functions need to read or update the same score or NBT field in the world.
+:::
+
 `ScoreRef` stores a scoreboard address. `NBTRef<T>` stores an NBT address with data type `T`. A function can receive a reference and update the game data it identifies.
 
 ## Update a score
@@ -26,7 +30,9 @@ func main() {
 }
 ```
 
-`scoreRef("counter", "points")` identifies score holder `counter` and objective `points`. `increase` reads the score and writes its increased value.
+The objective is `points` and the holder is `counter`. Together these names tell `scoreRef("counter", "points")` which score to update.
+
+The score starts at `0`. Reading that zero succeeds, so `tryRead` passes it to the [callback](../04function/05lambda) as `previous`. The call `set(previous + 1)` writes `1` back to the same score. The final command reads `1`. If the holder has no score yet, the callback is skipped.
 
 ## Read and update NBT
 

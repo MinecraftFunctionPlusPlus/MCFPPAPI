@@ -4,7 +4,13 @@ lastUpdated: true
 
 # Function values and lambdas
 
-A function value stores behavior that you can call. Write a function type as `(parameter types) -> result type`.
+A function can receive both a score and a rule for changing it. One caller might want to double a score, another to add one. Passing the rule as an argument lets each caller choose.
+
+## Functions have types
+
+Read `(int) -> int` as “takes an integer and returns an integer.” The expression `{ value -> value * 2 }` fits this type. It is a **lambda**, an unnamed function written in place. The left side of the arrow names its parameter and the right side computes the result.
+
+A **callback** is a function passed to another function for it to call. Here `apply` passes `value` to its callback `transform`.
 
 ```mcfpp
 func apply(value: int, transform: (int) -> int): int {
@@ -21,9 +27,9 @@ func main() {
 }
 ```
 
-`(int, int) -> int` receives two integers and returns an integer. `{ left, right -> left + right }` is a lambda: an unnamed function written at its use site.
+The variable `add` holds a function of two integers, so `add(2, 3)` gives `5`. The calls to `apply` both start from `5`. Their callbacks produce `10` and `6` respectively.
 
-A final callback argument can appear after the call parentheses. A single parameter can use the implicit name `it`. The example prints `5`, `10`, and `6`.
+A lambda supplied as the final argument can appear after the closing parenthesis. Its only parameter can use the default name `it`. Thus `apply(5) { it + 1 }` means the same as `apply(5, { value -> value + 1 })`.
 
 ## Results and captured values
 
